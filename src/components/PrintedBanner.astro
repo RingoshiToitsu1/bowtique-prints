@@ -10,14 +10,19 @@ import white2 from "../assets/brand/3d/print-white-2.png";
 import pink1 from "../assets/brand/3d/print-pink-1.png";
 import pink2 from "../assets/brand/3d/print-pink-2.png";
 import nozzle from "../assets/brand/3d/nozzle.png";
+import noStrand from "../assets/brand/3d/banner-no-strand.png";
 const { banner, alt, animate = true } = Astro.props;
 const webp = async (src: any, width = src.width) => (await getImage({ src, width, format: "webp", quality: 88 })).src;
 const layers = await Promise.all([blank, white1, white2, pink1, pink2].map((i) => webp(i)));
 const nozzleSrc = await webp(nozzle, 160);
+// Covers the strand painted on the banner, for when the moving one takes its place (src/scripts/filament.js).
+const noStrandSrc = await webp(noStrand);
 ---
 <div class:list={["sign", { "sign-prints": animate }]} data-sign>
   <Picture src={banner} alt={alt} widths={[480, 720, 960, 1280, 1920].filter((w) => w <= banner.width)}
     sizes="(min-width: 1000px) 690px, 96vw" formats={["avif", "webp"]} quality={80} class="banner" loading="eager" fetchpriority="high" />
+  <img class="no-strand" src={noStrandSrc} alt="" width={noStrand.width} height={noStrand.height} />
+  <span class="nozzle-tip" data-nozzle-tip></span>
   {animate && (
     <div class="print" data-print aria-hidden="true">
       {layers.map((src) => <img src={src} alt="" width="1210" height="394" data-layer />)}

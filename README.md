@@ -175,6 +175,10 @@ There's no reviews section, on purpose. Once you have real reviews and permissio
 
 The frames, header edge, bow and nozzle in `src/assets/brand/3d/` were cut from the logo and banner. Colors are in `src/styles/tokens.css`; `--hot` is the logo's lettering pink.
 
+## The filament pointer
+
+On the homepage, with a mouse, the strand from the banner's nozzle follows the pointer, and the pointer is its tip (`src/scripts/filament.js`). Phones, tablets, keyboards and people who ask for less motion get the ordinary page. To turn it off, delete the `import "../scripts/filament.js"` line in `src/pages/index.astro`. If the banner art changes, `banner-no-strand.png` has to change with it.
+
 ## Fonts
 
 Great Vibes and Nunito Sans, both under the SIL Open Font License, stored with the site.
