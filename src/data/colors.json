@@ -15,7 +15,6 @@
   {"name": "Silk Blue Green", "group": "Silk", "swatch": ["#2f6fd0", "#2e9b6a"], "available": true, "photos": true},
   {"name": "Silk Blue Magenta", "group": "Silk", "swatch": ["#2f5fd0", "#d02a90"], "available": true, "photos": true},
   {"name": "Silk Green Red", "group": "Silk", "swatch": ["#2e9b57", "#d01f2a"], "available": true, "photos": true},
-  {"name": "Silk Rainbow", "group": "Silk", "swatch": ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#1e88e5", "#8e24aa"], "available": true, "photos": true},
   {"name": "Glow Pink", "group": "Glow", "swatch": ["#f6a6c8"], "available": true, "photos": true},
   {"name": "Glow Orange", "group": "Glow", "swatch": ["#f6b26b"], "available": true, "photos": true},
   {"name": "Glow Yellow", "group": "Glow", "swatch": ["#f2f08a"], "available": true, "photos": true},

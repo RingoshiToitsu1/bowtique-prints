@@ -83,7 +83,7 @@ If something is wrong, the build stops and says which product and which field.
 
 ## Color photos
 
-These live in `public/products/` and are used exactly as they are. Each picture is square and named `photo-color.webp`, like `dragon-egg-closed-silk-rainbow.webp`. The real photo ends in `-original.webp`.
+These live in `public/products/` and are used exactly as they are. Each picture is square and named `photo-color.webp`, like `dragon-egg-closed-silk-blue-green.webp`. The real photo ends in `-original.webp`.
 
 In `products.json`, `views` lists each photo:
 
