@@ -31,7 +31,8 @@ async function run() {
   const layers = $$("[data-layer]", print);
   const nozzle = $("[data-nozzle]", print);
   try {
-    await Promise.all([...layers, nozzle, $(".banner", sign)].map((img) => img.decode()));
+    const strand = $$(".strand image", sign).map((part) => Object.assign(new Image(), { src: part.getAttribute("href") }));
+    await Promise.all([...layers, nozzle, $(".blank-shadow", print), $(".banner", sign), ...strand].map((img) => img.decode()));
   } catch { finish(); return; }
 
   layers.slice(1).forEach((l) => { l.style.clipPath = "inset(0 100% 0 0)"; });

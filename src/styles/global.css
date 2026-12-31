@@ -415,18 +415,14 @@ html.js .sign-prints:not(.is-ready) .print { animation: print-away 1ms 3s forwar
 .card .photo-label { padding-inline: 0.5rem; font-size: 0.75rem; }
 .frame { position: relative; }
 
-/* Filament: on the homepage, with a mouse, the banner's strand follows the pointer and the pointer is its tip. */
-.no-strand { position: absolute; left: 21.7615%; top: 34.1633%; width: 29.5419%; height: auto; opacity: 0; transition: opacity 250ms; pointer-events: none; }
-.nozzle-tip { position: absolute; left: 50.18%; top: 41.9%; width: 0; height: 0; }
-.filament-strand { position: fixed; z-index: 30; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; }
-.filament-strand path { stroke-linecap: round; stroke-linejoin: round; }
-.strand-shadow { stroke: rgb(181 18 79 / 0.16); stroke-width: 9px; transform: translate(4px, 9px); }
-.filament-strand .strand-edge { stroke-width: 7px; }
-.filament-strand .strand-body { stroke-width: 5.5px; }
-.filament-strand .strand-round { stroke-width: 3.5px; }
-.filament-strand .strand-shine { stroke-width: 1.2px; transform: translate(-0.6px, -0.8px); }
-.filament-end { fill: var(--hot); stroke: var(--side); stroke-width: 1px; }
-.has-filament .no-strand { opacity: 1; }
+/* Filament: a short strand hangs out of the banner's nozzle. It sits over the printing layers, but behind the nozzle that prints. */
+.strand { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nozzle { z-index: 2; }
+html.js .sign-prints:not(.is-done) .hang-shadow { visibility: hidden; }
+.blank-shadow { position: absolute; left: 40.873%; top: -0.813%; width: 15.873%; height: 44.715%; max-width: none; }
+/* On the homepage, with a mouse, the same strand follows the pointer and the pointer is its tip. */
+.sign.is-live .hang { visibility: hidden; }
+.filament-strand { position: fixed; z-index: 30; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ribbon { transition: opacity 500ms; }
 .has-filament .ribbon { opacity: 0; }
 .has-filament body { cursor: url("../assets/brand/3d/tip.png") 16 16, auto; cursor: image-set(url("../assets/brand/3d/tip.png") 1x, url("../assets/brand/3d/tip-2x.png") 2x) 16 16, auto; }

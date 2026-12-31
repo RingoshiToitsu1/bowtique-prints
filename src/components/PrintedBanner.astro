@@ -10,23 +10,43 @@ import white2 from "../assets/brand/3d/print-white-2.png";
 import pink1 from "../assets/brand/3d/print-pink-1.png";
 import pink2 from "../assets/brand/3d/print-pink-2.png";
 import nozzle from "../assets/brand/3d/nozzle.png";
-import noStrand from "../assets/brand/3d/banner-no-strand.png";
+import hang from "../assets/brand/3d/hang.json";
+import hangPicture from "../assets/brand/3d/hang.png";
+import hangShadow from "../assets/brand/3d/hang-shadow.png";
+import hangShadowBlank from "../assets/brand/3d/hang-shadow-nowords.png";
+import collar from "../assets/brand/3d/collar.png";
+import matcap from "../assets/brand/3d/matcap.png";
 const { banner, alt, animate = true } = Astro.props;
 const webp = async (src: any, width = src.width) => (await getImage({ src, width, format: "webp", quality: 88 })).src;
 const layers = await Promise.all([blank, white1, white2, pink1, pink2].map((i) => webp(i)));
 const nozzleSrc = await webp(nozzle, 160);
-// Covers the strand painted on the banner, for when the moving one takes its place (src/scripts/filament.js).
-const noStrandSrc = await webp(noStrand);
+// The strand hanging out of the nozzle: its shadow, the strand, then the front of the nozzle's end over its top.
+// It's here for everyone. With a mouse, src/scripts/filament.js brings the same strand to life.
+// They're in one drawing with the banner's own measurements, because browsers round small pictures to whole pixels.
+const strand = await Promise.all(
+  ([["hang-shadow", hangShadow, hang.hangShadow], ["hang", hangPicture, hang.hang], ["collar", collar, hang.collar]] as any[]).map(async ([name, src, { x, y, w, h }]) => ({
+    [`data-${name}`]: "", class: name, href: await webp(src), x, y, width: w, height: h,
+  })),
+);
+// While the sign is still blank, the strand's shadow has no letters to fall on.
+const blankShadowSrc = await webp(hangShadowBlank, 240);
+const matcapSrc = await webp(matcap, 256);
 ---
-<div class:list={["sign", { "sign-prints": animate }]} data-sign>
+<div class:list={["sign", { "sign-prints": animate }]} data-sign data-matcap={matcapSrc}>
   <Picture src={banner} alt={alt} widths={[480, 720, 960, 1280, 1920].filter((w) => w <= banner.width)}
     sizes="(min-width: 1000px) 690px, 96vw" formats={["avif", "webp"]} quality={80} class="banner" loading="eager" fetchpriority="high" />
-  <img class="no-strand" src={noStrandSrc} alt="" width={noStrand.width} height={noStrand.height} />
-  <span class="nozzle-tip" data-nozzle-tip></span>
   {animate && (
     <div class="print" data-print aria-hidden="true">
-      {layers.map((src) => <img src={src} alt="" width="1210" height="394" data-layer />)}
+      {layers.map((src, i) => (
+        <>
+          <img src={src} alt="" width="1210" height="394" data-layer />
+          {i === 0 && <img class="blank-shadow" src={blankShadowSrc} alt="" width="240" height="220" />}
+        </>
+      ))}
       <img class="nozzle" src={nozzleSrc} alt="" width="160" height="191" data-nozzle />
     </div>
   )}
+  <svg class="strand" viewBox={`0 0 ${hang.banner.join(" ")}`} aria-hidden="true">
+    {strand.map((picture) => <image {...picture} preserveAspectRatio="none" />)}
+  </svg>
 </div>

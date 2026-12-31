@@ -177,7 +177,9 @@ The frames, header edge, bow and nozzle in `src/assets/brand/3d/` were cut from 
 
 ## The filament pointer
 
-On the homepage, with a mouse, the strand from the banner's nozzle follows the pointer, and the pointer is its tip (`src/scripts/filament.js`). Phones, tablets, keyboards and people who ask for less motion get the ordinary page. To turn it off, delete the `import "../scripts/filament.js"` line in `src/pages/index.astro`. If the banner art changes, `banner-no-strand.png` has to change with it.
+Everyone sees a short strand hanging out of the banner's nozzle. It's a still picture made in Blender from the banner's own model: `hang-shadow.png`, `hang.png` and `collar.png` (the front of the nozzle's end, over the strand's top). `hang-shadow-nowords.png` is its shadow while the sign is still blank. `hang.json` says where they sit on the banner and gives the strand's exact shape.
+
+On the homepage, with a mouse, that same strand comes alive as a 3D tube, and the pointer is its tip (`src/scripts/filament.js`). `matcap.png` is a ball of the same material in the same light, and gives the tube its shine. Phones, tablets, keyboards, people who ask for less motion and browsers without WebGL keep the still picture. To turn the moving part off, delete the `import "../scripts/filament.js"` line in `src/pages/index.astro`. If the banner art changes, these pictures have to change with it.
 
 ## Fonts
 
