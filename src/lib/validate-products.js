@@ -3,7 +3,7 @@ import { AS_SHOWN, photoFile } from "./photos.js";
 const STATUSES = ["placeholder", "active", "sold-out", "hidden"];
 const isText = (v) => typeof v === "string" && v.trim() !== "";
 
-export function validateProducts(products, categoryIds, photoFiles, colorPhotoFiles, photoColors) {
+export function validateProducts(products, categoryIds, photoFiles, colorPhotoFiles, photoColors, videoFiles) {
   const problems = [];
   if (!Array.isArray(products)) throw new Error("products.json must be a list: it starts with [ and ends with ].");
   const seen = new Set();
@@ -57,6 +57,17 @@ export function validateProducts(products, categoryIds, photoFiles, colorPhotoFi
         if (v.realColor && !photoColors.includes(v.realColor)) bad("views", `"${v.photo}": realColor "${v.realColor}" isn't one of the colors with photos.`);
         const missing = [AS_SHOWN, ...(v.sameInEveryColor ? [] : photoColors)].map((c) => photoFile(v.photo, c)).filter((f) => !colorPhotoFiles.includes(f));
         if (missing.length) bad("views", `missing from public/products/: ${missing.slice(0, 3).join(", ")}${missing.length > 3 ? ` and ${missing.length - 3} more` : ""}.`);
+      });
+    }
+
+    if (p?.gallery !== undefined) {
+      if (!Array.isArray(p.gallery)) bad("gallery", "must be a list, or leave it out.");
+      else p.gallery.forEach((g) => {
+        const name = g?.photo ?? g?.video;
+        if (!isText(name)) return bad("gallery", "each item needs a photo or a video name.");
+        const needed = g.video ? [`${name}.mp4`, `${name}-poster.webp`] : [photoFile(name, AS_SHOWN)];
+        for (const f of needed) if (!(g.video ? videoFiles : colorPhotoFiles).includes(f)) bad("gallery", `"${f}" isn't in public/${g.video ? "videos" : "products"}/.`);
+        if (!isText(g.alt)) bad("gallery", `"${name}" has no alt text. Say what it shows in one line.`);
       });
     }
 

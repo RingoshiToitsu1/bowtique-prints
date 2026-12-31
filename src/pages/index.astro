@@ -11,13 +11,17 @@ import Ribbon from "../components/Ribbon.astro";
 import site from "../data/site.json";
 import { products, featured } from "../lib/products.js";
 import { categories } from "../lib/categories.js";
+import { leftOutMedia } from "../lib/held.js";
+import { AS_SHOWN, photoFile } from "../lib/photos.js";
+import raw from "../data/products.json";
 import { getAdapter } from "../lib/checkout/index.js";
 
 const byMessage = getAdapter(site).id === "message";
 // The banner fills the top spot. Remove src/assets/brand/banner.png and a product photo takes over.
 const banner = Object.values(import.meta.glob("../assets/brand/banner.{png,jpg,jpeg,webp}", { eager: true, import: "default" }))[0] as any;
 const heroPhoto = featured.find((p) => p.photos.length && !p.launchNote)?.photos[0];
-const photoFor = (id: string) => products.find((p) => p.category === id && p.photos.length && !p.launchNote)?.photos[0];
+const notShown = leftOutMedia(raw);
+const photoFor = ({ id, photo }: any) => photo && !notShown.includes(photo) ? { src: to(`/products/${photoFile(photo, AS_SHOWN)}`), alt: "" } : products.find((p) => p.category === id && p.photos.length && !p.launchNote)?.photos[0];
 const steps = [
   ["Fill your bag.", "Add the prints you like."],
   ["Send me a message.", "Your bag becomes a message. You send it."],
@@ -28,14 +32,14 @@ const steps = [
   title="Bowtique Prints by Shyla | 3D printed fidgets, can holders and keychains"
   description="Pretty little fidgets, 12 oz can holders and keychains, 3D printed by Shyla. Pick your favorites, then message me to order."
 >
-  <div class="landing">
+  <div class="landing" data-landing>
     <section class="page">
       <Ribbon part="hero" />
       <Ribbon part="side" from="right" first />
       <div class:list={["hero", { "hero-banner": banner }]}>
         <div class="hero-text">
           <h1>Pretty little things, 3D printed by Shyla.</h1>
-          <p class="lead">Fidgets, 12 oz can holders and keychains. Pick your favorites, then message me to order.</p>
+          <p class="lead">Fidgets, 12 oz can holders, keychains, and more. Pick your favorites, then message me to order.</p>
           <a class="button" href={to("/shop/")} data-hero-button>Shop the prints</a>
           {byMessage && <p class="small">No payment on this site. You message me first.</p>}
         </div>
@@ -55,7 +59,7 @@ const steps = [
       <ul class="kinds">
         {categories.map((c) => (
           <li><a href={to(`/shop/?category=${c.id}`)}>
-            <span class="frame"><Photo photo={photoFor(c.id)} decorative sizes="(min-width: 1000px) 260px, (min-width: 640px) 46vw, 42vw" /></span>
+            <span class="frame"><Photo photo={photoFor(c)} decorative sizes="(min-width: 1000px) 260px, (min-width: 640px) 46vw, 42vw" /></span>
             <div><h3>{c.label}</h3><p>{c.blurb}</p></div>
           </a></li>
         ))}

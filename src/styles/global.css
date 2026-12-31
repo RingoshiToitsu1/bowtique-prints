@@ -124,9 +124,9 @@ a { color: var(--button); text-underline-offset: 0.25em; }
 /* Photos */
 /* A frame cut from the banner's own edge. It stretches to fit whatever goes in it. */
 .frame { --b: 2.5rem; display: block; border: var(--b) solid transparent; border-image: url("../assets/brand/3d/frame.webp") 148 163 fill / var(--b) round; filter: drop-shadow(0 6px 7px rgb(181 18 79 / 0.25)); }
-.frame > .no-photo, .frame > picture, .frame > img, .frame > .color-photo { width: calc(100% + var(--b) * 1.04); max-width: none; margin: calc(var(--b) * -0.52); }
+.frame > .no-photo, .frame > picture, .frame > img, .frame > .color-photo, .frame > .clip { width: calc(100% + var(--b) * 1.04); max-width: none; margin: calc(var(--b) * -0.52); }
 .frame picture .photo { width: 100%; }
-.frame .photo, .frame .no-photo { border-radius: calc(var(--b) * 0.55); box-shadow: 0 2px 5px rgb(181 18 79 / 0.35) inset; }
+.frame .photo, .frame .clip, .frame .no-photo { border-radius: calc(var(--b) * 0.55); box-shadow: 0 2px 5px rgb(181 18 79 / 0.35) inset; }
 .frame-big { --b: 4.25rem; }
 @media (min-width: 640px) { .frame { --b: 3.25rem; } .frame-big { --b: 5.5rem; } }
 .photo, .no-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius-photo); object-fit: cover; background-color: var(--light); }
@@ -207,6 +207,10 @@ html.js .slide:not(.is-current) { display: none; }
 }
 
 /* Color photos */
+.clip { display: block; aspect-ratio: 1; height: auto; object-fit: cover; background: var(--light); }
+.thumbs-extra { justify-content: center; margin-top: var(--space-2); }
+.thumbs button { position: relative; }
+.is-video::after { content: ""; position: absolute; inset: 0; margin: auto; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--button) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 1.3rem no-repeat; border: 2px solid #fff; }
 .color-photo { position: relative; display: block; aspect-ratio: 1; }
 .color-photo .photo { position: absolute; inset: 0; height: 100%; }
 .color-photo .photo-next { opacity: 0; transition: opacity 280ms var(--ease); }
@@ -387,4 +391,20 @@ html.js .sign-prints:not(.is-ready) .print { animation: print-away 1ms 3s forwar
   html.js .sign-prints:not(.is-ready) { opacity: 1; }
   .print { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Payment links */
+.pay ul { margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.pay .link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.bag-total .pay { margin-top: var(--space-4); }
+
+/* Homepage only: the header logo rolls in from the left, rocks once and stops. One full turn covers about three logo widths. */
+@media (prefers-reduced-motion: no-preference) {
+  body:has([data-landing]) .site-header .logo-image { animation: roll-in 1700ms both; }
+}
+@keyframes roll-in {
+  0% { transform: translateX(-314%) rotate(-360deg); animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1); }
+  72% { transform: translateX(8.7%) rotate(10deg); animation-timing-function: ease-in-out; }
+  88% { transform: translateX(-3.5%) rotate(-4deg); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
 }

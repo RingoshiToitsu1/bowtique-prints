@@ -65,7 +65,8 @@ Open `src/data/products.json`. Copy one whole product, from `{` to `}`, paste it
 | `notice` | Age and small-parts wording. Every product needs one. It prints exactly as you type it. |
 | `featured` | `true` marks a favorite. If the homepage banner is ever removed, the first favorite with a photo shows there. |
 | `views` | Optional. Color photos, for products whose picture changes with the color. See "Color photos" below. |
-| `launchNote` | Optional. A reminder that shows in `npm run check:launch` until you delete it. Customers never see it. |
+| `gallery` | Optional. Real extra photos and short videos. See "Extra photos and videos" below. |
+| `launchNote` | Optional. Holds a product back. While it's there, `npm run build` leaves out the product, its photos and its videos. Delete the line to let it go live. |
 
 If something is wrong, the build stops and says which product and which field.
 
@@ -94,6 +95,27 @@ In `products.json`, `views` lists each photo:
 
 A color with `"photos": true` in `colors.json` needs a picture for every view, or the build stops and says which one is missing. Black and Green have no pictures yet, so they show the real photo with a short note.
 
+## Extra photos and videos
+
+`gallery` adds a row of real photos and clips under the main picture. They don't change with the color picker.
+
+`"gallery": [{ "photo": "mints-in-hand", "alt": "Four pink mint fidgets in a palm" }, { "video": "star-spinner-video", "alt": "Moving the star spinner up and down" }]`
+
+- Photos go in `public/products/` as `name-original.webp`, square, 1000x1000.
+- Videos go in `public/videos/` as `name.mp4` with a still called `name-poster.webp`. Keep them square, silent and short.
+- The small pictures are made for you when the site builds. If you swap a photo but keep its name, delete the old one from `public/products/thumbs/`.
+- Clips load only when someone opens them, and don't play by themselves for people who turned on reduced motion.
+
+## Held-back products
+
+Three products carry another company's name, so each has a `launchNote`. `npm run build` leaves them out completely. To see them in a private preview:
+
+```
+npm run build:preview
+```
+
+Never upload that version. The photos are still in this project, so take them out before making the GitHub repository public.
+
 ## Add photos
 
 Put them in `src/assets/products/`, then list them under `photos`. The first one is the main photo. The site resizes them and doesn't change anything else.
@@ -111,6 +133,7 @@ Put them in `src/assets/products/`, then list them under `photos`. The first one
 All in `src/data/site.json`:
 
 - `contact`: `facebookPageUrl`, `facebookChatUrl` (usually `https://m.me/` plus the page name) and `email`. Put each in quotes. Leave `null` for any you don't use.
+- `payment`: the Venmo and Cash App links. Check both after any change.
 - `replyTime`, `home`, `about`, `faq`, `shippingReturns`, `privacy`: the words on those pages.
 
 Anything that says `[FILL IN: …]` shows on the site in a dashed box until you replace the whole thing, brackets included.

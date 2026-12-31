@@ -1,6 +1,7 @@
 // Tapping a color swaps the product photo to that color. A color's photo is only downloaded when someone picks it.
 import { AS_SHOWN, photoFile } from "../lib/photos.js";
 import { $, $$ } from "./dom.js";
+import { onExtra, showSlide } from "./gallery.js";
 
 const data = document.getElementById("picker-data");
 const picker = $("[data-colors]");
@@ -69,17 +70,18 @@ if (data && picker) {
 
   function setView(n) {
     view = n;
-    slides.forEach((s, i) => s.classList.toggle("is-current", i === n));
+    showSlide(slides[n]);
     buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
     show();
   }
   buttons.forEach((b, i) => b.addEventListener("click", () => setView(i)));
+  onExtra(() => buttons.forEach((b) => b.setAttribute("aria-pressed", "false")));
 
   picker.addEventListener("change", (e) => {
     color = e.target.value;
     // A photo that never changes color wouldn't show the pick, so go back to the first one.
-    if (views[view].sameInEveryColor) setView(0);
-    else show();
+    // The same goes for the extra photos and videos.
+    setView(views[view].sameInEveryColor ? 0 : view);
   });
 
   // On phones the photo scrolls away before the colors do, so a small copy stays at the top while picking.

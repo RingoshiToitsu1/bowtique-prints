@@ -29,10 +29,28 @@
     "details": {
       "size": "[FILL IN: size, closed and open]",
       "material": "PLA filament",
-      "care": "[FILL IN: care]"
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
-    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
-    "featured": true
+    "notice": "I don't recommend this for kids 5 and under.",
+    "featured": true,
+    "gallery": [
+      {
+        "photo": "dragon-egg-closed-purple",
+        "alt": "Dragon egg in shimmery blue and purple, closed"
+      },
+      {
+        "photo": "dragon-egg-open-in-hand",
+        "alt": "Dragon egg uncurling in a hand"
+      },
+      {
+        "photo": "dragon-egg-stretched-in-hand",
+        "alt": "Dragon egg stretched out long in a hand"
+      },
+      {
+        "video": "dragon-egg-video",
+        "alt": "Opening and closing the dragon egg in one hand"
+      }
+    ]
   },
   {
     "slug": "star-spinner",
@@ -62,10 +80,16 @@
     "details": {
       "size": "[FILL IN: size]",
       "material": "PLA filament",
-      "care": "[FILL IN: care]"
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
-    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
-    "featured": false
+    "notice": "I don't recommend this for kids 5 and under.",
+    "featured": false,
+    "gallery": [
+      {
+        "video": "star-spinner-video",
+        "alt": "Moving the purple star spinner up and down by its handle"
+      }
+    ]
   },
   {
     "slug": "spiral-ball",
@@ -97,9 +121,9 @@
     "details": {
       "size": "[FILL IN: size, closed and open]",
       "material": "PLA filament",
-      "care": "[FILL IN: care]"
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
-    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under.",
     "featured": false
   },
   {
@@ -132,17 +156,31 @@
     "details": {
       "size": "[FILL IN: size]",
       "material": "PLA filament. [FILL IN: the chain and the switch inside]",
-      "care": "[FILL IN: care]"
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
-    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under.",
     "featured": false,
-    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live."
+    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live.",
+    "gallery": [
+      {
+        "photo": "square-clicker-3-in-hand",
+        "alt": "Black square clicker held in a hand"
+      },
+      {
+        "photo": "square-clicker-4-black",
+        "alt": "Black square clicker with its chain"
+      },
+      {
+        "video": "square-clicker-video",
+        "alt": "Pressing the square clicker with a thumb"
+      }
+    ]
   },
   {
-    "slug": "mints-fidget-bag",
+    "slug": "mini-dumplings",
     "status": "active",
-    "category": "fidgets",
-    "name": "Mints fidget bag",
+    "category": "extras",
+    "name": "Mini dumplings",
     "priceCents": 300,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
@@ -163,10 +201,20 @@
     "details": {
       "size": "10 pieces in each bag. [FILL IN: size of each piece]",
       "material": "PLA filament",
-      "care": "[FILL IN: care]"
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
-    "notice": "These are fidgets, not candy. Don't eat them. I don't recommend these for kids 5 and under. [FILL IN: small-parts notice]",
-    "featured": false
+    "notice": "Not edible. These look like candy, but they're not. They're small parts and a choking hazard. I don't recommend these for kids 5 and under.",
+    "featured": false,
+    "gallery": [
+      {
+        "photo": "mints-in-hand",
+        "alt": "Four pink mini dumplings in a palm"
+      },
+      {
+        "photo": "mints-loose",
+        "alt": "Four pink mini dumplings"
+      }
+    ]
   },
   {
     "slug": "can-handle",
@@ -191,9 +239,9 @@
       }
     ],
     "details": {
-      "size": "Holds a 12 oz can. [FILL IN: standard, slim, or both]",
+      "size": "Fits slim 12 oz cans",
       "material": "PLA filament",
-      "care": "[FILL IN: care]"
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
     "notice": "I don't recommend this for kids 5 and under.",
     "featured": false
@@ -228,11 +276,21 @@
     "details": {
       "size": "[FILL IN: size]",
       "material": "PLA filament. [FILL IN: the metal parts]",
-      "care": "[FILL IN: care]"
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
-    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under.",
     "featured": false,
-    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live."
+    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live.",
+    "gallery": [
+      {
+        "photo": "energy-can-opener-3-colors",
+        "alt": "Four energy drink can openers in different colors"
+      },
+      {
+        "photo": "can-openers-all",
+        "alt": "Six can opener keychains in different colors"
+      }
+    ]
   },
   {
     "slug": "soda-can-opener",
@@ -264,11 +322,21 @@
     "details": {
       "size": "[FILL IN: size]",
       "material": "PLA filament. [FILL IN: the metal parts]",
-      "care": "[FILL IN: care]"
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
-    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under.",
     "featured": false,
-    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live."
+    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live.",
+    "gallery": [
+      {
+        "photo": "can-openers-all",
+        "alt": "Six can opener keychains in different colors"
+      },
+      {
+        "video": "soda-can-opener-video",
+        "alt": "Opening a can with the soda can opener"
+      }
+    ]
   },
   {
     "slug": "monstera-earrings",
@@ -298,10 +366,41 @@
     ],
     "details": {
       "size": "[FILL IN: size of each earring]",
-      "material": "PLA filament. [FILL IN: what the hooks are made of]",
-      "care": "[FILL IN: care]"
+      "material": "PLA filament. [FILL IN: double-check the hooks. Sterling silver, or gold colored?]",
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
-    "notice": "I don't recommend these for kids 5 and under. [FILL IN: small-parts notice, and any metal allergy note]",
+    "notice": "I don't recommend these for kids 5 and under.",
+    "featured": false,
+    "gallery": [
+      {
+        "photo": "monstera-earrings-3-card",
+        "alt": "Green monstera earrings on their card"
+      }
+    ]
+  },
+  {
+    "slug": "tree-earrings",
+    "status": "active",
+    "category": "extras",
+    "name": "Tree earrings",
+    "priceCents": null,
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [],
+    "photos": [],
+    "views": [
+      {
+        "photo": "tree-earrings",
+        "label": "",
+        "sameInEveryColor": true
+      }
+    ],
+    "details": {
+      "size": "[FILL IN: size of each earring]",
+      "material": "PLA filament. [FILL IN: double-check the hooks. Sterling silver, or gold colored?]",
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
+    },
+    "notice": "I don't recommend these for kids 5 and under.",
     "featured": false
   }
 ]

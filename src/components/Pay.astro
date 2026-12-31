@@ -1,0 +1,12 @@
+---
+// Payment links, from "payment" in site.json. Shoppers pay only after Shyla confirms the total.
+import site from "../data/site.json";
+---
+{site.payment.length > 0 && (
+  <div class="pay">
+    <p>Wait to pay until I confirm your total. Then use either one:</p>
+    <ul>
+      {site.payment.map((p) => <li><a class="link" href={p.url} target="_blank" rel="noopener">{p.name}: {p.handle}</a></li>)}
+    </ul>
+  </div>
+)}

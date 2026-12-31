@@ -26,8 +26,9 @@ const thumbs = !views && product.photos.length > 1
   : [];
 
 // Everything the color picker needs to swap photos.
-const picker = views && { base: to("/products/"), name: product.name, colors: photoColors, views };
-const about = product.shortDescription.startsWith("[FILL IN") ? `${product.name}, 3D printed by Shyla in your choice of color.` : product.shortDescription;
+const hasColors = product.options.some((o) => o.values.some((v) => findColor(v)));
+const picker = views && hasColors && { base: to("/products/"), name: product.name, colors: photoColors, views };
+const about = product.shortDescription.startsWith("[FILL IN") ? `${product.name}, 3D printed by Shyla${hasColors ? " in your choice of color" : ""}.` : product.shortDescription;
 
 const url = (path: string) => (site.domain ? new URL(path, site.domain).href : path);
 const schema: object[] = [];
@@ -68,9 +69,28 @@ if (site.domain) {
             </span>
           </div>
         ))}
+        {product.gallery.map((g) => (
+          <div class="slide" data-extra-slide>
+            <span class="frame frame-big">
+              {g.video
+                ? <video class="clip" src={g.video} data-poster={g.poster} width="1000" height="1000" muted loop playsinline preload="none" controls aria-label={g.alt}></video>
+                : <img src={g.src} alt={g.alt} width="1000" height="1000" class="photo" loading="lazy" />}
+            </span>
+          </div>
+        ))}
         {views && views.length > 1 && (
           <div class="views needs-js" role="group" aria-label="Which photo to show">
             {views.map((v, i) => <button type="button" data-view aria-pressed={String(i === 0)}>{v.label}</button>)}
+          </div>
+        )}
+        {product.gallery.length > 0 && (
+          <div class="thumbs thumbs-extra needs-js" role="group" aria-label="More photos and videos">
+            {product.mainThumb && <button type="button" data-view aria-pressed="true" aria-label={`Main photo: ${product.photos[0].alt}`}><img src={product.mainThumb} width="160" height="160" alt="" /></button>}
+            {product.gallery.map((g) => (
+              <button type="button" data-extra aria-pressed="false" class:list={{ "is-video": g.video }} aria-label={`${g.video ? "Video" : "Photo"}: ${g.alt}`}>
+                <img src={g.thumb} width="160" height="160" alt="" loading="lazy" />
+              </button>
+            ))}
           </div>
         )}
         {!views && product.photos.map((photo, i) => (
@@ -91,7 +111,7 @@ if (site.domain) {
 
       <div>
         <div class="product-head">
-          <p class="muted">{categoryLabel(product.category)}{placeholder && <span class="tag">Placeholder</span>}</p>
+          <p class="muted">{categoryLabel(product.category)}{placeholder && <span class="tag">Placeholder</span>}{product.launchNote && <span class="tag">Not on the live site yet</span>}</p>
           <h1 class="title">{product.name}</h1>
           <p class="price"><FillIn text={formatPrice(product.priceCents, site.currency)} /></p>
           <p><FillIn text={product.shortDescription} /></p>

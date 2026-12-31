@@ -8,7 +8,9 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/make-thumbs.mjs",
     "build": "astro build",
+    "build:preview": "node scripts/make-thumbs.mjs && SHOW_HELD=1 astro build",
     "preview": "astro preview",
     "check:launch": "node scripts/check-launch.mjs"
   },

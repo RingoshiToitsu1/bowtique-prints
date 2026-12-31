@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Pay from "../components/Pay.astro";
 import FillIn from "../components/FillIn.astro";
 import site from "../data/site.json";
 ---
@@ -7,6 +8,7 @@ import site from "../data/site.json";
   <div class="page inside">
     <h1>Shipping and returns</h1>
     <div class="policy">
+      <section><h2>How to pay</h2><Pay /></section>
       {site.shippingReturns.map((s) => <section><h2>{s.heading}</h2><p><FillIn text={s.text} /></p></section>)}
     </div>
   </div>

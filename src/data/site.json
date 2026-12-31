@@ -29,7 +29,7 @@
     },
     {
       "question": "Do I pay on this site?",
-      "answer": "Not right now. We'll sort out payment when we chat. [FILL IN: confirm Venmo and Cash App]"
+      "answer": "Not on the site itself. Message me first. Once I confirm your total, you can pay me on Venmo (@Shyla-McPherson) or Cash App ($SHYLAMC)."
     },
     {
       "question": "Can I choose the color?",
@@ -37,7 +37,7 @@
     },
     {
       "question": "Will my can fit?",
-      "answer": "My holders are for 12 oz cans. Those come in standard and slim shapes, so check the size on the product page first. [FILL IN: which shapes fit]"
+      "answer": "My can handle is made for slim 12 oz cans, the tall skinny kind."
     },
     {
       "question": "Are these okay for kids?",
@@ -45,7 +45,7 @@
     },
     {
       "question": "How long will it take?",
-      "answer": "It depends on the print, but most take a couple of hours to make. Once it ships, it usually takes about a week to get to you."
+      "answer": "Orders usually ship within 3 to 5 days, depending on how big the order is. After that, it usually takes about a week to get to you."
     },
     {
       "question": "Can I return something?",
@@ -53,17 +53,17 @@
     },
     {
       "question": "How do I care for my print?",
-      "answer": "[FILL IN: care advice, including heat and dishwasher]"
+      "answer": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     }
   ],
   "shippingReturns": [
     {
       "heading": "Where I ship",
-      "text": "I ship with USPS. [FILL IN: anywhere in the US, or other countries too]"
+      "text": "I ship within the US for now, with USPS."
     },
     {
       "heading": "Making time",
-      "text": "It depends on the print, but most take a couple of hours to make. A color I have to order takes longer. [FILL IN: how soon an order usually ships]"
+      "text": "Orders usually ship within 3 to 5 days, depending on how big the order is. A color I have to order takes longer."
     },
     {
       "heading": "Shipping cost",
@@ -83,7 +83,7 @@
     },
     {
       "heading": "Damaged or wrong items",
-      "text": "I package every order carefully so it doesn't break. [FILL IN: what you'll do if something still shows up broken or wrong]"
+      "text": "I package every order carefully so it doesn't break. If something still shows up broken or wrong, message me and I'll replace it. [FILL IN: who pays shipping on the replacement]"
     },
     {
       "heading": "Cancelling an order",
@@ -103,7 +103,7 @@
       },
       {
         "heading": "How long I keep things",
-        "text": "[FILL IN: how long messages and order details are kept]"
+        "text": "I keep messages and order details for about 6 months."
       },
       {
         "heading": "Who hosts this site",
@@ -114,5 +114,17 @@
         "text": "[FILL IN: last updated date]"
       }
     ]
-  }
+  },
+  "payment": [
+    {
+      "name": "Venmo",
+      "handle": "@Shyla-McPherson",
+      "url": "https://venmo.com/u/Shyla-McPherson"
+    },
+    {
+      "name": "Cash App",
+      "handle": "$SHYLAMC",
+      "url": "https://cash.app/$SHYLAMC"
+    }
+  ]
 }

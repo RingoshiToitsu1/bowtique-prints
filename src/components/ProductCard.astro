@@ -13,6 +13,7 @@ const Heading = level;
     <Heading class="card-name">{product.name}</Heading>
     <span class="card-price"><FillIn text={formatPrice(product.priceCents, site.currency)} /></span>
     {product.status === "placeholder" && <span class="tag">Placeholder</span>}
+    {product.launchNote && <span class="tag">Not on the live site yet</span>}
     {product.status === "sold-out" && <span class="tag">Sold out</span>}
   </a>
 </li>

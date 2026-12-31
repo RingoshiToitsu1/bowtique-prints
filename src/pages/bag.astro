@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Pay from "../components/Pay.astro";
 import MessagePanel from "../components/MessagePanel.astro";
 import site from "../data/site.json";
 import { bagCatalogue, publicSite } from "../lib/products.js";
@@ -22,6 +23,7 @@ const data = JSON.stringify({ catalogue: await bagCatalogue(), photoBase: to("/p
           <p data-nothing hidden>Everything in your bag is sold out right now.</p>
           <p class="muted">Shipping and any tax aren't included here.</p>
           <button type="button" class="button" data-order>{getAdapter(site).label}</button>
+          <Pay />
         </div>
       </div>
     </div>
