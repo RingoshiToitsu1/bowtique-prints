@@ -1,7 +1,8 @@
 ---
 // The homepage sign. When the page opens, a nozzle prints its words: a white base layer, then the pink letters.
-// The finished picture is always the real banner. The pieces in src/assets/brand/3d/ were cut from it,
-// so if the banner ever changes, set `animate` to false until new pieces are made.
+// The finished picture is always the real banner (src/assets/brand/banner.png). The layers in src/assets/brand/3d/
+// come from the designer's matching files: no words, white base only, and words only.
+// If the banner ever changes, set `animate` to false until matching layers are ready.
 import { Picture, getImage } from "astro:assets";
 import blank from "../assets/brand/3d/print-blank.png";
 import white1 from "../assets/brand/3d/print-white-1.png";
@@ -19,7 +20,7 @@ const nozzleSrc = await webp(nozzle, 160);
     sizes="(min-width: 1000px) 690px, 96vw" formats={["avif", "webp"]} quality={80} class="banner" loading="eager" fetchpriority="high" />
   {animate && (
     <div class="print" data-print aria-hidden="true">
-      {layers.map((src) => <img src={src} alt="" width="907" height="295" data-layer />)}
+      {layers.map((src) => <img src={src} alt="" width="1210" height="394" data-layer />)}
       <img class="nozzle" src={nozzleSrc} alt="" width="160" height="191" data-nozzle />
     </div>
   )}

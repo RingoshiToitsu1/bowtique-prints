@@ -44,7 +44,7 @@ For Shyla's photo on the About page, save `shyla.jpg` or `shyla.png` in the same
 
 ## The homepage banner
 
-The big picture on the homepage is `src/assets/brand/banner.png`. Its words get 3D printed when the page opens. That uses pieces cut from this exact banner, in `src/assets/brand/3d/`. If you change the banner, the pieces need remaking. Until then, turn the printing off by adding `animate={false}` to `<PrintedBanner … />` in `src/pages/index.astro`. Swap that file to change it. Remove it and the first featured product photo shows there instead. If the picture changes, update its description too: `bannerAlt` in `src/data/site.json`.
+The big picture on the homepage is `src/assets/brand/banner.png`. Its words get 3D printed when the page opens. That uses layers that match this exact banner, in `src/assets/brand/3d/`. If you change the banner, new layers are needed: no words, white base only, and words only, all lined up. Until then, turn the printing off by adding `animate={false}` to `<PrintedBanner … />` in `src/pages/index.astro`. Swap that file to change it. Remove it and the first featured product photo shows there instead. If the picture changes, update its description too: `bannerAlt` in `src/data/site.json`.
 
 ## Add a product
 

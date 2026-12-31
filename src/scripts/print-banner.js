@@ -6,6 +6,11 @@ const print = sign && $("[data-print]", sign);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const finish = () => { sign.classList.add("is-ready", "is-done"); print?.remove(); };
+// The printed layers melt into the real, finished banner underneath.
+const settle = () => {
+  sign.classList.add("is-done");
+  print.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: "ease-out", fill: "forwards" }).finished.then(finish, finish);
+};
 
 // Where each line of words sits inside the printed area, as fractions of its width and height.
 const LINES = [
@@ -57,7 +62,7 @@ async function run() {
       t -= MOVE;
     }
     if (t < 260) { place(0.05, 0.3 - 0.8 * (t / 260), 1 - t / 260); return requestAnimationFrame(frame); }
-    finish();
+    settle();
   };
   requestAnimationFrame(frame);
 }
