@@ -88,6 +88,7 @@ In `products.json`, `views` lists each photo:
 `"views": [{ "photo": "dragon-egg-closed", "label": "Closed", "realColor": "Silk Blue Purple Black" }]`
 
 - `label` is the button that switches photos. Leave it empty if there's only one.
+- Renaming a color? Its photo files keep their old name. Add the new name to `FILE_NAMES` in `src/lib/photos.js` (Silk Red, Hot Pink and Beige are already there).
 - `realColor` is the color that was really photographed, so the "Simulated color" label stays off it.
 - `sameInEveryColor: true` is for a photo that never changes, like the back of the earrings. It only needs the `-original` file.
 

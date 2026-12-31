@@ -4,7 +4,7 @@
     "status": "active",
     "category": "fidgets",
     "name": "Dragon egg",
-    "priceCents": null,
+    "priceCents": 800,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [
@@ -28,10 +28,10 @@
     ],
     "details": {
       "size": "[FILL IN: size, closed and open]",
-      "material": "[FILL IN: material]",
+      "material": "PLA filament",
       "care": "[FILL IN: care]"
     },
-    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
     "featured": true
   },
   {
@@ -39,7 +39,7 @@
     "status": "active",
     "category": "fidgets",
     "name": "Star spinner",
-    "priceCents": null,
+    "priceCents": 600,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [
@@ -61,10 +61,10 @@
     ],
     "details": {
       "size": "[FILL IN: size]",
-      "material": "[FILL IN: material]",
+      "material": "PLA filament",
       "care": "[FILL IN: care]"
     },
-    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
     "featured": false
   },
   {
@@ -72,7 +72,7 @@
     "status": "active",
     "category": "fidgets",
     "name": "Spiral ball",
-    "priceCents": null,
+    "priceCents": 400,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [
@@ -96,10 +96,10 @@
     ],
     "details": {
       "size": "[FILL IN: size, closed and open]",
-      "material": "[FILL IN: material]",
+      "material": "PLA filament",
       "care": "[FILL IN: care]"
     },
-    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
     "featured": false
   },
   {
@@ -107,7 +107,7 @@
     "status": "active",
     "category": "fidgets",
     "name": "Square clicker",
-    "priceCents": null,
+    "priceCents": 400,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [
@@ -121,20 +121,20 @@
       {
         "photo": "square-clicker-1",
         "label": "Up",
-        "realColor": "Rilievo Magenta"
+        "realColor": "Hot Pink"
       },
       {
         "photo": "square-clicker-2-pressed",
         "label": "Pressed",
-        "realColor": "Rilievo Magenta"
+        "realColor": "Hot Pink"
       }
     ],
     "details": {
       "size": "[FILL IN: size]",
-      "material": "[FILL IN: material, including the chain and the switch inside]",
+      "material": "PLA filament. [FILL IN: the chain and the switch inside]",
       "care": "[FILL IN: care]"
     },
-    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
     "featured": false,
     "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live."
   },
@@ -143,7 +143,7 @@
     "status": "active",
     "category": "fidgets",
     "name": "Mints fidget bag",
-    "priceCents": null,
+    "priceCents": 300,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [
@@ -157,15 +157,15 @@
       {
         "photo": "mints-bag",
         "label": "",
-        "realColor": "Rilievo Magenta"
+        "realColor": "Hot Pink"
       }
     ],
     "details": {
-      "size": "[FILL IN: size of each piece, and how many come in the bag]",
-      "material": "[FILL IN: material]",
+      "size": "10 pieces in each bag. [FILL IN: size of each piece]",
+      "material": "PLA filament",
       "care": "[FILL IN: care]"
     },
-    "notice": "[FILL IN: age guidance and small-parts notice, including that these are not candy and must not be eaten]",
+    "notice": "These are fidgets, not candy. Don't eat them. I don't recommend these for kids 5 and under. [FILL IN: small-parts notice]",
     "featured": false
   },
   {
@@ -173,7 +173,7 @@
     "status": "active",
     "category": "can-holders",
     "name": "Can handle",
-    "priceCents": null,
+    "priceCents": 800,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [
@@ -191,11 +191,11 @@
       }
     ],
     "details": {
-      "size": "[FILL IN: which cans it fits: standard 12 oz, slim 12 oz, or both]",
-      "material": "[FILL IN: material]",
+      "size": "Holds a 12 oz can. [FILL IN: standard, slim, or both]",
+      "material": "PLA filament",
       "care": "[FILL IN: care]"
     },
-    "notice": "[FILL IN: age guidance and any use notice]",
+    "notice": "I don't recommend this for kids 5 and under.",
     "featured": false
   },
   {
@@ -203,7 +203,7 @@
     "status": "active",
     "category": "keychains",
     "name": "Energy drink can opener",
-    "priceCents": null,
+    "priceCents": 400,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [
@@ -227,10 +227,10 @@
     ],
     "details": {
       "size": "[FILL IN: size]",
-      "material": "[FILL IN: material, including the metal parts]",
+      "material": "PLA filament. [FILL IN: the metal parts]",
       "care": "[FILL IN: care]"
     },
-    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
     "featured": false,
     "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live."
   },
@@ -239,7 +239,7 @@
     "status": "active",
     "category": "keychains",
     "name": "Soda can opener",
-    "priceCents": null,
+    "priceCents": 400,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [
@@ -263,10 +263,10 @@
     ],
     "details": {
       "size": "[FILL IN: size]",
-      "material": "[FILL IN: material, including the metal parts]",
+      "material": "PLA filament. [FILL IN: the metal parts]",
       "care": "[FILL IN: care]"
     },
-    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "notice": "I don't recommend this for kids 5 and under. [FILL IN: small-parts notice]",
     "featured": false,
     "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live."
   },
@@ -275,7 +275,7 @@
     "status": "active",
     "category": "extras",
     "name": "Monstera earrings",
-    "priceCents": null,
+    "priceCents": 500,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [
@@ -298,10 +298,10 @@
     ],
     "details": {
       "size": "[FILL IN: size of each earring]",
-      "material": "[FILL IN: material, including what the hooks are made of]",
+      "material": "PLA filament. [FILL IN: what the hooks are made of]",
       "care": "[FILL IN: care]"
     },
-    "notice": "[FILL IN: age guidance, small-parts notice, and any metal allergy note]",
+    "notice": "I don't recommend these for kids 5 and under. [FILL IN: small-parts notice, and any metal allergy note]",
     "featured": false
   }
 ]

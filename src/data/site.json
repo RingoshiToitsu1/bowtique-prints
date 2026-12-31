@@ -5,7 +5,7 @@
   "checkout": "message",
   "contact": {
     "facebookPageUrl": "https://www.facebook.com/profile.php?id=61598209143596",
-    "facebookChatUrl": null,
+    "facebookChatUrl": "https://m.me/61598209143596",
     "email": null
   },
   "tagline": "Cute 3D printed fidgets, can holders & keychains. Made by Shyla.",
@@ -41,7 +41,7 @@
     },
     {
       "question": "Are these okay for kids?",
-      "answer": "Some prints are small or have small parts. Please read the notice on each product page. [FILL IN: age guidance]"
+      "answer": "I don't recommend them for kids 5 and under. Some prints are small or have small parts, so please read the notice on each product page."
     },
     {
       "question": "How long will it take?",
@@ -49,7 +49,7 @@
     },
     {
       "question": "Can I return something?",
-      "answer": "[FILL IN: returns answer]"
+      "answer": "I don't take returns or exchanges."
     },
     {
       "question": "How do I care for my print?",
@@ -75,19 +75,19 @@
     },
     {
       "heading": "Local pickup",
-      "text": "[FILL IN: whether you offer local pickup, and how]"
+      "text": "If you're close by, we may be able to do local pickup. Message me and ask."
     },
     {
       "heading": "Returns and exchanges",
-      "text": "[FILL IN: returns and exchanges policy]"
+      "text": "I don't take returns or exchanges."
     },
     {
       "heading": "Damaged or wrong items",
-      "text": "[FILL IN: what happens if an item is damaged or wrong]"
+      "text": "I package every order carefully so it doesn't break. [FILL IN: what you'll do if something still shows up broken or wrong]"
     },
     {
       "heading": "Cancelling an order",
-      "text": "[FILL IN: how and when an order can be cancelled]"
+      "text": "You can cancel up to one hour after I confirm your order. After that, it may already be in production."
     }
   ],
   "privacy": {
