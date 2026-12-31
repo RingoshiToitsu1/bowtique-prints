@@ -1,11 +1,12 @@
 ---
-import { to } from "../lib/links.js";
 import Base from "../layouts/Base.astro";
 import MessagePanel from "../components/MessagePanel.astro";
 import site from "../data/site.json";
 import { bagCatalogue, publicSite } from "../lib/products.js";
+import { photoColors } from "../lib/colors.js";
+import { to } from "../lib/links.js";
 import { getAdapter } from "../lib/checkout/index.js";
-const data = JSON.stringify({ catalogue: await bagCatalogue(), site: publicSite }).replace(/</g, "\\u003c");
+const data = JSON.stringify({ catalogue: await bagCatalogue(), photoBase: to("/products/"), photoColors, site: publicSite }).replace(/</g, "\\u003c");
 ---
 <Base title="Your bag | Bowtique Prints by Shyla" description="The prints you've picked. Message me to order." noindex>
   <div class="page inside">

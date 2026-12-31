@@ -64,6 +64,8 @@ Open `src/data/products.json`. Copy one whole product, from `{` to `}`, paste it
 | `details` | `size`, `material` and `care` |
 | `notice` | Age and small-parts wording. Every product needs one. It prints exactly as you type it. |
 | `featured` | `true` marks a favorite. If the homepage banner is ever removed, the first favorite with a photo shows there. |
+| `views` | Optional. Color photos, for products whose picture changes with the color. See "Color photos" below. |
+| `launchNote` | Optional. A reminder that shows in `npm run check:launch` until you delete it. Customers never see it. |
 
 If something is wrong, the build stops and says which product and which field.
 
@@ -76,6 +78,20 @@ If something is wrong, the build stops and says which product and which field.
 - **Offer every color on a product:** `"options": [{ "name": "Color", "values": "all-colors" }]`
 - **Offer only some:** list the names, spelled the same way: `"values": ["Pink", "Glow Pink"]`. They still get their dots.
 - **Two-part prints:** use two choices, like `"Body color"` and `"Handle color"`.
+
+## Color photos
+
+These live in `public/products/` and are used exactly as they are. Each picture is square and named `photo-color.webp`, like `dragon-egg-closed-silk-rainbow.webp`. The real photo ends in `-original.webp`.
+
+In `products.json`, `views` lists each photo:
+
+`"views": [{ "photo": "dragon-egg-closed", "label": "Closed", "realColor": "Silk Blue Purple Black" }]`
+
+- `label` is the button that switches photos. Leave it empty if there's only one.
+- `realColor` is the color that was really photographed, so the "Simulated color" label stays off it.
+- `sameInEveryColor: true` is for a photo that never changes, like the back of the earrings. It only needs the `-original` file.
+
+A color with `"photos": true` in `colors.json` needs a picture for every view, or the build stops and says which one is missing. Black and Green have no pictures yet, so they show the real photo with a short note.
 
 ## Add photos
 

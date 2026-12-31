@@ -1,12 +1,13 @@
 import { to } from "../lib/links.js";
 import * as bag from "../lib/bag.js";
+import { photoFile } from "../lib/photos.js";
 import { formatPrice } from "../lib/format.js";
 import { startCheckout } from "../lib/checkout/index.js";
 import { $, el, icon, readJson, say, withFillIns } from "./dom.js";
 import { openMessagePanel } from "./message-panel.js";
 import { setUpStepper } from "./stepper.js";
 
-const { catalogue, site } = readJson("bag-data");
+const { catalogue, site, photoBase, photoColors } = readJson("bag-data");
 const list = $("[data-lines]");
 const full = $("[data-full]");
 const empty = $("[data-empty]");
@@ -33,8 +34,11 @@ function lineView(line) {
   const chosen = Object.entries(line.options).map(([n, v]) => `${n}: ${v}`).join(", ");
   const label = chosen ? `${product.name}, ${chosen}` : product.name;
 
-  const photo = product.thumb
-    ? el("img", { src: product.thumb, alt: product.alt, width: 240, height: 240, class: "bag-photo" })
+  // Show the print in the color they picked, when there is a picture of it.
+  const color = Object.values(line.options).find((v) => photoColors.includes(v));
+  const picture = product.view && color ? photoBase + photoFile(product.view, color) : product.thumb;
+  const photo = picture
+    ? el("img", { src: picture, alt: color ? `${color} ${product.name.charAt(0).toLowerCase()}${product.name.slice(1)}` : product.alt, width: 240, height: 240, class: "bag-photo" })
     : el("span", { class: "no-photo bag-photo", "aria-hidden": "true" });
 
   let quantity = null;

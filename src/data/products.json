@@ -1,16 +1,33 @@
 [
   {
-    "slug": "placeholder-fidget",
-    "status": "placeholder",
+    "slug": "dragon-egg",
+    "status": "active",
     "category": "fidgets",
-    "name": "Placeholder fidget",
+    "name": "Dragon egg",
     "priceCents": null,
-    "shortDescription": "Sample product. Swap in a real fidget.",
-    "description": "[FILL IN: what it is, how it moves, how it feels in the hand]",
-    "options": [{ "name": "Color", "values": "all-colors" }],
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [
+      {
+        "name": "Color",
+        "values": "all-colors"
+      }
+    ],
     "photos": [],
+    "views": [
+      {
+        "photo": "dragon-egg-closed",
+        "label": "Closed",
+        "realColor": "Silk Blue Purple Black"
+      },
+      {
+        "photo": "dragon-egg-open",
+        "label": "Open",
+        "realColor": "Silk Blue Purple Black"
+      }
+    ],
     "details": {
-      "size": "[FILL IN: size]",
+      "size": "[FILL IN: size, closed and open]",
       "material": "[FILL IN: material]",
       "care": "[FILL IN: care]"
     },
@@ -18,57 +35,273 @@
     "featured": true
   },
   {
-    "slug": "placeholder-can-holder",
-    "status": "placeholder",
-    "category": "can-holders",
-    "name": "Placeholder 12 oz can holder",
+    "slug": "star-spinner",
+    "status": "active",
+    "category": "fidgets",
+    "name": "Star spinner",
     "priceCents": null,
-    "shortDescription": "Sample product. Swap in a real can holder.",
-    "description": "[FILL IN: style, handle or no handle, how the can sits]",
-    "options": [{ "name": "Color", "values": "all-colors" }],
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [
+      {
+        "name": "Color",
+        "values": "all-colors"
+      }
+    ],
     "photos": [],
+    "views": [
+      {
+        "photo": "star-spinner-raised",
+        "label": "Raised"
+      },
+      {
+        "photo": "star-spinner-flat",
+        "label": "Flat"
+      }
+    ],
     "details": {
-      "size": "[FILL IN: fits standard 12 oz, slim 12 oz, or both]",
+      "size": "[FILL IN: size]",
+      "material": "[FILL IN: material]",
+      "care": "[FILL IN: care]"
+    },
+    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "featured": false
+  },
+  {
+    "slug": "spiral-ball",
+    "status": "active",
+    "category": "fidgets",
+    "name": "Spiral ball",
+    "priceCents": null,
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [
+      {
+        "name": "Color",
+        "values": "all-colors"
+      }
+    ],
+    "photos": [],
+    "views": [
+      {
+        "photo": "spiral-ball-closed",
+        "label": "Closed",
+        "realColor": "Silk Green Red"
+      },
+      {
+        "photo": "spiral-ball-open",
+        "label": "Open",
+        "realColor": "Silk Green Red"
+      }
+    ],
+    "details": {
+      "size": "[FILL IN: size, closed and open]",
+      "material": "[FILL IN: material]",
+      "care": "[FILL IN: care]"
+    },
+    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "featured": false
+  },
+  {
+    "slug": "square-clicker",
+    "status": "active",
+    "category": "fidgets",
+    "name": "Square clicker",
+    "priceCents": null,
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [
+      {
+        "name": "Color",
+        "values": "all-colors"
+      }
+    ],
+    "photos": [],
+    "views": [
+      {
+        "photo": "square-clicker-1",
+        "label": "Up",
+        "realColor": "Rilievo Magenta"
+      },
+      {
+        "photo": "square-clicker-2-pressed",
+        "label": "Pressed",
+        "realColor": "Rilievo Magenta"
+      }
+    ],
+    "details": {
+      "size": "[FILL IN: size]",
+      "material": "[FILL IN: material, including the chain and the switch inside]",
+      "care": "[FILL IN: care]"
+    },
+    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "featured": false,
+    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live."
+  },
+  {
+    "slug": "mints-fidget-bag",
+    "status": "active",
+    "category": "fidgets",
+    "name": "Mints fidget bag",
+    "priceCents": null,
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [
+      {
+        "name": "Color",
+        "values": "all-colors"
+      }
+    ],
+    "photos": [],
+    "views": [
+      {
+        "photo": "mints-bag",
+        "label": "",
+        "realColor": "Rilievo Magenta"
+      }
+    ],
+    "details": {
+      "size": "[FILL IN: size of each piece, and how many come in the bag]",
+      "material": "[FILL IN: material]",
+      "care": "[FILL IN: care]"
+    },
+    "notice": "[FILL IN: age guidance and small-parts notice, including that these are not candy and must not be eaten]",
+    "featured": false
+  },
+  {
+    "slug": "can-handle",
+    "status": "active",
+    "category": "can-holders",
+    "name": "Can handle",
+    "priceCents": null,
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [
+      {
+        "name": "Color",
+        "values": "all-colors"
+      }
+    ],
+    "photos": [],
+    "views": [
+      {
+        "photo": "can-handle",
+        "label": "",
+        "realColor": "Sparkle Black"
+      }
+    ],
+    "details": {
+      "size": "[FILL IN: which cans it fits: standard 12 oz, slim 12 oz, or both]",
       "material": "[FILL IN: material]",
       "care": "[FILL IN: care]"
     },
     "notice": "[FILL IN: age guidance and any use notice]",
-    "featured": true
+    "featured": false
   },
   {
-    "slug": "placeholder-keychain",
-    "status": "placeholder",
+    "slug": "energy-drink-can-opener",
+    "status": "active",
     "category": "keychains",
-    "name": "Placeholder keychain",
+    "name": "Energy drink can opener",
     "priceCents": null,
-    "shortDescription": "Sample product. Swap in a real keychain.",
-    "description": "[FILL IN: what it is and what the ring or clip is like]",
-    "options": [{ "name": "Color", "values": "all-colors" }],
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [
+      {
+        "name": "Color",
+        "values": "all-colors"
+      }
+    ],
     "photos": [],
+    "views": [
+      {
+        "photo": "energy-can-opener-1",
+        "label": "Flat",
+        "realColor": "White"
+      },
+      {
+        "photo": "energy-can-opener-2-can",
+        "label": "In use",
+        "realColor": "White"
+      }
+    ],
     "details": {
       "size": "[FILL IN: size]",
       "material": "[FILL IN: material, including the metal parts]",
       "care": "[FILL IN: care]"
     },
     "notice": "[FILL IN: age guidance and small-parts notice]",
-    "featured": true
+    "featured": false,
+    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live."
   },
   {
-    "slug": "placeholder-extra",
-    "status": "placeholder",
-    "category": "extras",
-    "name": "Placeholder extra",
+    "slug": "soda-can-opener",
+    "status": "active",
+    "category": "keychains",
+    "name": "Soda can opener",
     "priceCents": null,
-    "shortDescription": "Sample product. Swap in anything else you make.",
-    "description": "[FILL IN: what it is and what it's for]",
-    "options": [{ "name": "Color", "values": "all-colors" }],
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [
+      {
+        "name": "Color",
+        "values": "all-colors"
+      }
+    ],
     "photos": [],
+    "views": [
+      {
+        "photo": "soda-can-opener-1",
+        "label": "Flat",
+        "realColor": "Grey"
+      },
+      {
+        "photo": "soda-can-opener-2-can",
+        "label": "In use",
+        "realColor": "Grey"
+      }
+    ],
     "details": {
       "size": "[FILL IN: size]",
-      "material": "[FILL IN: material]",
+      "material": "[FILL IN: material, including the metal parts]",
       "care": "[FILL IN: care]"
     },
     "notice": "[FILL IN: age guidance and small-parts notice]",
-    "featured": true
+    "featured": false,
+    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live."
+  },
+  {
+    "slug": "monstera-earrings",
+    "status": "active",
+    "category": "extras",
+    "name": "Monstera earrings",
+    "priceCents": null,
+    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
+    "description": "[FILL IN: what it is and what people like about it]",
+    "options": [
+      {
+        "name": "Color",
+        "values": "all-colors"
+      }
+    ],
+    "photos": [],
+    "views": [
+      {
+        "photo": "monstera-earrings-1-front",
+        "label": "Front"
+      },
+      {
+        "photo": "monstera-earrings-2-back",
+        "label": "Back",
+        "sameInEveryColor": true
+      }
+    ],
+    "details": {
+      "size": "[FILL IN: size of each earring]",
+      "material": "[FILL IN: material, including what the hooks are made of]",
+      "care": "[FILL IN: care]"
+    },
+    "notice": "[FILL IN: age guidance, small-parts notice, and any metal allergy note]",
+    "featured": false
   }
 ]

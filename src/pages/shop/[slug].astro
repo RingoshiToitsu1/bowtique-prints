@@ -11,6 +11,7 @@ import site from "../../data/site.json";
 import { products } from "../../lib/products.js";
 import { categoryLabel } from "../../lib/categories.js";
 import { findColor } from "../../lib/colors.js";
+import { photoColors } from "../../lib/colors.js";
 import { formatPrice } from "../../lib/format.js";
 
 export function getStaticPaths() {
@@ -19,17 +20,22 @@ export function getStaticPaths() {
 const { product } = Astro.props;
 const placeholder = product.status === "placeholder";
 const soldOut = product.status === "sold-out";
-const thumbs = product.photos.length > 1
+const views = product.views;
+const thumbs = !views && product.photos.length > 1
   ? await Promise.all(product.photos.map((p) => getImage({ src: p.image, width: 160, height: 160, format: "webp" })))
   : [];
+
+// Everything the color picker needs to swap photos.
+const picker = views && { base: to("/products/"), name: product.name, colors: photoColors, views };
+const about = product.shortDescription.startsWith("[FILL IN") ? `${product.name}, 3D printed by Shyla in your choice of color.` : product.shortDescription;
 
 const url = (path: string) => (site.domain ? new URL(path, site.domain).href : path);
 const schema: object[] = [];
 if (!placeholder && product.priceCents !== null && product.photos.length) {
-  const images = await Promise.all(product.photos.map((p) => getImage({ src: p.image, width: Math.min(1200, p.image.width), format: "jpg" })));
+  const images = await Promise.all(product.photos.map((p) => p.src ? { src: p.src } : getImage({ src: p.image, width: Math.min(1200, p.image.width), format: "jpg" })));
   schema.push({
     "@context": "https://schema.org", "@type": "Product",
-    name: product.name, description: product.shortDescription, sku: product.slug,
+    name: product.name, description: about, sku: product.slug,
     image: images.map((i) => url(i.src)),
     offers: {
       "@type": "Offer", price: (product.priceCents / 100).toFixed(2), priceCurrency: site.currency,
@@ -46,13 +52,28 @@ if (site.domain) {
   });
 }
 ---
-<Base title={`${product.name} | Bowtique Prints by Shyla`} description={product.shortDescription} noindex={placeholder} schema={schema}>
+<Base title={`${product.name} | Bowtique Prints by Shyla`} description={about} noindex={placeholder} schema={schema}>
   <div class="page inside">
     <a class="link back" href={to("/shop/")}>All prints</a>
     <article class="product">
       <div class="gallery">
         {product.photos.length === 0 && <span class="frame frame-big"><Photo /></span>}
-        {product.photos.map((photo, i) => (
+        {views && product.photos.map((photo, i) => (
+          <div class:list={["slide", { "is-current": i === 0 }]} data-view-slide>
+            <span class="frame frame-big">
+              <span class="color-photo" data-color-photo>
+                <img src={photo.src} alt={photo.alt} width="1000" height="1000" class="photo" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} />
+                <span class="color-note" data-color-note hidden>Simulated color. Actual color may vary slightly.</span>
+              </span>
+            </span>
+          </div>
+        ))}
+        {views && views.length > 1 && (
+          <div class="views needs-js" role="group" aria-label="Which photo to show">
+            {views.map((v, i) => <button type="button" data-view aria-pressed={String(i === 0)}>{v.label}</button>)}
+          </div>
+        )}
+        {!views && product.photos.map((photo, i) => (
           <div class:list={["slide", { "is-current": i === 0 }]} data-slide>
             <span class="frame frame-big"><Photo photo={photo} eager={i === 0} sizes="(min-width: 1000px) 560px, 92vw" /></span>
           </div>
@@ -85,7 +106,7 @@ if (site.domain) {
           <>
             <form class="add-form needs-js" data-add-form data-slug={product.slug} novalidate>
               {product.options.map((o, i) => (
-                <div data-option={o.name}><Choices legend={o.name} name={`option-${i}`} values={o.values} hint={o.values.some((v) => findColor(v)) ? "The dots are close, not exact. Not sure? Ask me." : undefined} /></div>
+                <div data-option={o.name} data-colors={picker && o.values.some((v) => findColor(v)) ? "" : undefined}><Choices shownPhoto={product.photos[0]?.src} legend={o.name} name={`option-${i}`} values={o.values} hint={o.values.some((v) => findColor(v)) ? "The dots are close, not exact. Not sure? Ask me." : undefined} /></div>
               ))}
               <div>
                 <span class="group-label" id="quantity-label">Quantity</span>
@@ -118,5 +139,13 @@ if (site.domain) {
       </div>
     </article>
   </div>
+  {picker && (
+    <div class="color-peek" data-peek aria-hidden="true" slot="after">
+      <img src={product.photos[0].src} alt="" width="1000" height="1000" />
+      <div><strong data-peek-name>As photographed</strong><span data-peek-note></span></div>
+    </div>
+  )}
+  {picker && <script is:inline type="application/json" id="picker-data" slot="after" set:html={JSON.stringify(picker).replace(/</g, "\\u003c")} />}
   <script>import "../../scripts/product.js";</script>
+  <script>import "../../scripts/color-photos.js";</script>
 </Base>

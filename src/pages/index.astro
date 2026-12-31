@@ -16,8 +16,8 @@ import { getAdapter } from "../lib/checkout/index.js";
 const byMessage = getAdapter(site).id === "message";
 // The banner fills the top spot. Remove src/assets/brand/banner.png and a product photo takes over.
 const banner = Object.values(import.meta.glob("../assets/brand/banner.{png,jpg,jpeg,webp}", { eager: true, import: "default" }))[0] as any;
-const heroPhoto = featured.find((p) => p.photos.length)?.photos[0];
-const photoFor = (id: string) => products.find((p) => p.category === id && p.photos.length)?.photos[0];
+const heroPhoto = featured.find((p) => p.photos.length && !p.launchNote)?.photos[0];
+const photoFor = (id: string) => products.find((p) => p.category === id && p.photos.length && !p.launchNote)?.photos[0];
 const steps = [
   ["Fill your bag.", "Add the prints you like."],
   ["Send me a message.", "Your bag becomes a message. You send it."],

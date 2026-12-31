@@ -3,12 +3,13 @@
 // tick boxes when `multiple` is set. Filament colors get a swatch and are sorted under their finish.
 import Icon from "./Icon.astro";
 import { findColor, swatchStyle } from "../lib/colors.js";
-const { legend, name, values, required = false, multiple = false, hint } = Astro.props;
+import { AS_SHOWN } from "../lib/photos.js";
+const { legend, name, values, required = false, multiple = false, hint, shownPhoto } = Astro.props;
 
 const isColors = values.some((v) => findColor(v));
 const groups = new Map<string, string[]>();
 for (const v of values) {
-  const g = isColors ? findColor(v)?.group ?? "Other" : "";
+  const g = v === AS_SHOWN ? "" : isColors ? findColor(v)?.group ?? "Other" : "";
   groups.set(g, [...(groups.get(g) ?? []), v]);
 }
 const described = [hint && `${name}-hint`, `${name}-error`].filter(Boolean).join(" ");
@@ -18,7 +19,7 @@ const described = [hint && `${name}-hint`, `${name}-error`].filter(Boolean).join
   {hint && <p class="help" id={`${name}-hint`}>{hint}</p>}
   {[...groups].map(([group, items]) => (
     <>
-      {groups.size > 1 && <p class="choice-group" aria-hidden="true">{group}</p>}
+      {groups.size > 1 && group && <p class="choice-group" aria-hidden="true">{group}</p>}
       <div class:list={["choice-row", { "color-row": isColors }]}>
         {items.map((value) => {
           const color = findColor(value);
@@ -27,7 +28,9 @@ const described = [hint && `${name}-hint`, `${name}-error`].filter(Boolean).join
               <input type={multiple ? "checkbox" : "radio"} name={name} value={value} aria-describedby={described} />
               {color
                 ? <span class="swatch" style={swatchStyle(color)}><Icon name="check" /></span>
-                : <Icon name="check" />}
+                : value === AS_SHOWN
+                  ? <span class="swatch swatch-photo" style={`background-image: url("${shownPhoto}")`}><Icon name="check" /></span>
+                  : <Icon name="check" />}
               <span>{value}</span>
             </label>
           );

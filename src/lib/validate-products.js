@@ -1,8 +1,9 @@
+import { AS_SHOWN, photoFile } from "./photos.js";
 // Checks products.json. Every problem is written so a non-developer can fix it.
 const STATUSES = ["placeholder", "active", "sold-out", "hidden"];
 const isText = (v) => typeof v === "string" && v.trim() !== "";
 
-export function validateProducts(products, categoryIds, photoFiles) {
+export function validateProducts(products, categoryIds, photoFiles, colorPhotoFiles, photoColors) {
   const problems = [];
   if (!Array.isArray(products)) throw new Error("products.json must be a list: it starts with [ and ends with ].");
   const seen = new Set();
@@ -47,6 +48,17 @@ export function validateProducts(products, categoryIds, photoFiles) {
         bad("photos", `"${photo.file}" isn't in src/assets/products/. Check the spelling and capital letters.`);
       if (!isText(photo.alt)) bad("photos", `"${photo.file}" has no alt text. Say what the photo shows in one line.`);
     });
+
+    if (p?.views !== undefined) {
+      if (!Array.isArray(p.views) || !p.views.length) bad("views", "must be a list with at least one photo, or leave it out.");
+      else p.views.forEach((v) => {
+        if (!isText(v?.photo)) return bad("views", "a view has no photo name.");
+        if (p.views.length > 1 && !isText(v.label)) bad("views", `"${v.photo}" needs a label for its button, like "Closed".`);
+        if (v.realColor && !photoColors.includes(v.realColor)) bad("views", `"${v.photo}": realColor "${v.realColor}" isn't one of the colors with photos.`);
+        const missing = [AS_SHOWN, ...(v.sameInEveryColor ? [] : photoColors)].map((c) => photoFile(v.photo, c)).filter((f) => !colorPhotoFiles.includes(f));
+        if (missing.length) bad("views", `missing from public/products/: ${missing.slice(0, 3).join(", ")}${missing.length > 3 ? ` and ${missing.length - 3} more` : ""}.`);
+      });
+    }
 
     for (const field of ["size", "material", "care"]) if (!isText(p?.details?.[field])) bad(`details.${field}`, "is missing or empty.");
   });

@@ -2,10 +2,12 @@
 // A square product photo, or the "Photo coming soon" panel in the same shape.
 import { Picture } from "astro:assets";
 const { photo, sizes = "100vw", eager = false, decorative = false } = Astro.props;
-const widths = photo ? [320, 480, 640, 960, 1280].filter((w) => w <= photo.image.width) : [];
-if (photo && !widths.length) widths.push(photo.image.width);
+const widths = photo?.image ? [320, 480, 640, 960, 1280].filter((w) => w <= photo.image.width) : [];
+if (photo?.image && !widths.length) widths.push(photo.image.width);
 ---
-{photo ? (
+{photo?.src ? (
+  <img src={photo.src} alt={decorative ? "" : photo.alt} width="1000" height="1000" class="photo" loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} decoding="async" />
+) : photo ? (
   <Picture
     src={photo.image} alt={decorative ? "" : photo.alt} widths={widths} sizes={sizes}
     formats={["avif", "webp"]} class="photo"

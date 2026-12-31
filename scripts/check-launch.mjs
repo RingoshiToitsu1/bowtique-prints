@@ -25,7 +25,8 @@ products.forEach((p) => walk(PRODUCTS, p, p.slug));
 for (const p of products) {
   if (p.status === "placeholder") add(PRODUCTS, `${p.slug}.status`, "Placeholder product. Swap in a real one, or hide it.");
   if (p.priceCents === null) add(PRODUCTS, `${p.slug}.priceCents`, "No price yet.");
-  if (!p.photos.length) add(PRODUCTS, `${p.slug}.photos`, "No photos yet.");
+  if (p.launchNote) add(PRODUCTS, `${p.slug}.launchNote`, p.launchNote);
+  if (!p.photos.length && !p.views?.length) add(PRODUCTS, `${p.slug}.photos`, "No photos yet.");
 }
 if (!products.length) add(PRODUCTS, "(whole file)", "There are no products to show.");
 if (!site.contact.facebookChatUrl && !site.contact.email)
