@@ -383,8 +383,10 @@ function start(matcap, collar, stopped) {
   let limit = 2;
   let dpr = 1;
   function draw() {
-    const w = innerWidth;
-    const h = innerHeight;
+    // The layer's own size, not the window's: the window's includes the scrollbar, which would pull the strand sideways.
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
     // Sharp on good screens, but never more than about 6 million dots on huge ones.
     dpr = Math.min(devicePixelRatio || 1, limit, Math.max(1, Math.sqrt(6e6 / (w * h))));
     const pw = Math.round(w * dpr);
