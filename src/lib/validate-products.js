@@ -71,7 +71,8 @@ export function validateProducts(products, categoryIds, photoFiles, colorPhotoFi
       });
     }
 
-    for (const field of ["size", "material", "care"]) if (!isText(p?.details?.[field])) bad(`details.${field}`, "is missing or empty.");
+    if (p?.details?.size !== null && !isText(p?.details?.size)) bad("details.size", "is empty. Type a size, or use null to leave it off the page.");
+    for (const field of ["material", "care"]) if (!isText(p?.details?.[field])) bad(`details.${field}`, "is missing or empty.");
   });
 
   if (problems.length)

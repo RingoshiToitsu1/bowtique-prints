@@ -27,7 +27,7 @@
       }
     ],
     "details": {
-      "size": "[FILL IN: size, closed and open]",
+      "size": null,
       "material": "PLA filament",
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
@@ -78,7 +78,7 @@
       }
     ],
     "details": {
-      "size": "[FILL IN: size]",
+      "size": null,
       "material": "PLA filament",
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
@@ -119,7 +119,7 @@
       }
     ],
     "details": {
-      "size": "[FILL IN: size, closed and open]",
+      "size": null,
       "material": "PLA filament",
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
@@ -154,13 +154,13 @@
       }
     ],
     "details": {
-      "size": "[FILL IN: size]",
-      "material": "PLA filament. [FILL IN: the chain and the switch inside]",
+      "size": null,
+      "material": "PLA filament",
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
     "notice": "I don't recommend this for kids 5 and under.",
     "featured": false,
-    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live.",
+    "launchNote": "Shows another company's name or logo. An \"inspired\" label isn't permission to use it. Delete this line only when you've decided to put it on the live site.",
     "gallery": [
       {
         "photo": "square-clicker-3-in-hand",
@@ -174,7 +174,8 @@
         "video": "square-clicker-video",
         "alt": "Pressing the square clicker with a thumb"
       }
-    ]
+    ],
+    "photoLabel": "Inspired design"
   },
   {
     "slug": "mini-dumplings",
@@ -199,7 +200,7 @@
       }
     ],
     "details": {
-      "size": "10 pieces in each bag. [FILL IN: size of each piece]",
+      "size": "10 pieces in each bag",
       "material": "PLA filament",
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
@@ -274,13 +275,13 @@
       }
     ],
     "details": {
-      "size": "[FILL IN: size]",
-      "material": "PLA filament. [FILL IN: the metal parts]",
+      "size": null,
+      "material": "PLA filament",
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
     "notice": "I don't recommend this for kids 5 and under.",
     "featured": false,
-    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live.",
+    "launchNote": "Shows another company's name or logo. An \"inspired\" label isn't permission to use it. Delete this line only when you've decided to put it on the live site.",
     "gallery": [
       {
         "photo": "energy-can-opener-3-colors",
@@ -290,7 +291,8 @@
         "photo": "can-openers-all",
         "alt": "Six can opener keychains in different colors"
       }
-    ]
+    ],
+    "photoLabel": "Inspired design"
   },
   {
     "slug": "soda-can-opener",
@@ -320,13 +322,13 @@
       }
     ],
     "details": {
-      "size": "[FILL IN: size]",
-      "material": "PLA filament. [FILL IN: the metal parts]",
+      "size": null,
+      "material": "PLA filament",
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
     "notice": "I don't recommend this for kids 5 and under.",
     "featured": false,
-    "launchNote": "The photos show another company's logo on the print. Get permission, or swap in a design without the logo, before this goes live.",
+    "launchNote": "Shows another company's name or logo. An \"inspired\" label isn't permission to use it. Delete this line only when you've decided to put it on the live site.",
     "gallery": [
       {
         "photo": "can-openers-all",
@@ -336,7 +338,8 @@
         "video": "soda-can-opener-video",
         "alt": "Opening a can with the soda can opener"
       }
-    ]
+    ],
+    "photoLabel": "Inspired design"
   },
   {
     "slug": "monstera-earrings",
@@ -365,8 +368,8 @@
       }
     ],
     "details": {
-      "size": "[FILL IN: size of each earring]",
-      "material": "PLA filament. [FILL IN: double-check the hooks. Sterling silver, or gold colored?]",
+      "size": null,
+      "material": "PLA filament, with metal hooks",
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
     "notice": "I don't recommend these for kids 5 and under.",
@@ -383,7 +386,7 @@
     "status": "active",
     "category": "extras",
     "name": "Tree earrings",
-    "priceCents": null,
+    "priceCents": 500,
     "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
     "description": "[FILL IN: what it is and what people like about it]",
     "options": [],
@@ -396,8 +399,8 @@
       }
     ],
     "details": {
-      "size": "[FILL IN: size of each earring]",
-      "material": "PLA filament. [FILL IN: double-check the hooks. Sterling silver, or gold colored?]",
+      "size": null,
+      "material": "PLA filament, with metal hooks",
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
     "notice": "I don't recommend these for kids 5 and under.",

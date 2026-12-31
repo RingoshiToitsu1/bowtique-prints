@@ -64,6 +64,7 @@ if (site.domain) {
             <span class="frame frame-big">
               <span class="color-photo" data-color-photo>
                 <img src={photo.src} alt={photo.alt} width="1000" height="1000" class="photo" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} />
+                {product.photoLabel && <span class="photo-label">{product.photoLabel}</span>}
                 <span class="color-note" data-color-note hidden>Simulated color. Actual color may vary slightly.</span>
               </span>
             </span>
@@ -75,6 +76,7 @@ if (site.domain) {
               {g.video
                 ? <video class="clip" src={g.video} data-poster={g.poster} width="1000" height="1000" muted loop playsinline preload="none" controls aria-label={g.alt}></video>
                 : <img src={g.src} alt={g.alt} width="1000" height="1000" class="photo" loading="lazy" />}
+              {product.photoLabel && <span class="photo-label">{product.photoLabel}</span>}
             </span>
           </div>
         ))}
@@ -139,6 +141,7 @@ if (site.domain) {
           </>
         )}
 
+        {product.photoLabel && <p class="muted">Inspired design. I'm not connected to the brand.</p>}
         <Notice text={product.notice} />
 
         <div class="product-more">
@@ -146,7 +149,7 @@ if (site.domain) {
           <section>
             <h2>Details</h2>
             <dl class="details">
-              <dt>Size</dt><dd><FillIn text={product.details.size} /></dd>
+              {product.details.size && <><dt>Size</dt><dd><FillIn text={product.details.size} /></dd></>}
               <dt>Material</dt><dd><FillIn text={product.details.material} /></dd>
               <dt>Care</dt><dd><FillIn text={product.details.care} /></dd>
             </dl>

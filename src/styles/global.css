@@ -408,3 +408,9 @@ html.js .sign-prints:not(.is-ready) .print { animation: print-away 1ms 3s forwar
   88% { transform: translateX(-3.5%) rotate(-4deg); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
+
+/* A short label on a product's photos, from "photoLabel" */
+.photo-label { position: absolute; z-index: 2; top: calc(var(--b) * -0.36); left: 50%; white-space: nowrap; padding: 0.15rem 0.7rem; border-radius: 1rem; background: rgb(255 255 255 / 0.94); color: var(--text); font-size: 0.875rem; font-weight: 600; line-height: 1.35; text-align: center; transform: translateX(-50%); }
+.color-photo .photo-label { top: calc(var(--b) * 0.16); }
+.card .photo-label { padding-inline: 0.5rem; font-size: 0.75rem; }
+.frame { position: relative; }

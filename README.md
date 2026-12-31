@@ -61,11 +61,12 @@ Open `src/data/products.json`. Copy one whole product, from `{` to `}`, paste it
 | `description` | The longer description |
 | `options` | Choices, like `[{ "name": "Color", "values": ["Pink", "White"] }]`, or `[]`. Every choice costs the same. A different price needs its own product. |
 | `photos` | `[{ "file": "pink-star-fidget-1.jpg", "alt": "Pink star fidget, front" }]`, or `[]` |
-| `details` | `size`, `material` and `care` |
+| `details` | `size`, `material` and `care`. Set `size` to `null` to leave it off the page. |
 | `notice` | Age and small-parts wording. Every product needs one. It prints exactly as you type it. |
 | `featured` | `true` marks a favorite. If the homepage banner is ever removed, the first favorite with a photo shows there. |
 | `views` | Optional. Color photos, for products whose picture changes with the color. See "Color photos" below. |
 | `gallery` | Optional. Real extra photos and short videos. See "Extra photos and videos" below. |
+| `photoLabel` | Optional. A few words shown on every photo of the product, like "Inspired design". |
 | `launchNote` | Optional. Holds a product back. While it's there, `npm run build` leaves out the product, its photos and its videos. Delete the line to let it go live. |
 
 If something is wrong, the build stops and says which product and which field.
