@@ -1,5 +1,5 @@
 ---
-// The satin ribbon. Each piece starts and ends pointing straight down, so they join into one line.
+// The printed strand, shaded like the round pink strand on the banner. Each piece starts and ends pointing straight down, so they join into one line.
 const { part, from = "right", to = "left", first = false } = Astro.props;
 const x = { left: 0, center: 50, right: 100 } as Record<string, number>;
 const paths: Record<string, [string, string]> = {
@@ -13,5 +13,5 @@ const paths: Record<string, [string, string]> = {
 const [box, d] = paths[part];
 ---
 <svg class:list={["ribbon", `ribbon-${part}`, `ribbon-at-${from}`, { "ribbon-first": first }]} viewBox={box} preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <path class="satin" d={d}></path><path class="shine" d={d}></path>
+  {["edge", "body", "round", "shine"].map((layer) => <path class={`strand-${layer}`} d={d}></path>)}
 </svg>

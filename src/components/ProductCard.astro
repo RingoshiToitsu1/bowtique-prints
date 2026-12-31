@@ -9,7 +9,7 @@ const Heading = level;
 ---
 <li class="card" data-category={product.category}>
   <a href={to(`/shop/${product.slug}/`)}>
-    <Photo photo={product.photos[0]} eager={eager} decorative sizes="(min-width: 1000px) 260px, (min-width: 640px) 31vw, 46vw" />
+    <span class="frame"><Photo photo={product.photos[0]} eager={eager} decorative sizes="(min-width: 1000px) 260px, (min-width: 640px) 31vw, 46vw" /></span>
     <Heading class="card-name">{product.name}</Heading>
     <span class="card-price"><FillIn text={formatPrice(product.priceCents, site.currency)} /></span>
     {product.status === "placeholder" && <span class="tag">Placeholder</span>}

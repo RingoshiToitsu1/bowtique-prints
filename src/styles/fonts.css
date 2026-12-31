@@ -1,4 +1,3 @@
 /* Self-hosted, Latin letters only. All three fonts use the SIL Open Font License. */
 @font-face { font-family: "Great Vibes"; font-weight: 400; font-display: swap; src: url("@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Lora Variable"; font-weight: 400 700; font-display: swap; src: url("@fontsource-variable/lora/files/lora-latin-wght-normal.woff2") format("woff2-variations"); }
 @font-face { font-family: "Nunito Sans Variable"; font-weight: 200 1000; font-display: swap; src: url("@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2") format("woff2-variations"); }

@@ -44,7 +44,7 @@ For Shyla's photo on the About page, save `shyla.jpg` or `shyla.png` in the same
 
 ## The homepage banner
 
-The big picture on the homepage is `src/assets/brand/banner.png`. Swap that file to change it. Remove it and the first featured product photo shows there instead. If the picture changes, update its description too: `bannerAlt` in `src/data/site.json`.
+The big picture on the homepage is `src/assets/brand/banner.png`. Its words get 3D printed when the page opens. That uses pieces cut from this exact banner, in `src/assets/brand/3d/`. If you change the banner, the pieces need remaking. Until then, turn the printing off by adding `animate={false}` to `<PrintedBanner … />` in `src/pages/index.astro`. Swap that file to change it. Remove it and the first featured product photo shows there instead. If the picture changes, update its description too: `bannerAlt` in `src/data/site.json`.
 
 ## Add a product
 
@@ -128,6 +128,10 @@ Custom requests keep using messages. Before switching, a developer needs to know
 
 There's no reviews section, on purpose. Once you have real reviews and permission to use them, add a section to `src/pages/index.astro` between "Hi, I'm Shyla" and "Good to know". Use people's real words. Don't add star ratings to the hidden search data in `src/pages/shop/[slug].astro`.
 
+## The 3D look
+
+The frames, header edge, bow and nozzle in `src/assets/brand/3d/` were cut from the logo and banner. Colors are in `src/styles/tokens.css`; `--hot` is the logo's lettering pink.
+
 ## Fonts
 
-Great Vibes, Lora and Nunito Sans, all under the SIL Open Font License, stored with the site.
+Great Vibes and Nunito Sans, both under the SIL Open Font License, stored with the site.

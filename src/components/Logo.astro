@@ -1,17 +1,13 @@
 ---
-// The logo with the name beside it. The picture is never redrawn or recolored.
-// logo-clear.png (see-through background) is used here. If it's ever removed, logo.png shows in a circle,
-// which only hides the plain corners of the picture, not the logo itself.
+// The 3D logo on its own. The name is already in it, so there's no text beside it.
+// Sharp copies are made for ordinary, double and triple density screens, so it's never stretched.
 import { getImage } from "astro:assets";
 const pick = (files: Record<string, any>) => Object.values(files)[0];
-const clear = pick(import.meta.glob("../assets/brand/logo-clear.{png,webp}", { eager: true, import: "default" }));
-const full = pick(import.meta.glob("../assets/brand/logo.{png,jpg,jpeg,webp}", { eager: true, import: "default" }));
-const source = clear ?? full;
-const image = source && (await getImage({ src: source, height: 240, width: Math.round((source.width / source.height) * 240), format: "webp", quality: 90 }));
+const source =
+  pick(import.meta.glob("../assets/brand/logo-clear.{png,webp}", { eager: true, import: "default" })) ??
+  pick(import.meta.glob("../assets/brand/logo.{png,jpg,jpeg,webp}", { eager: true, import: "default" }));
+const { size = 144 } = Astro.props;
+const at = (n: number) => getImage({ src: source, width: size * n, height: size * n, format: "webp", quality: 95 });
+const [one, two, three] = await Promise.all([at(1), at(2), at(3)]);
 ---
-{image && (
-  <span class:list={["logo-frame", { "logo-round": !clear }]}>
-    <img class="logo-image" src={image.src} width={image.attributes.width} height={image.attributes.height} alt="Bowtique Prints by Shyla logo" />
-  </span>
-)}
-<span class="wordmark"><span>Bowtique Prints</span> <span class="wordmark-by">by Shyla</span></span>
+<img class="logo-image" src={two.src} srcset={`${one.src} 1x, ${two.src} 2x, ${three.src} 3x`} width={size} height={size} alt="Bowtique Prints by Shyla logo" />

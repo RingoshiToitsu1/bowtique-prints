@@ -1,0 +1,26 @@
+---
+// The homepage sign. When the page opens, a nozzle prints its words: a white base layer, then the pink letters.
+// The finished picture is always the real banner. The pieces in src/assets/brand/3d/ were cut from it,
+// so if the banner ever changes, set `animate` to false until new pieces are made.
+import { Picture, getImage } from "astro:assets";
+import blank from "../assets/brand/3d/print-blank.png";
+import white1 from "../assets/brand/3d/print-white-1.png";
+import white2 from "../assets/brand/3d/print-white-2.png";
+import pink1 from "../assets/brand/3d/print-pink-1.png";
+import pink2 from "../assets/brand/3d/print-pink-2.png";
+import nozzle from "../assets/brand/3d/nozzle.png";
+const { banner, alt, animate = true } = Astro.props;
+const webp = async (src: any, width = src.width) => (await getImage({ src, width, format: "webp", quality: 88 })).src;
+const layers = await Promise.all([blank, white1, white2, pink1, pink2].map((i) => webp(i)));
+const nozzleSrc = await webp(nozzle, 160);
+---
+<div class:list={["sign", { "sign-prints": animate }]} data-sign>
+  <Picture src={banner} alt={alt} widths={[480, 720, 960, 1280, 1920].filter((w) => w <= banner.width)}
+    sizes="(min-width: 1000px) 690px, 96vw" formats={["avif", "webp"]} quality={80} class="banner" loading="eager" fetchpriority="high" />
+  {animate && (
+    <div class="print" data-print aria-hidden="true">
+      {layers.map((src) => <img src={src} alt="" width="907" height="295" data-layer />)}
+      <img class="nozzle" src={nozzleSrc} alt="" width="160" height="191" data-nozzle />
+    </div>
+  )}
+</div>

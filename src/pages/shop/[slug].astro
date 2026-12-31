@@ -51,10 +51,10 @@ if (site.domain) {
     <a class="link back" href={to("/shop/")}>All prints</a>
     <article class="product">
       <div class="gallery">
-        {product.photos.length === 0 && <Photo />}
+        {product.photos.length === 0 && <span class="frame frame-big"><Photo /></span>}
         {product.photos.map((photo, i) => (
           <div class:list={["slide", { "is-current": i === 0 }]} data-slide>
-            <Photo photo={photo} eager={i === 0} sizes="(min-width: 1000px) 560px, 92vw" />
+            <span class="frame frame-big"><Photo photo={photo} eager={i === 0} sizes="(min-width: 1000px) 560px, 92vw" /></span>
           </div>
         ))}
         {thumbs.length > 0 && (
