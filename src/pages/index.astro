@@ -48,7 +48,7 @@ const steps = [
       <ul class="kinds">
         {categories.map((c) => (
           <li><a href={to(`/shop/?category=${c.id}`)}>
-            <Photo photo={photoFor(c.id)} decorative sizes="(min-width: 640px) 31vw, 42vw" />
+            <Photo photo={photoFor(c.id)} decorative sizes="(min-width: 1000px) 260px, (min-width: 640px) 46vw, 42vw" />
             <div><h3>{c.label}</h3><p>{c.blurb}</p></div>
           </a></li>
         ))}

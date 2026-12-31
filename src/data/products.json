@@ -52,5 +52,23 @@
     },
     "notice": "[FILL IN: age guidance and small-parts notice]",
     "featured": true
+  },
+  {
+    "slug": "placeholder-extra",
+    "status": "placeholder",
+    "category": "extras",
+    "name": "Placeholder extra",
+    "priceCents": null,
+    "shortDescription": "Sample product. Swap in anything else you make.",
+    "description": "[FILL IN: what it is and what it's for]",
+    "options": [{ "name": "Color", "values": "all-colors" }],
+    "photos": [],
+    "details": {
+      "size": "[FILL IN: size]",
+      "material": "[FILL IN: material]",
+      "care": "[FILL IN: care]"
+    },
+    "notice": "[FILL IN: age guidance and small-parts notice]",
+    "featured": true
   }
 ]

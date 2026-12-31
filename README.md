@@ -50,7 +50,7 @@ Open `src/data/products.json`. Copy one whole product, from `{` to `}`, paste it
 |---|---|
 | `slug` | The web address, like `pink-star-fidget`. Lowercase, hyphens, never used twice. |
 | `status` | `active`, `sold-out`, `hidden` or `placeholder` |
-| `category` | `fidgets`, `can-holders` or `keychains` |
+| `category` | `fidgets`, `can-holders`, `keychains` or `extras` (anything that doesn't fit the first three) |
 | `name` | The product name |
 | `priceCents` | The price in cents, no quotes. `1250` shows as $12.50. |
 | `shortDescription` | One line, 90 characters or fewer |
@@ -65,7 +65,7 @@ If something is wrong, the build stops and says which product and which field.
 
 ## Filament colors
 
-`src/data/colors.json` holds every filament color, copied from the Print Shop Console on 30 December 2026. It's a copy, so a new spool there needs adding here too.
+`src/data/colors.json` holds every filament color, copied from the Print Shop Console on 30 December 2026, plus regular Black. It's a copy, so a new spool there needs adding here too.
 
 - **Out of a color?** Change its `available` to `false`. It disappears from every product and the custom form.
 - **New color?** Copy a line and change `name`, `group` and `swatch`. Two or more swatch codes make a blended dot.

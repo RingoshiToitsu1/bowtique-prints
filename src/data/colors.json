@@ -1,5 +1,6 @@
 [
   {"name": "White", "group": "Solid", "swatch": ["#f4f4f2"], "available": true},
+  {"name": "Black", "group": "Solid", "swatch": ["#1a1a1a"], "available": true},
   {"name": "Grey", "group": "Solid", "swatch": ["#8c8f94"], "available": true},
   {"name": "Pink", "group": "Solid", "swatch": ["#f4a3c0"], "available": true},
   {"name": "Rilievo Magenta", "group": "Solid", "swatch": ["#ec008c"], "available": true},
