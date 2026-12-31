@@ -34,9 +34,10 @@ The finished site is the `dist` folder. Any static host works (Netlify, Cloudfla
 
 ## The logo
 
-The final logo is `src/assets/brand/logo.png`. It's used in the header, the footer and as the picture when people share a link (sharing pictures need `domain` set).
+Both files are in `src/assets/brand/`:
 
-- **Clear-background version:** save it as `logo-clear.png` in the same folder. The header and footer switch to it on their own. Until then the full picture shows inside a circle, which hides its plain corners.
+- **`logo-clear.png`** (see-through background) is the one in the header and footer.
+- **`logo.png`** (full picture) shows when people share a link. That needs `domain` set.
 - **Browser tab and phone icons:** `public/favicon.png` and `public/apple-touch-icon.png`, both made from the logo.
 
 For Shyla's photo on the About page, save `shyla.jpg` or `shyla.png` in the same folder.

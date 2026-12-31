@@ -66,6 +66,8 @@ a { color: var(--button); text-underline-offset: 0.25em; }
 .logo-link { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; margin-right: auto; text-decoration: none; }
 .logo-frame { flex: none; width: 4.25rem; height: 4.25rem; }
 .logo-image { width: 100%; height: 100%; object-fit: contain; }
+/* The clear file has empty space around the seal, so it can be shown a little larger. */
+.logo-frame:not(.logo-round) .logo-image { transform: scale(1.12); }
 /* Hides the plain corners only: the seal and bow sit inside the circle. */
 .logo-round { overflow: hidden; border-radius: 50%; }
 .logo-round .logo-image { transform: scale(1.06) translateY(-1%); }
