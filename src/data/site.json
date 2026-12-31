@@ -1,6 +1,6 @@
 {
-  "launched": false,
-  "domain": null,
+  "launched": true,
+  "domain": "https://bowtique.shop",
   "currency": "USD",
   "checkout": "message",
   "contact": {
@@ -107,11 +107,11 @@
       },
       {
         "heading": "Who hosts this site",
-        "text": "[FILL IN: host name and what it logs]"
+        "text": "GitHub Pages hosts this site. GitHub logs visitors' IP addresses for security."
       },
       {
         "heading": "Last updated",
-        "text": "[FILL IN: last updated date]"
+        "text": "December 30, 2026"
       }
     ]
   },

@@ -151,6 +151,8 @@ npm run check:launch
 3. Set `launched` to `true`. Until then, every page tells Google not to list it.
 4. Run `npm run build` and upload the `dist` folder.
 
+The site is on GitHub Pages at bowtique.shop. Every push to `main` builds it and puts it up by itself.
+
 ## Add online payment later
 
 Ordering goes through one swappable file, so the pages don't change:

@@ -5,8 +5,8 @@
     "category": "fidgets",
     "name": "Dragon egg",
     "priceCents": 800,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "A scaly little egg that opens, twists and stretches out in your hand.",
+    "description": "Closed, it's an egg covered in scales. Open it up and it twists and stretches into a long curl, then goes right back to an egg. Tap a color to see it, and watch the video to see it move.",
     "options": [
       {
         "name": "Color",
@@ -58,8 +58,8 @@
     "category": "fidgets",
     "name": "Star spinner",
     "priceCents": 600,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "A star made of thin rings that rises and falls when you move the handle.",
+    "description": "Hold the handle and lift. The rings rise into a tall, pleated star. Lower it and it goes flat again. The video shows how it moves.",
     "options": [
       {
         "name": "Color",
@@ -97,8 +97,8 @@
     "category": "fidgets",
     "name": "Spiral ball",
     "priceCents": 400,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "A round ball with spiral lines that twists open and closed.",
+    "description": "It's a neat little ball until you twist it open. Twist it back and it's a ball again.",
     "options": [
       {
         "name": "Color",
@@ -132,8 +132,8 @@
     "category": "fidgets",
     "name": "Square clicker",
     "priceCents": 400,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "A chunky square button you press, on a little chain.",
+    "description": "Press the top down and it pops back up. It's small enough to hold in a few fingers, and it comes on a chain so you can clip it to your things.",
     "options": [
       {
         "name": "Color",
@@ -182,8 +182,8 @@
     "category": "extras",
     "name": "Mini dumplings",
     "priceCents": 300,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "A little bag of 10 tiny dumplings, just because they're cute.",
+    "description": "Ten mini 3D printed dumplings in a shiny bag. They don't do anything. They're just fun little things to have. They're not food, so please don't eat them.",
     "options": [
       {
         "name": "Color",
@@ -222,8 +222,8 @@
     "category": "can-holders",
     "name": "Can handle",
     "priceCents": 800,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "A handle for your slim 12 oz can, so your hand isn't on the can.",
+    "description": "Set your slim 12 oz can in the ring and hold it by the handle. Pick a color to match your drink, your outfit or your mood.",
     "options": [
       {
         "name": "Color",
@@ -252,8 +252,8 @@
     "category": "keychains",
     "name": "Energy drink can opener",
     "priceCents": 400,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "A keychain that helps you pop the tab on a can.",
+    "description": "It goes on your keys and helps you lift the tab on a can, which is nice if you have long nails. Pick the color you like.",
     "options": [
       {
         "name": "Color",
@@ -298,8 +298,8 @@
     "category": "keychains",
     "name": "Soda can opener",
     "priceCents": 400,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "A can-shaped keychain that helps you pop the tab.",
+    "description": "It looks like a little can and goes on your keys. Slide it under the tab and lift. The video shows how it works.",
     "options": [
       {
         "name": "Color",
@@ -344,8 +344,8 @@
     "category": "extras",
     "name": "Monstera earrings",
     "priceCents": 500,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "Monstera leaf earrings in the color you pick.",
+    "description": "A pair of 3D printed monstera leaves on hooks. They come on a card, so they're ready to give as a gift.",
     "options": [
       {
         "name": "Color",
@@ -384,8 +384,8 @@
     "category": "extras",
     "name": "Tree earrings",
     "priceCents": 500,
-    "shortDescription": "[FILL IN: one line about it, 90 characters or fewer]",
-    "description": "[FILL IN: what it is and what people like about it]",
+    "shortDescription": "White Christmas tree earrings with red stripes and green specks.",
+    "description": "A pair of little 3D printed Christmas trees on hooks. They come on a card, so they're ready to give as a gift.",
     "options": [],
     "photos": [],
     "views": [
