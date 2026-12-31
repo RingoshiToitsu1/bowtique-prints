@@ -9,17 +9,17 @@
     "email": null
   },
   "tagline": "Cute 3D printed fidgets, can holders & keychains. Made by Shyla.",
-  "replyTime": "[FILL IN: usual reply time]",
+  "replyTime": "usually within an hour",
   "home": {
     "bannerAlt": "Pink 3D sign tied with a bow, with a flower fidget, a can holder and a heart keychain. It says: Fidgets, can holders, keychains, and more.",
-    "aboutText": "I run Bowtique Prints. I make small things that are fun to use and pretty to look at. [FILL IN: one or two true sentences about how the shop started]"
+    "aboutText": "I run Bowtique Prints. I make small things that are fun to use and pretty to look at. It started when I got my husband a 3D printer as a gift, and it turned into something we could do together."
   },
   "about": {
     "photoAlt": "Shyla, who runs Bowtique Prints",
     "paragraphs": [
-      "Thanks for stopping by my little shop. [FILL IN: how it started]",
-      "[FILL IN: where the prints are made]",
-      "[FILL IN: what you love making most]"
+      "Thanks for stopping by my little shop. It started when I got my husband a 3D printer as a gift. It turned into something we could do together.",
+      "I make everything at home in Michigan.",
+      "Fidgets and can holders are my favorite things to make. I like to print things I'd want for myself."
     ]
   },
   "faq": [
@@ -29,11 +29,11 @@
     },
     {
       "question": "Do I pay on this site?",
-      "answer": "Not right now. We'll sort out payment when we chat. [FILL IN: ways to pay]"
+      "answer": "Not right now. We'll sort out payment when we chat. [FILL IN: confirm Venmo and Cash App]"
     },
     {
       "question": "Can I choose the color?",
-      "answer": "If a print comes in more than one color, you'll see the choices on its page. [FILL IN: other color requests]"
+      "answer": "If a print comes in more than one color, you'll see the choices on its page. Want a color you don't see? Ask me. I'd have to order it, so it takes longer and may cost a little more."
     },
     {
       "question": "Will my can fit?",
@@ -45,7 +45,7 @@
     },
     {
       "question": "How long will it take?",
-      "answer": "[FILL IN: making time and shipping time]"
+      "answer": "It depends on the print, but most take a couple of hours to make. Once it ships, it usually takes about a week to get to you."
     },
     {
       "question": "Can I return something?",
@@ -57,26 +57,62 @@
     }
   ],
   "shippingReturns": [
-    { "heading": "Where I ship", "text": "[FILL IN: where you ship]" },
-    { "heading": "Making time", "text": "[FILL IN: how long a print takes to make]" },
-    { "heading": "Shipping cost", "text": "[FILL IN: shipping cost]" },
-    { "heading": "Delivery time", "text": "[FILL IN: delivery time after it ships]" },
-    { "heading": "Local pickup", "text": "[FILL IN: whether you offer local pickup, and how]" },
-    { "heading": "Returns and exchanges", "text": "[FILL IN: returns and exchanges policy]" },
-    { "heading": "Damaged or wrong items", "text": "[FILL IN: what happens if an item is damaged or wrong]" },
-    { "heading": "Cancelling an order", "text": "[FILL IN: how and when an order can be cancelled]" }
+    {
+      "heading": "Where I ship",
+      "text": "I ship with USPS. [FILL IN: anywhere in the US, or other countries too]"
+    },
+    {
+      "heading": "Making time",
+      "text": "It depends on the print, but most take a couple of hours to make. A color I have to order takes longer. [FILL IN: how soon an order usually ships]"
+    },
+    {
+      "heading": "Shipping cost",
+      "text": "It depends on what you order, but it's usually no more than $10."
+    },
+    {
+      "heading": "Delivery time",
+      "text": "Usually about a week after it ships."
+    },
+    {
+      "heading": "Local pickup",
+      "text": "[FILL IN: whether you offer local pickup, and how]"
+    },
+    {
+      "heading": "Returns and exchanges",
+      "text": "[FILL IN: returns and exchanges policy]"
+    },
+    {
+      "heading": "Damaged or wrong items",
+      "text": "[FILL IN: what happens if an item is damaged or wrong]"
+    },
+    {
+      "heading": "Cancelling an order",
+      "text": "[FILL IN: how and when an order can be cancelled]"
+    }
   ],
   "privacy": {
     "facts": [
       "Your bag is saved in your own browser. I can't see it until you send it to me.",
       "This site doesn't use analytics or ad tracking.",
-      "If you message me on Facebook or by email, that service's own privacy policy applies too."
+      "If you message me on Facebook, Facebook's own privacy policy applies too."
     ],
     "details": [
-      { "heading": "How to reach me about privacy", "text": "[FILL IN: business contact]" },
-      { "heading": "How long I keep things", "text": "[FILL IN: how long messages and order details are kept]" },
-      { "heading": "Who hosts this site", "text": "[FILL IN: host name and what it logs]" },
-      { "heading": "Last updated", "text": "[FILL IN: last updated date]" }
+      {
+        "heading": "How to reach me about privacy",
+        "text": "Message me on my Facebook page, Bowtique Prints by Shyla."
+      },
+      {
+        "heading": "How long I keep things",
+        "text": "[FILL IN: how long messages and order details are kept]"
+      },
+      {
+        "heading": "Who hosts this site",
+        "text": "[FILL IN: host name and what it logs]"
+      },
+      {
+        "heading": "Last updated",
+        "text": "[FILL IN: last updated date]"
+      }
     ]
   }
 }
