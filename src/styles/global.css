@@ -15,12 +15,13 @@ img, svg { display: block; max-width: 100%; }
 h1, h2, h3 { font-weight: 800; line-height: var(--line-heading); text-wrap: balance; }
 /* Page titles and landing headings: the logo's lettering, raised the same way (white edge, pink side, soft shadow). */
 h1, .landing h2 {
-  font-family: var(--font-script); font-weight: 400; line-height: 1.16; letter-spacing: 0.012em; color: var(--hot);
-  /* In order: thicker letters, their shaded side, the white edge, then the shadow on the page. */
-  text-shadow: 0.020em 0.000em 0 var(--hot), 0.016em 0.012em 0 var(--hot), 0.006em 0.019em 0 var(--hot), -0.006em 0.019em 0 var(--hot), -0.016em 0.012em 0 var(--hot), -0.020em 0.000em 0 var(--hot), -0.016em -0.012em 0 var(--hot), -0.006em -0.019em 0 var(--hot), 0.006em -0.019em 0 var(--hot), 0.016em -0.012em 0 var(--hot),
-    0.020em 0.024em 0 var(--side), 0.010em 0.041em 0 var(--side), -0.010em 0.041em 0 var(--side), -0.020em 0.024em 0 var(--side), -0.010em 0.007em 0 var(--side), 0.010em 0.007em 0 var(--side),
-    0.058em 0.012em 0 var(--surface), 0.052em 0.037em 0 var(--surface), 0.036em 0.057em 0 var(--surface), 0.013em 0.069em 0 var(--surface), -0.013em 0.069em 0 var(--surface), -0.036em 0.057em 0 var(--surface), -0.052em 0.037em 0 var(--surface), -0.058em 0.012em 0 var(--surface), -0.052em -0.013em 0 var(--surface), -0.036em -0.033em 0 var(--surface), -0.013em -0.045em 0 var(--surface), 0.013em -0.045em 0 var(--surface), 0.036em -0.033em 0 var(--surface), 0.052em -0.013em 0 var(--surface),
-    0 0.1em 0.03em rgb(224 68 127 / 0.5), 0 0.16em 0.12em rgb(181 18 79 / 0.35);
+  font-family: var(--font-script); font-weight: 400; line-height: 1.18; letter-spacing: 0.016em; word-spacing: 0.04em; color: var(--hot);
+  /* In order: slightly fuller letters, a thin shaded side, the white edge, then a soft shadow on the page.
+     The first number sets how chunky the letters are. Keep it small, or the loops fill in and get hard to read. */
+  text-shadow: 0.006em 0.000em 0 var(--hot), 0.003em 0.005em 0 var(--hot), -0.003em 0.005em 0 var(--hot), -0.006em 0.000em 0 var(--hot), -0.003em -0.005em 0 var(--hot), 0.003em -0.005em 0 var(--hot),
+    0 0.016em 0 var(--side),
+    0.036em 0.006em 0 var(--surface), 0.031em 0.024em 0 var(--surface), 0.018em 0.037em 0 var(--surface), 0.000em 0.042em 0 var(--surface), -0.018em 0.037em 0 var(--surface), -0.031em 0.024em 0 var(--surface), -0.036em 0.006em 0 var(--surface), -0.031em -0.012em 0 var(--surface), -0.018em -0.025em 0 var(--surface), -0.000em -0.030em 0 var(--surface), 0.018em -0.025em 0 var(--surface), 0.031em -0.012em 0 var(--surface),
+    0 0.075em 0.05em rgb(181 18 79 / 0.28);
 }
 h1 { font-size: var(--size-h1); }
 h2 { font-size: 1.5rem; }
@@ -37,7 +38,7 @@ html:not(.js) .needs-js { display: none; }
 .stack > * + * { margin-top: var(--space-4); }
 .muted { color: var(--text-muted); }
 .lead { font-size: var(--size-lead); line-height: 1.45; }
-.signature { font-family: var(--font-script); font-size: var(--size-script); line-height: 1.2; color: var(--hot); text-shadow: 0.014em 0 0 var(--hot), -0.014em 0 0 var(--hot), 0 0.014em 0 var(--hot), 0 -0.014em 0 var(--hot), 0 0.05em 0.03em rgb(181 18 79 / 0.35); }
+.signature { font-family: var(--font-script); font-size: var(--size-script); line-height: 1.2; color: var(--hot); text-shadow: 0 0.04em 0.03em rgb(181 18 79 / 0.3); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sprite { position: absolute; }
 .icon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
@@ -349,7 +350,7 @@ html.js .sign-prints:not(.is-ready) .print { animation: print-away 1ms 3s forwar
   .kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hero-banner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-6); }
   .hero-banner .hero-photo { margin-inline: 0 calc(var(--gutter) * -0.75); }
-  .hero-banner h1 { font-size: clamp(3rem, 0.4rem + 4.3vw, 4.25rem); }
+  .hero-banner h1 { font-size: clamp(3rem, 0.2rem + 4.3vw, 4rem); }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-7); }
 }
 
