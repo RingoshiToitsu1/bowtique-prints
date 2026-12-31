@@ -32,13 +32,12 @@ The finished site is the `dist` folder. Any static host works (Netlify, Cloudfla
 
 `.github/workflows/deploy.yml` rebuilds the site and puts it on GitHub Pages whenever `main` changes. In the repo, go to Settings, then Pages, and set Source to "GitHub Actions". On a free GitHub plan the repo has to be public for this to work.
 
-## Add the logo
+## The logo
 
-Save the file in `src/assets/brand/` as `logo.svg`, `logo.png`, `logo.jpg` or `logo.webp`. It replaces the text name in the header and footer. Nothing else to change.
+The final logo is `src/assets/brand/logo.png`. It's used in the header, the footer and as the picture when people share a link (sharing pictures need `domain` set).
 
-- Use a file with a see-through background (SVG or PNG). A white background will show as a box in the pink footer.
-- Use a PNG if you want the logo to show when people share a link. Sharing pictures also need `domain` set.
-- The small browser-tab icon is a plain pink square, `public/favicon.svg`. Swap it when you have a proper one.
+- **Clear-background version:** save it as `logo-clear.png` in the same folder. The header and footer switch to it on their own. Until then the full picture shows inside a circle, which hides its plain corners.
+- **Browser tab and phone icons:** `public/favicon.png` and `public/apple-touch-icon.png`, both made from the logo.
 
 For Shyla's photo on the About page, save `shyla.jpg` or `shyla.png` in the same folder.
 

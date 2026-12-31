@@ -10,7 +10,7 @@ export default {
   id: "message",
   label: "Message me to order",
   isReady(site) {
-    return Boolean(site.contact.facebookChatUrl || site.contact.email);
+    return Boolean(site.contact.facebookChatUrl || site.contact.facebookPageUrl || site.contact.email);
   },
   async start(order, site) {
     if (order.kind === "custom") {

@@ -1,15 +1,17 @@
 ---
-// The logo slot. Drop a file named logo.svg, logo.png, logo.jpg or logo.webp into
-// src/assets/brand/ and it replaces this text wordmark everywhere.
-const found = Object.values(
-  import.meta.glob("../assets/brand/logo.{svg,png,jpg,jpeg,webp}", { eager: true, import: "default" }),
-)[0] as any;
-const isRaster = found && found.format !== "svg";
+// The logo with the name beside it. The picture is never redrawn or recolored.
+// logo-clear.png (see-through background) is used if it's there. Until then logo.png shows in a circle,
+// which only hides the plain corners of the picture, not the logo itself.
 import { getImage } from "astro:assets";
-const image = isRaster ? await getImage({ src: found, height: 128, width: Math.round((found.width / found.height) * 128), format: "webp" }) : null;
+const pick = (files: Record<string, any>) => Object.values(files)[0];
+const clear = pick(import.meta.glob("../assets/brand/logo-clear.{png,webp}", { eager: true, import: "default" }));
+const full = pick(import.meta.glob("../assets/brand/logo.{png,jpg,jpeg,webp}", { eager: true, import: "default" }));
+const source = clear ?? full;
+const image = source && (await getImage({ src: source, height: 240, width: Math.round((source.width / source.height) * 240), format: "webp", quality: 90 }));
 ---
-{found ? (
-  <img class="logo-image" src={image?.src ?? found.src} width={found.width} height={found.height} alt="Bowtique Prints by Shyla" />
-) : (
-  <span class="wordmark"><span class="wordmark-script">Bowtique Prints</span> <span class="wordmark-by">by Shyla</span></span>
+{image && (
+  <span class:list={["logo-frame", { "logo-round": !clear }]}>
+    <img class="logo-image" src={image.src} width={image.attributes.width} height={image.attributes.height} alt="Bowtique Prints by Shyla logo" />
+  </span>
 )}
+<span class="wordmark"><span>Bowtique Prints</span> <span class="wordmark-by">by Shyla</span></span>

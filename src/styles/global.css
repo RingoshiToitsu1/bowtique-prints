@@ -62,12 +62,16 @@ a { color: var(--button); text-underline-offset: 0.25em; }
 
 /* Header and footer */
 .site-header { position: relative; z-index: 10; background: var(--surface); }
-.header-row { display: flex; align-items: center; gap: var(--space-2); min-height: 4.25rem; }
-.logo-link { display: flex; align-items: center; min-height: 2.75rem; margin-right: auto; text-decoration: none; }
-.logo-image { width: auto; height: 3rem; }
-.wordmark { display: grid; justify-items: start; color: var(--button); white-space: nowrap; }
-.wordmark-script { font: 400 1.875rem / 1.1 var(--font-script); }
-.wordmark-by { font: 600 0.8125rem / 1.2 var(--font-sans); padding-left: 0.2rem; }
+.header-row { display: flex; align-items: center; gap: 0; min-height: 5rem; }
+.logo-link { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; margin-right: auto; text-decoration: none; }
+.logo-frame { flex: none; width: 4.25rem; height: 4.25rem; }
+.logo-image { width: 100%; height: 100%; object-fit: contain; }
+/* Hides the plain corners only: the seal and bow sit inside the circle. */
+.logo-round { overflow: hidden; border-radius: 50%; }
+.logo-round .logo-image { transform: scale(1.06) translateY(-1%); }
+.wordmark { color: var(--button); font: 400 1.75rem / 1.05 var(--font-script); }
+.wordmark-by { display: block; white-space: nowrap; }
+.tagline { font-weight: 600; }
 .menu a, .bag-link { display: flex; align-items: center; min-height: 2.75rem; color: var(--button); font-weight: 600; text-decoration: none; }
 .menu a:hover, .menu a[aria-current], .bag-link:hover .bag-word { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
 .bag-link { position: relative; gap: var(--space-2); min-width: 2.75rem; justify-content: center; }
@@ -76,6 +80,7 @@ a { color: var(--button); text-underline-offset: 0.25em; }
 .menu-button .icon:last-child, .menu-button[aria-expanded="true"] .icon:first-child { visibility: hidden; }
 .menu-button[aria-expanded="true"] .icon:last-child { visibility: visible; }
 @media (max-width: 639.98px) {
+  .site-header .wordmark-by { display: none; }
   .bag-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bag-count { position: absolute; top: -0.1rem; left: 1.6rem; }
   html:not(.js) .menu-button { display: none; }
@@ -88,14 +93,17 @@ a { color: var(--button); text-underline-offset: 0.25em; }
 @media (min-width: 640px) {
   .menu-button { display: none; }
   .menu { display: flex; gap: var(--space-6); margin-right: var(--space-5); }
-  .wordmark-script { font-size: 2.125rem; }
-  .header-row { min-height: 5rem; }
+  .wordmark { font-size: 2.125rem; }
+  .wordmark span { display: block; }
+  .logo-link { gap: var(--space-3); }
+  .logo-frame { width: 6.25rem; height: 6.25rem; }
+  .header-row { min-height: 7.25rem; }
 }
 .site-footer { margin-top: var(--section-gap); background: var(--light); }
 .footer-row { display: grid; gap: var(--space-5); padding-block: var(--space-6); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 .site-footer nav a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 600; }
-@media (min-width: 1000px) { .footer-row { grid-template-columns: auto auto; justify-content: space-between; align-items: center; } }
+@media (min-width: 1000px) { .footer-row { grid-template-columns: auto 1fr auto; gap: var(--space-6); align-items: center; } .footer-row nav { flex-wrap: nowrap; } }
 
 /* Photos */
 .photo, .no-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius-photo); object-fit: cover; background-color: var(--light); }

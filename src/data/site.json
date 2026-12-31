@@ -4,10 +4,11 @@
   "currency": "USD",
   "checkout": "message",
   "contact": {
-    "facebookPageUrl": null,
+    "facebookPageUrl": "https://www.facebook.com/profile.php?id=61598209143596",
     "facebookChatUrl": null,
     "email": null
   },
+  "tagline": "Cute 3D printed fidgets, can holders & keychains. Made by Shyla.",
   "replyTime": "[FILL IN: usual reply time]",
   "home": {
     "aboutText": "I run Bowtique Prints. I make small things that are fun to use and pretty to look at. [FILL IN: one or two true sentences about how the shop started]"

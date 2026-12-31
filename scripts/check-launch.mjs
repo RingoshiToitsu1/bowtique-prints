@@ -29,7 +29,7 @@ for (const p of products) {
 }
 if (!products.length) add(PRODUCTS, "(whole file)", "There are no products to show.");
 if (!site.contact.facebookChatUrl && !site.contact.email)
-  add(SITE, "contact.facebookChatUrl or contact.email", "No way to message Shyla. Set at least one.");
+  add(SITE, "contact.facebookChatUrl or contact.email", "No direct way to message Shyla. Customers are sent to the Facebook page instead.");
 if (!site.contact.facebookPageUrl) add(SITE, "contact.facebookPageUrl", "No Facebook page link for the footer.");
 if (!site.domain) add(SITE, "domain", "No web address yet.");
 
