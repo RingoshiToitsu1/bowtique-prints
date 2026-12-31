@@ -42,7 +42,7 @@ const steps = [
         <div class="hero-photo">
           {banner ? (
             <Picture src={banner} alt={site.home.bannerAlt} widths={[480, 720, 960, 1280, 1920].filter((w) => w <= banner.width)}
-              sizes="(min-width: 1000px) 620px, 92vw" formats={["avif", "webp"]} quality={80} class="banner" loading="eager" fetchpriority="high" />
+              sizes="(min-width: 1000px) 690px, 96vw" formats={["avif", "webp"]} quality={80} class="banner" loading="eager" fetchpriority="high" />
           ) : <Photo photo={heroPhoto} eager sizes="(min-width: 1000px) 500px, 92vw" />}
         </div>
       </div>
