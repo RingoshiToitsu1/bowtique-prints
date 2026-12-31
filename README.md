@@ -63,6 +63,16 @@ Open `src/data/products.json`. Copy one whole product, from `{` to `}`, paste it
 
 If something is wrong, the build stops and says which product and which field.
 
+## Filament colors
+
+`src/data/colors.json` holds every filament color, copied from the Print Shop Console on 30 December 2026. It's a copy, so a new spool there needs adding here too.
+
+- **Out of a color?** Change its `available` to `false`. It disappears from every product and the custom form.
+- **New color?** Copy a line and change `name`, `group` and `swatch`. Two or more swatch codes make a blended dot.
+- **Offer every color on a product:** `"options": [{ "name": "Color", "values": "all-colors" }]`
+- **Offer only some:** list the names, spelled the same way: `"values": ["Pink", "Glow Pink"]`. They still get their dots.
+- **Two-part prints:** use two choices, like `"Body color"` and `"Handle color"`.
+
 ## Add photos
 
 Put them in `src/assets/products/`, then list them under `photos`. The first one is the main photo. The site resizes them and doesn't change anything else.

@@ -31,8 +31,9 @@ export function validateProducts(products, categoryIds, photoFiles) {
     else {
       const names = new Set();
       p.options.forEach((o) => {
-        if (!isText(o?.name) || !Array.isArray(o?.values) || !o.values.length || !o.values.every(isText))
-          bad("options", "each choice needs a name and at least one value.");
+        if (isText(o?.name) && o.values === "all-colors") { /* every color in colors.json */ }
+        else if (!isText(o?.name) || !Array.isArray(o?.values) || !o.values.length || !o.values.every(isText))
+          bad("options", "each choice needs a name and at least one value, or \"all-colors\".");
         else if (new Set(o.values).size !== o.values.length) bad("options", `"${o.name}" lists the same value twice.`);
         if (names.has(o?.name)) bad("options", `"${o.name}" appears twice.`);
         names.add(o?.name);

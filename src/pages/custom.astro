@@ -3,6 +3,7 @@ import { to } from "../lib/links.js";
 import Base from "../layouts/Base.astro";
 import Choices from "../components/Choices.astro";
 import MessagePanel from "../components/MessagePanel.astro";
+import { colorNames } from "../lib/colors.js";
 import { publicSite } from "../lib/products.js";
 const data = JSON.stringify({ site: publicSite }).replace(/</g, "\\u003c");
 ---
@@ -26,8 +27,11 @@ const data = JSON.stringify({ site: publicSite }).replace(/</g, "\\u003c");
         <p class="error" id="c-idea-error" data-error hidden></p>
       </div>
       <div class="field" data-field="Colors">
-        <label for="c-colors">Colors</label>
-        <input class="input" id="c-colors" type="text" />
+        <Choices legend="Colors" name="c-colors" multiple values={colorNames} hint="Pick as many as you like. The dots are close, not exact." />
+      </div>
+      <div class="field" data-field="Color notes">
+        <label for="c-color-notes">Anything else about the colors</label>
+        <input class="input" id="c-color-notes" type="text" />
       </div>
       <div class="field" data-field="Quantity">
         <label for="c-quantity">How many</label>

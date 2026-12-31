@@ -7,7 +7,7 @@
     "priceCents": null,
     "shortDescription": "Sample product. Swap in a real fidget.",
     "description": "[FILL IN: what it is, how it moves, how it feels in the hand]",
-    "options": [{ "name": "Color", "values": ["Sample color A", "Sample color B"] }],
+    "options": [{ "name": "Color", "values": "all-colors" }],
     "photos": [],
     "details": {
       "size": "[FILL IN: size]",
@@ -25,7 +25,7 @@
     "priceCents": null,
     "shortDescription": "Sample product. Swap in a real can holder.",
     "description": "[FILL IN: style, handle or no handle, how the can sits]",
-    "options": [{ "name": "Color", "values": ["Sample color A", "Sample color B"] }],
+    "options": [{ "name": "Color", "values": "all-colors" }],
     "photos": [],
     "details": {
       "size": "[FILL IN: fits standard 12 oz, slim 12 oz, or both]",
@@ -43,7 +43,7 @@
     "priceCents": null,
     "shortDescription": "Sample product. Swap in a real keychain.",
     "description": "[FILL IN: what it is and what the ring or clip is like]",
-    "options": [],
+    "options": [{ "name": "Color", "values": "all-colors" }],
     "photos": [],
     "details": {
       "size": "[FILL IN: size]",

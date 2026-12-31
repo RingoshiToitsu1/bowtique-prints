@@ -10,6 +10,7 @@ import Stepper from "../../components/Stepper.astro";
 import site from "../../data/site.json";
 import { products } from "../../lib/products.js";
 import { categoryLabel } from "../../lib/categories.js";
+import { findColor } from "../../lib/colors.js";
 import { formatPrice } from "../../lib/format.js";
 
 export function getStaticPaths() {
@@ -84,7 +85,7 @@ if (site.domain) {
           <>
             <form class="add-form needs-js" data-add-form data-slug={product.slug} novalidate>
               {product.options.map((o, i) => (
-                <div data-option={o.name}><Choices legend={o.name} name={`option-${i}`} values={o.values} /></div>
+                <div data-option={o.name}><Choices legend={o.name} name={`option-${i}`} values={o.values} hint={o.values.some((v) => findColor(v)) ? "The dots are close, not exact. Not sure? Ask me." : undefined} /></div>
               ))}
               <div>
                 <span class="group-label" id="quantity-label">Quantity</span>

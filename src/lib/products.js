@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import raw from "../data/products.json";
 import site from "../data/site.json";
 import { categories } from "./categories.js";
+import { colorNames } from "./colors.js";
 import { validateProducts } from "./validate-products.js";
 
 const files = import.meta.glob("../assets/products/*.{jpg,jpeg,png,JPG,JPEG,PNG}", { eager: true, import: "default" });
@@ -12,7 +13,11 @@ validateProducts(raw, categories.map((c) => c.id), Object.keys(photos));
 
 export const products = raw
   .filter((p) => p.status !== "hidden")
-  .map((p) => ({ ...p, photos: p.photos.map((photo) => ({ ...photo, image: photos[photo.file] })) }));
+  .map((p) => ({
+    ...p,
+    options: p.options.map((o) => (o.values === "all-colors" ? { ...o, values: colorNames } : o)),
+    photos: p.photos.map((photo) => ({ ...photo, image: photos[photo.file] })),
+  }));
 
 export const featured = products.filter((p) => p.featured).slice(0, 4);
 

@@ -1,17 +1,39 @@
 ---
-// A group of radio buttons that look like labels. Used for product options and the custom form.
+// A group of choices that look like labels. Radio buttons for product options and the custom form,
+// tick boxes when `multiple` is set. Filament colors get a swatch and are sorted under their finish.
 import Icon from "./Icon.astro";
-const { legend, name, values, required = false } = Astro.props;
+import { findColor, swatchStyle } from "../lib/colors.js";
+const { legend, name, values, required = false, multiple = false, hint } = Astro.props;
+
+const isColors = values.some((v) => findColor(v));
+const groups = new Map<string, string[]>();
+for (const v of values) {
+  const g = isColors ? findColor(v)?.group ?? "Other" : "";
+  groups.set(g, [...(groups.get(g) ?? []), v]);
+}
+const described = [hint && `${name}-hint`, `${name}-error`].filter(Boolean).join(" ");
 ---
 <fieldset class="choices">
   <legend>{legend}{required && <span class="need"> (required)</span>}</legend>
-  <div class="choice-row">
-    {values.map((value) => (
-      <label class="choice">
-        <input type="radio" name={name} value={value} aria-describedby={`${name}-error`} />
-        <Icon name="check" /><span>{value}</span>
-      </label>
-    ))}
-  </div>
+  {hint && <p class="help" id={`${name}-hint`}>{hint}</p>}
+  {[...groups].map(([group, items]) => (
+    <>
+      {groups.size > 1 && <p class="choice-group" aria-hidden="true">{group}</p>}
+      <div class:list={["choice-row", { "color-row": isColors }]}>
+        {items.map((value) => {
+          const color = findColor(value);
+          return (
+            <label class="choice">
+              <input type={multiple ? "checkbox" : "radio"} name={name} value={value} aria-describedby={described} />
+              {color
+                ? <span class="swatch" style={swatchStyle(color)}><Icon name="check" /></span>
+                : <Icon name="check" />}
+              <span>{value}</span>
+            </label>
+          );
+        })}
+      </div>
+    </>
+  ))}
   <p class="error" id={`${name}-error`} data-error hidden></p>
 </fieldset>

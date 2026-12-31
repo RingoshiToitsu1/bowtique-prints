@@ -12,7 +12,9 @@ const fields = $$("[data-field]", form).map((box) => ({
   inputs: $$("input, textarea", box),
   error: $("[data-error]", box),
 }));
-const valueOf = (f) => (f.inputs[0].type === "radio" ? f.inputs.find((i) => i.checked)?.value ?? "" : f.inputs[0].value.trim());
+const valueOf = (f) => (f.inputs[0].type === "checkbox"
+  ? f.inputs.filter((i) => i.checked).map((i) => i.value).join(", ")
+  : f.inputs[0].type === "radio" ? f.inputs.find((i) => i.checked)?.value ?? "" : f.inputs[0].value.trim());
 const check = (f) => {
   const message = f.need && !valueOf(f) ? f.need : "";
   if (f.error) setError(f.error, f.inputs, message);
