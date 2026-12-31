@@ -5,6 +5,7 @@
   {"name": "Pink", "group": "Solid", "swatch": ["#f4a3c0"], "available": true},
   {"name": "Rilievo Magenta", "group": "Solid", "swatch": ["#ec008c"], "available": true},
   {"name": "Yellow", "group": "Solid", "swatch": ["#f6d21c"], "available": true},
+  {"name": "Green", "group": "Solid", "swatch": ["#2e9b4f"], "available": true},
   {"name": "Dark Blue", "group": "Solid", "swatch": ["#1c2f7a"], "available": true},
   {"name": "Wood Color", "group": "Solid", "swatch": ["#b08455"], "available": true},
   {"name": "Sparkle Black", "group": "Sparkle", "swatch": ["#1c1d22"], "available": true},
