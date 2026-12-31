@@ -1,6 +1,7 @@
 ---
 import { to } from "../lib/links.js";
 import Base from "../layouts/Base.astro";
+import { Picture } from "astro:assets";
 import Photo from "../components/Photo.astro";
 import ProductCard from "../components/ProductCard.astro";
 import Faq from "../components/Faq.astro";
@@ -13,6 +14,8 @@ import { categories } from "../lib/categories.js";
 import { getAdapter } from "../lib/checkout/index.js";
 
 const byMessage = getAdapter(site).id === "message";
+// The banner fills the top spot. Remove src/assets/brand/banner.png and a product photo takes over.
+const banner = Object.values(import.meta.glob("../assets/brand/banner.{png,jpg,jpeg,webp}", { eager: true, import: "default" }))[0] as any;
 const heroPhoto = featured.find((p) => p.photos.length)?.photos[0];
 const photoFor = (id: string) => products.find((p) => p.category === id && p.photos.length)?.photos[0];
 const steps = [
@@ -29,14 +32,19 @@ const steps = [
     <section class="page">
       <Ribbon part="hero" />
       <Ribbon part="side" from="right" first />
-      <div class="hero">
+      <div class:list={["hero", { "hero-banner": banner }]}>
         <div class="hero-text">
           <h1>Pretty little things, 3D printed by Shyla.</h1>
           <p class="lead">Fidgets, 12 oz can holders and keychains. Pick your favorites, then message me to order.</p>
           <a class="button" href={to("/shop/")} data-hero-button>Shop the prints</a>
           {byMessage && <p class="small">No payment on this site. You message me first.</p>}
         </div>
-        <div class="hero-photo"><Photo photo={heroPhoto} eager sizes="(min-width: 1000px) 500px, 92vw" /></div>
+        <div class="hero-photo">
+          {banner ? (
+            <Picture src={banner} alt={site.home.bannerAlt} widths={[480, 720, 960, 1280, 1920].filter((w) => w <= banner.width)}
+              sizes="(min-width: 1000px) 620px, 92vw" formats={["avif", "webp"]} quality={80} class="banner" loading="eager" fetchpriority="high" />
+          ) : <Photo photo={heroPhoto} eager sizes="(min-width: 1000px) 500px, 92vw" />}
+        </div>
       </div>
     </section>
 

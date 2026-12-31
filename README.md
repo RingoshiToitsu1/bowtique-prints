@@ -42,6 +42,10 @@ Both files are in `src/assets/brand/`:
 
 For Shyla's photo on the About page, save `shyla.jpg` or `shyla.png` in the same folder.
 
+## The homepage banner
+
+The big picture on the homepage is `src/assets/brand/banner.png`. Swap that file to change it. Remove it and the first featured product photo shows there instead. If the picture changes, update its description too: `bannerAlt` in `src/data/site.json`.
+
 ## Add a product
 
 Open `src/data/products.json`. Copy one whole product, from `{` to `}`, paste it after the last one with a comma between them, and change it.

@@ -258,6 +258,7 @@ html.js .slide:not(.is-current) { display: none; }
 .hero-text .button { margin-top: var(--space-1); }
 .hero-text .small { font-size: var(--size-small); color: var(--text-muted); margin-top: calc(-1 * var(--space-2)); }
 .hero-photo { position: relative; }
+.banner { width: 100%; height: auto; border-radius: var(--radius-photo); }
 .landing h2 { margin-bottom: var(--space-5); }
 .landing h2:has(+ p) { margin-bottom: var(--space-3); }
 .landing .grid + .link, .landing .faq + .link { margin-top: var(--space-4); }
@@ -311,6 +312,8 @@ html.js .slide:not(.is-current) { display: none; }
 @media (min-width: 1000px) {
   .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; padding-block: var(--space-7) 0; }
   .kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-banner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-7); }
+  .hero-banner h1 { font-size: clamp(2.5rem, 1.1rem + 2.4vw, 3.125rem); }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-7); }
 }
 
