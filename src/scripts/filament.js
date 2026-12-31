@@ -2,7 +2,11 @@
 // Until then, and for everyone else, it's a still picture (PrintedBanner.astro). The live one is a round 3D tube on a
 // see-through WebGL layer. It starts in exactly the still's shape and is lit with a picture of the same material
 // (matcap.png), so nobody sees the change. The pointer is a real cursor picture (global.css), so clicks stay exact.
+// While the mouse holds it, drape.js does the physics and snags.js knows what it can catch on. When the mouse leaves,
+// the strand comes free of everything and reels back in (step, below).
 import { $ } from "./dom.js";
+import { drape } from "./drape.js";
+import * as snags from "./snags.js";
 import hang from "../assets/brand/3d/hang.json";
 
 const sign = $("[data-sign]");
@@ -10,13 +14,13 @@ const still = $("[data-hang]");
 const stillShadow = $("[data-hang-shadow]");
 const wanted = still && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const LINKS = 26; // pieces in the strand
+const LINKS = 26; // pieces in the strand when it hangs by itself
 const STEP = 1 / 120; // seconds per physics step
 const GRAVITY = 2600;
 const DRAG = 0.972;
 const SIDES = 20; // around the tube
 const FLOATS = 12; // numbers per ring: middle + radius, across + distance, along + shadow
-const RINGS = 640;
+const RINGS = 4800;
 const [ART_W, ART_H] = hang.banner;
 const clamp = (n, low = 0, high = 1) => Math.min(high, Math.max(low, n));
 const smooth = (n) => { const t = clamp(n); return t * t * (3 - 2 * t); };
@@ -187,11 +191,11 @@ function start(matcap, collar, stopped) {
     place = [U[0], V[0], back[2][0], U[1], V[1], back[2][1], U[2], V[2], back[2][2]];
     const size = Math.max(...place.map(Math.abs));
     place = place.map((n) => n / size);
-    // Scrolling or resizing carries the strand along with the banner, less and less toward the end the mouse holds.
+    // Scrolling or resizing carries the strand along with the banner.
     if (page && dots) {
       const dx = now.left - page.left;
       const dy = now.top - page.top;
-      if (dx || dy) dots.forEach((p, n) => { const s = held ? 1 - n / LINKS : 1; p.x += dx * s; p.px += dx * s; p.y += dy * s; p.py += dy * s; });
+      if (dx || dy) dots.forEach((p) => { p.x += dx; p.px += dx; p.y += dy; p.py += dy; });
     }
     page = now;
     home = outside.even.map(onScreen);
@@ -210,6 +214,8 @@ function start(matcap, collar, stopped) {
   const mouse = { x: 0, y: 0 };
   let reach = 0; // 0 to 1: how far the end has travelled from where it was to the mouse
   let grab = { x: 0, y: 0 };
+  const strand = drape();
+  let known = null; // the list of things the strand knows about
   let length = outside.total * scale;
   let away = 0; // seconds since the mouse let go
   let live = false; // is the moving strand showing instead of the still?
@@ -218,28 +224,19 @@ function start(matcap, collar, stopped) {
   let last = 0;
   let spare = 0;
   let calm = 0;
+  let quiet = 0; // seconds since the mouse or the page last moved
 
+  // The strand on its own, after the mouse let go: it falls, reels in and settles into the still's shape.
   function step() {
     const top = home[0];
-    if (held) {
-      reach = Math.min(1, reach + STEP / 0.4);
-      const e = 1 - (1 - reach) ** 3;
-      end.x = grab.x + (mouse.x - grab.x) * e;
-      end.y = grab.y + (mouse.y - grab.y) * e;
-    } else away += STEP;
+    away += STEP;
     // Once it's back at the nozzle, it settles into the still's exact shape.
-    const settle = held ? 0 : smooth((away - 0.35) / 0.8);
-    // The nozzle feeds out what's needed, plus a little slack so it droops.
-    const far = Math.hypot(end.x - top.x, end.y - top.y);
-    const rest = outside.total * scale;
-    const want = held ? Math.max(rest * 0.6, far * 1.03 + Math.min(70, 3 + far * 0.1)) : rest;
-    length += (want - length) * (want > length ? 0.2 : 0.05);
-    if (held && length < far * 1.01) length = far * 1.01;
+    const settle = smooth((away - 0.35) / 0.8);
+    length += (outside.total * scale - length) * 0.05;
     const piece = length / LINKS;
 
     for (let i = 1; i <= LINKS; i++) {
       const d = dots[i];
-      if (i === LINKS && held) { d.px = d.x; d.py = d.y; continue; }
       const drag = DRAG - settle * 0.05;
       const vx = (d.x - d.px) * drag;
       const vy = (d.y - d.py) * drag;
@@ -259,7 +256,7 @@ function start(matcap, collar, stopped) {
         if (gap >= open) continue;
         const push = ((open - gap) / gap) * stiff * 0.5 * (1 - settle);
         if (i) { a.x -= dx * push; a.y -= dy * push; }
-        if (!(held && i + apart === LINKS)) { b.x += dx * push; b.y += dy * push; }
+        b.x += dx * push; b.y += dy * push;
       }
     }
     for (let n = 0; n < 24; n++) {
@@ -271,15 +268,40 @@ function start(matcap, collar, stopped) {
         const dy = b.y - a.y;
         const gap = Math.hypot(dx, dy) || 0.001;
         const pull = (gap - piece) / gap;
-        const aFixed = i === 0;
-        const bFixed = held && i + 1 === LINKS;
-        if (aFixed && bFixed) continue;
-        const share = aFixed || bFixed ? 1 : 0.5;
-        if (!aFixed) { a.x += dx * pull * share; a.y += dy * pull * share; }
-        if (!bFixed) { b.x -= dx * pull * share; b.y -= dy * pull * share; }
+        const share = i ? 0.5 : 1;
+        if (i) { a.x += dx * pull * share; a.y += dy * pull * share; }
+        b.x -= dx * pull * share; b.y -= dy * pull * share;
       }
     }
   }
+
+  // One frame with the mouse holding the end. The physics works in page pixels, so scrolling moves the mouse, not the things.
+  function hold(dt) {
+    const list = snags.things();
+    if (list !== known) strand.things(known = list, radius);
+    if (reach === 0) strand.set(dots.map((d) => ({ x: d.x + scrollX, y: d.y + scrollY })), radius);
+    reach = Math.min(1, reach + Math.max(dt, 0.001) / 0.4);
+    const e = 1 - (1 - reach) ** 3;
+    const to = { x: grab.x + (mouse.x + scrollX - grab.x) * e, y: grab.y + (mouse.y + scrollY - grab.y) * e };
+    const busy = strand.frame(dt, home[0].x + scrollX, home[0].y + scrollY, to.x, to.y);
+    for (const b of strand.boxes) if (b.load) snags.tug(b.id, b.load.fx, b.load.fy, b.load.x, b.load.y);
+    for (const s of strand.snaps()) snags.snap(s.id, s.x, s.y);
+    // The same strand as evenly spaced dots: that's what falls when the mouse lets go.
+    length = strand.long;
+    const { x, y, n } = strand;
+    let k = 0;
+    let far = 0;
+    let piece = Math.hypot(x[1] - x[0], y[1] - y[0]);
+    dots.forEach((d, i) => {
+      const want = (length * i) / LINKS;
+      while (k < n - 2 && far + piece < want) { far += piece; k++; piece = Math.hypot(x[k + 1] - x[k], y[k + 1] - y[k]); }
+      const t = clamp((want - far) / (piece || 1));
+      d.x = d.px = mix(x[k], x[k + 1], t) - scrollX;
+      d.y = d.py = mix(y[k], y[k + 1], t) - scrollY;
+    });
+    return busy;
+  }
+  const take = () => { held = true; reach = 0; grab = { x: end.x + scrollX, y: end.y + scrollY }; };
 
   // How far the strand is from the still's shape, in pixels.
   const astray = () => dots.reduce((most, d, i) => Math.max(most, Math.hypot(d.x - home[i].x, d.y - home[i].y)), 0);
@@ -289,22 +311,27 @@ function start(matcap, collar, stopped) {
 
   // The strand's middle line: a smooth curve through the dots that leaves the nozzle straight down.
   function curve(loose) {
-    const piece = length / LINKS;
-    const at = (i) => {
-      const n = clamp(i, 0, LINKS);
-      const d = dots[n];
+    const free = !held || !live;
+    const links = free ? LINKS : strand.n - 1;
+    const piece = length / links;
+    const rise = Math.min(0.12, 2400 / length);
+    const spots = Array.from({ length: links + 1 }, (_, n) => {
       // It rises gently toward the viewer along its length, so where it crosses itself the later part is in front.
-      const z = mix(home[n].z, home[0].z + n * piece * 0.12, loose);
-      if (i === n) return [d.x, d.y, z];
-      const a = at(n === 0 ? 1 : LINKS - 1);
-      return [2 * d.x - a[0], 2 * d.y - a[1], 2 * z - a[2]];
-    };
+      const z = mix(home[Math.round((n * LINKS) / links)].z, home[0].z + n * piece * rise, loose);
+      return free ? [dots[n].x, dots[n].y, z] : [strand.x[n] - scrollX, strand.y[n] - scrollY, z];
+    });
+    const past = (d, a) => d.map((v, k) => 2 * v - a[k]);
+    spots.unshift(past(spots[0], spots[1]));
+    spots.push(past(spots[links + 1], spots[links]));
     const path = inside.map((p) => { const q = onScreen(p); return [q.x, q.y, q.z]; });
     const first = path.length;
-    for (let i = 0; i < LINKS; i++) {
-      const p = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-      const cuts = clamp(Math.ceil(piece / (i < 4 ? 1.5 : 4)), 2, i < 4 ? 24 : 14);
-      for (let j = 0; j < cuts + (i === LINKS - 1); j++) {
+    const low = canvas.clientHeight + 80;
+    for (let i = 0; i < links; i++) {
+      const p = spots.slice(i, i + 4);
+      // Off the screen, one straight piece per link will do.
+      const seen = Math.max(p[1][1], p[2][1]) > -80 && Math.min(p[1][1], p[2][1]) < low;
+      const cuts = i < 4 ? clamp(Math.ceil(piece / 1.5), 2, 24) : seen ? clamp(Math.ceil(piece / 4), 2, 14) : 1;
+      for (let j = 0; j < cuts + (i === links - 1); j++) {
         const t = j / cuts;
         const w = [(1 - t) ** 3, 3 * t ** 3 - 6 * t * t + 4, -3 * t ** 3 + 3 * t * t + 3 * t + 1, t ** 3];
         path.push([0, 1, 2].map((k) => (p[0][k] * w[0] + p[1][k] * w[1] + p[2][k] * w[2] + p[3][k] * w[3]) / 6));
@@ -348,7 +375,7 @@ function start(matcap, collar, stopped) {
   function build(loose) {
     const { path, first } = curve(loose);
     const box = sign.getBoundingClientRect();
-    const n = path.length;
+    const n = Math.min(path.length, RINGS - 6);
     const s = [0];
     for (let i = 1; i < n; i++) s.push(s[i - 1] + Math.hypot(...path[i].map((v, k) => v - path[i - 1][k])));
     const mouth = s[first];
@@ -432,34 +459,43 @@ function start(matcap, collar, stopped) {
   function frame(now) {
     if (gone) return;
     const took = now - last;
-    const before = dots.map((d) => d.x + d.y);
+    const before = held ? null : dots.map((d) => d.x + d.y);
+    let moved = false;
     look();
     if (!live) {
       // The first moving frame is exactly the still.
       dots.forEach((d, i) => { d.x = d.px = home[i].x; d.y = d.py = home[i].y; });
       length = outside.total * scale;
-      if (held) { grab = { x: end.x, y: end.y }; reach = 0; }
+      if (held) take();
       spare = 0;
       draw();
       show(true);
+      moved = true;
     } else {
-      spare += Math.min(0.05, took / 1000);
-      while (spare >= STEP) { step(); spare -= STEP; }
-      if (held && reach === 1) { end.x = mouse.x; end.y = mouse.y; }
+      const dt = Math.min(0.05, took / 1000);
+      if (held) moved = hold(dt) > 0.008 || reach < 1;
+      else {
+        spare += dt;
+        while (spare >= STEP) { step(); spare -= STEP; }
+      }
+      if (known) snags.frame(dt); // what it touches moves too
       draw();
       slow = clamp(slow + (took > 30 ? 1 : -1), 0, 30);
       if (slow === 30) limit = 1.25; // a slow computer gets fewer dots
     }
     last = now;
-    if (!held && away > 1.2 && astray() < 0.2) { show(false); running = false; return; }
+    if (!held && away > 1.2 && astray() < 0.2 && !snags.active()) { show(false); running = false; return; }
     // Rest once nothing has moved for a while, so an idle page does no work.
-    const moved = dots.some((d, i) => Math.abs(d.x + d.y - before[i]) > 0.04);
+    moved ||= snags.active() || (before && dots.some((d, i) => Math.abs(d.x + d.y - before[i]) > 0.04));
     calm = moved ? 0 : calm + 1;
+    quiet += took / 1000;
+    if (held && quiet > 6) calm = 40; // whatever happens, it never keeps the computer busy for nothing
     if (calm < 40) requestAnimationFrame(frame);
     else running = false;
   }
   function wake() {
     calm = 0;
+    quiet = 0;
     if (running || gone || document.hidden || (!live && !held)) return;
     running = true;
     last = performance.now();
@@ -469,13 +505,13 @@ function start(matcap, collar, stopped) {
   function follow(e) {
     if (e.pointerType !== "mouse") return;
     mouse.x = e.clientX; mouse.y = e.clientY;
-    if (!held) { held = true; reach = 0; grab = { x: end.x, y: end.y }; }
+    if (!held) take();
     wake();
   }
   const off = new AbortController();
   const on = (target, name, run) => target.addEventListener(name, run, { passive: true, signal: off.signal });
   on(window, "pointermove", follow);
-  on(root, "pointerleave", () => { held = false; away = 0; wake(); });
+  on(root, "pointerleave", () => { held = false; away = 0; spare = 0; wake(); });
   on(window, "scroll", wake);
   on(window, "resize", wake);
   on(document, "visibilitychange", wake);
