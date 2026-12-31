@@ -26,6 +26,9 @@ h1, .landing h2 {
 h1 { font-size: var(--size-h1); }
 h2 { font-size: 1.5rem; }
 .landing h2 { font-size: var(--size-h2); }
+/* The capital H is a fancy one, so these two are a deeper pink, and bigger where there's room, to stay easy to read. */
+.landing .giftbox h2, .landing .meet h2 { color: var(--hot-deep); }
+@media (min-width: 640px) { .landing .giftbox h2 { font-size: calc(var(--size-h2) * 1.12); letter-spacing: 0.03em; } }
 h3 { font-size: var(--size-h3); }
 h1:focus, h2:focus { outline: none; }
 p { max-width: var(--text-max); text-wrap: pretty; }
@@ -298,6 +301,7 @@ html.js .sign-prints:not(.is-ready) .print { animation: print-away 1ms 3s forwar
 .landing h2:has(+ p) { margin-bottom: var(--space-3); }
 
 .landing .grid + .link, .landing .faq + .link { margin-top: var(--space-4); }
+.see-all { margin-top: var(--space-6); }
 .kinds { display: grid; gap: var(--space-5); }
 .kinds a { display: grid; grid-template-columns: 44% minmax(0, 1fr); gap: var(--space-4); align-items: center; color: var(--text); text-decoration: none; border-radius: var(--radius-photo); }
 .kinds h3 { font-size: 1.25rem; color: var(--button); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -350,7 +354,7 @@ html.js .sign-prints:not(.is-ready) .print { animation: print-away 1ms 3s forwar
   .kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hero-banner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-6); }
   .hero-banner .hero-photo { margin-inline: 0 calc(var(--gutter) * -0.75); }
-  .hero-banner h1 { font-size: clamp(3rem, 0.2rem + 4.3vw, 4rem); }
+  .hero-banner h1 { font-size: clamp(3rem, 0.2rem + 4.3vw, 3.8rem); }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-7); }
 }
 

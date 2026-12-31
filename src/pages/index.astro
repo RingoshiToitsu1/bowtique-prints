@@ -5,7 +5,6 @@ import PrintedBanner from "../components/PrintedBanner.astro";
 import { Image } from "astro:assets";
 import bow from "../assets/brand/3d/bow.png";
 import Photo from "../components/Photo.astro";
-import ProductCard from "../components/ProductCard.astro";
 import Faq from "../components/Faq.astro";
 import FillIn from "../components/FillIn.astro";
 import Ribbon from "../components/Ribbon.astro";
@@ -61,30 +60,20 @@ const steps = [
           </a></li>
         ))}
       </ul>
+      <a class="button see-all" href={to("/shop/")}>See everything</a>
     </section>
 
     <div class="page cross"><Ribbon part="cross" from="left" to="right" /></div>
 
-    {featured.length > 0 && (
-      <section class="page" aria-labelledby="featured-title">
-        <Ribbon part="side" from="right" />
-        <h2 id="featured-title">A few to start with</h2>
-        <ul class="grid">{featured.map((p) => <ProductCard product={p} />)}</ul>
-        <a class="link" href={to("/shop/")}>See everything</a>
-      </section>
-    )}
-
-    <div class="page cross"><Ribbon part="cross" from="right" to="left" /></div>
-
     <section class="page" aria-labelledby="how-title">
-      <Ribbon part="side" from="left" />
+      <Ribbon part="side" from="right" />
       <h2 id="how-title">Ordering is easy</h2>
       <ol class="steps">
         {steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
       </ol>
     </section>
 
-    <div class="page cross"><Ribbon part="cross" from="left" to="center" /></div>
+    <div class="page cross"><Ribbon part="cross" from="right" to="center" /></div>
 
     <section class="page" aria-labelledby="custom-title">
       <div class="giftbox">

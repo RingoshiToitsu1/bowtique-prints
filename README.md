@@ -63,7 +63,7 @@ Open `src/data/products.json`. Copy one whole product, from `{` to `}`, paste it
 | `photos` | `[{ "file": "pink-star-fidget-1.jpg", "alt": "Pink star fidget, front" }]`, or `[]` |
 | `details` | `size`, `material` and `care` |
 | `notice` | Age and small-parts wording. Every product needs one. It prints exactly as you type it. |
-| `featured` | `true` shows it on the landing page (the first four) |
+| `featured` | `true` marks a favorite. If the homepage banner is ever removed, the first favorite with a photo shows there. |
 
 If something is wrong, the build stops and says which product and which field.
 
