@@ -1,0 +1,55 @@
+// Checks products.json. Every problem is written so a non-developer can fix it.
+const STATUSES = ["placeholder", "active", "sold-out", "hidden"];
+const isText = (v) => typeof v === "string" && v.trim() !== "";
+
+export function validateProducts(products, categoryIds, photoFiles) {
+  const problems = [];
+  if (!Array.isArray(products)) throw new Error("products.json must be a list: it starts with [ and ends with ].");
+  const seen = new Set();
+
+  products.forEach((p, i) => {
+    const who = isText(p?.slug) ? `"${p.slug}"` : isText(p?.name) ? `"${p.name}"` : `Product number ${i + 1}`;
+    const bad = (field, message) => problems.push(`${who}, field "${field}": ${message}`);
+
+    if (!isText(p?.slug)) bad("slug", "is missing. Add a short web address, like \"pink-star-fidget\".");
+    else {
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) bad("slug", "use only lowercase letters, numbers and single hyphens.");
+      if (seen.has(p.slug)) bad("slug", "is used by more than one product. Each one needs its own.");
+      seen.add(p.slug);
+    }
+    if (!STATUSES.includes(p?.status)) bad("status", `is "${p?.status}". Use one of: ${STATUSES.join(", ")}.`);
+    if (!categoryIds.includes(p?.category)) bad("category", `is "${p?.category}". Use one of: ${categoryIds.join(", ")}.`);
+    for (const field of ["name", "shortDescription", "description"]) if (!isText(p?.[field])) bad(field, "is missing or empty.");
+    if (isText(p?.shortDescription) && p.shortDescription.length > 90)
+      bad("shortDescription", `is ${p.shortDescription.length} characters. Keep it to 90 or fewer.`);
+    if (p?.priceCents !== null && !(Number.isInteger(p?.priceCents) && p.priceCents > 0))
+      bad("priceCents", `is ${JSON.stringify(p?.priceCents)}. Use whole cents with no quotes (1250 means $12.50), or null if there is no price yet.`);
+    if (!isText(p?.notice)) bad("notice", "is empty. Every product needs age and small-parts wording.");
+    if (typeof p?.featured !== "boolean") bad("featured", "must be true or false, with no quotes.");
+
+    if (!Array.isArray(p?.options)) bad("options", "must be a list. Use [] if there are no choices.");
+    else {
+      const names = new Set();
+      p.options.forEach((o) => {
+        if (!isText(o?.name) || !Array.isArray(o?.values) || !o.values.length || !o.values.every(isText))
+          bad("options", "each choice needs a name and at least one value.");
+        else if (new Set(o.values).size !== o.values.length) bad("options", `"${o.name}" lists the same value twice.`);
+        if (names.has(o?.name)) bad("options", `"${o.name}" appears twice.`);
+        names.add(o?.name);
+      });
+    }
+
+    if (!Array.isArray(p?.photos)) bad("photos", "must be a list. Use [] if there are no photos yet.");
+    else p.photos.forEach((photo) => {
+      if (!isText(photo?.file)) return bad("photos", "a photo has no file name.");
+      if (!photoFiles.includes(photo.file))
+        bad("photos", `"${photo.file}" isn't in src/assets/products/. Check the spelling and capital letters.`);
+      if (!isText(photo.alt)) bad("photos", `"${photo.file}" has no alt text. Say what the photo shows in one line.`);
+    });
+
+    for (const field of ["size", "material", "care"]) if (!isText(p?.details?.[field])) bad(`details.${field}`, "is missing or empty.");
+  });
+
+  if (problems.length)
+    throw new Error(`\n\nproducts.json needs fixing before the site can build:\n\n${problems.map((x) => `  - ${x}`).join("\n")}\n`);
+}

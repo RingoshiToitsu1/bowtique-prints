@@ -1,0 +1,9 @@
+---
+// The owner's own words, printed exactly. Never add a safety claim here.
+import FillIn from "./FillIn.astro";
+const { text } = Astro.props;
+---
+<section class="notice" aria-labelledby="notice-title">
+  <h2 id="notice-title">Age and small parts</h2>
+  <p><FillIn text={text} /></p>
+</section>

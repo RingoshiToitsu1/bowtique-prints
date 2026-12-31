@@ -1,0 +1,15 @@
+---
+// The logo slot. Drop a file named logo.svg, logo.png, logo.jpg or logo.webp into
+// src/assets/brand/ and it replaces this text wordmark everywhere.
+const found = Object.values(
+  import.meta.glob("../assets/brand/logo.{svg,png,jpg,jpeg,webp}", { eager: true, import: "default" }),
+)[0] as any;
+const isRaster = found && found.format !== "svg";
+import { getImage } from "astro:assets";
+const image = isRaster ? await getImage({ src: found, height: 128, width: Math.round((found.width / found.height) * 128), format: "webp" }) : null;
+---
+{found ? (
+  <img class="logo-image" src={image?.src ?? found.src} width={found.width} height={found.height} alt="Bowtique Prints by Shyla" />
+) : (
+  <span class="wordmark"><span class="wordmark-script">Bowtique Prints</span> <span class="wordmark-by">by Shyla</span></span>
+)}

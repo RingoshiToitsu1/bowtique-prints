@@ -1,0 +1,119 @@
+# Bowtique Prints by Shyla
+
+The website for Bowtique Prints. Customers pick prints, put them in a bag, and send Shyla a message to order. No payment is taken on the site.
+
+Built with **Astro 7.5.5**. Needs **Node.js 22.23.4 or newer** (free from nodejs.org).
+
+## Run it on your computer
+
+Open a terminal in this folder. The first time only:
+
+```
+npm install
+```
+
+If npm mentions vulnerabilities, leave them. On 30 December 2026 they were all in a tool that only runs on your computer during a build, not in the finished site. Don't run `npm audit fix --force`: it swaps in a much older Astro.
+
+To see the site while you work on it (it opens at http://localhost:4321):
+
+```
+npm run dev
+```
+
+To make the finished site, ready to upload:
+
+```
+npm run build
+```
+
+The finished site is the `dist` folder. Any static host works (Netlify, Cloudflare Pages, and so on). A normal build sits at the top of a web address, like `yourshop.com`.
+
+## The GitHub viewing link
+
+`.github/workflows/deploy.yml` rebuilds the site and puts it on GitHub Pages whenever `main` changes. In the repo, go to Settings, then Pages, and set Source to "GitHub Actions". On a free GitHub plan the repo has to be public for this to work.
+
+## Add the logo
+
+Save the file in `src/assets/brand/` as `logo.svg`, `logo.png`, `logo.jpg` or `logo.webp`. It replaces the text name in the header and footer. Nothing else to change.
+
+- Use a file with a see-through background (SVG or PNG). A white background will show as a box in the pink footer.
+- Use a PNG if you want the logo to show when people share a link. Sharing pictures also need `domain` set.
+- The small browser-tab icon is a plain pink square, `public/favicon.svg`. Swap it when you have a proper one.
+
+For Shyla's photo on the About page, save `shyla.jpg` or `shyla.png` in the same folder.
+
+## Add a product
+
+Open `src/data/products.json`. Copy one whole product, from `{` to `}`, paste it after the last one with a comma between them, and change it.
+
+| Field | What to put |
+|---|---|
+| `slug` | The web address, like `pink-star-fidget`. Lowercase, hyphens, never used twice. |
+| `status` | `active`, `sold-out`, `hidden` or `placeholder` |
+| `category` | `fidgets`, `can-holders` or `keychains` |
+| `name` | The product name |
+| `priceCents` | The price in cents, no quotes. `1250` shows as $12.50. |
+| `shortDescription` | One line, 90 characters or fewer |
+| `description` | The longer description |
+| `options` | Choices, like `[{ "name": "Color", "values": ["Pink", "White"] }]`, or `[]`. Every choice costs the same. A different price needs its own product. |
+| `photos` | `[{ "file": "pink-star-fidget-1.jpg", "alt": "Pink star fidget, front" }]`, or `[]` |
+| `details` | `size`, `material` and `care` |
+| `notice` | Age and small-parts wording. Every product needs one. It prints exactly as you type it. |
+| `featured` | `true` shows it on the landing page (the first four) |
+
+If something is wrong, the build stops and says which product and which field.
+
+## Add photos
+
+Put them in `src/assets/products/`, then list them under `photos`. The first one is the main photo. The site resizes them and doesn't change anything else.
+
+- **Shape:** square. 2000×2000px is best, 1200×1200px at least.
+- **File:** sRGB JPG or PNG, under 5 MB, named `slug-1.jpg`, `slug-2.jpg`.
+- **Framing:** the whole item, filling 70–80% of the picture, nothing important near the edges.
+- **Look:** soft daylight on the same plain white or pale pink backdrop. No text, borders or watermarks.
+- **Shots:** 1 front, 2 angle, 3 in the hand, 4 close-up, 5 in use. Aim for three or more. Use a plain, unbranded can with can holders.
+- **Accuracy:** color, shape and details must match what the buyer gets.
+- **Alt text:** one line saying what's shown: "[Color] [item], [view]".
+
+## Edit contact details, policies and wording
+
+All in `src/data/site.json`:
+
+- `contact`: `facebookPageUrl`, `facebookChatUrl` (usually `https://m.me/` plus the page name) and `email`. Put each in quotes. Leave `null` for any you don't use.
+- `replyTime`, `home`, `about`, `faq`, `shippingReturns`, `privacy`: the words on those pages.
+
+Anything that says `[FILL IN: …]` shows on the site in a dashed box until you replace the whole thing, brackets included.
+
+## Launch
+
+1. See everything that's still missing:
+
+```
+npm run check:launch
+```
+
+2. Fill it in. Set `domain` in `site.json` to the full address, like `"https://yourshop.com"`.
+3. Set `launched` to `true`. Until then, every page tells Google not to list it.
+4. Run `npm run build` and upload the `dist` folder.
+
+## Add online payment later
+
+Ordering goes through one swappable file, so the pages don't change:
+
+1. Write a new file in `src/lib/checkout/`, shaped like `message.js`. Its `start` returns `{ type: "redirect", url }`.
+2. Import it in `src/lib/checkout/index.js` and add it to the `adapters` list there.
+3. Change `checkout` in `site.json` to its `id`.
+
+Custom requests keep using messages. Before switching, a developer needs to know:
+
+- **Prices from the browser can't be trusted.** The payment provider must use its own saved prices, or a server must recheck them.
+- **Secret keys never go in this project.** Everything here is public once it's uploaded.
+- **Change the words at the same time:** the ordering steps on the landing page, the payment FAQ and the privacy page.
+
+## Reviews
+
+There's no reviews section, on purpose. Once you have real reviews and permission to use them, add a section to `src/pages/index.astro` between "Hi, I'm Shyla" and "Good to know". Use people's real words. Don't add star ratings to the hidden search data in `src/pages/shop/[slug].astro`.
+
+## Fonts
+
+Great Vibes, Lora and Nunito Sans, all under the SIL Open Font License, stored with the site.

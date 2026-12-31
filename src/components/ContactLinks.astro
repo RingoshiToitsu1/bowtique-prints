@@ -1,0 +1,16 @@
+---
+// Only shows the channels set in site.json.
+import FillIn from "./FillIn.astro";
+import site from "../data/site.json";
+import { CONTACT_MISSING } from "../lib/format.js";
+const { forPanel = false } = Astro.props;
+const { facebookChatUrl, email } = site.contact;
+---
+{facebookChatUrl || email ? (
+  <div class="actions">
+    {facebookChatUrl && <a class={forPanel ? "link" : "button"} href={facebookChatUrl} target="_blank" rel="noopener">{forPanel ? "Open Facebook chat" : "Message me on Facebook"}</a>}
+    {email && <a class={forPanel || facebookChatUrl ? "link" : "button"} href={`mailto:${email}`} data-email-link={email}>{forPanel ? "Send by email" : `Email me at ${email}`}</a>}
+  </div>
+) : (
+  <p><FillIn text={CONTACT_MISSING} /></p>
+)}

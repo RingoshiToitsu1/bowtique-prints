@@ -1,0 +1,19 @@
+---
+import { to } from "../lib/links.js";
+import Logo from "./Logo.astro";
+import site from "../data/site.json";
+const { facebookPageUrl, email } = site.contact;
+---
+<footer class="site-footer">
+  <div class="page footer-row">
+    <a class="logo-link" href={to("/")} aria-label="Bowtique Prints by Shyla, home"><Logo /></a>
+    <nav aria-label="Footer">
+      <a href={to("/faq/")}>FAQ</a>
+      <a href={to("/contact/")}>Contact</a>
+      <a href={to("/shipping-returns/")}>Shipping and returns</a>
+      <a href={to("/privacy/")}>Privacy</a>
+      {facebookPageUrl && <a href={facebookPageUrl} rel="noopener">Facebook</a>}
+      {email && <a href={`mailto:${email}`}>Email</a>}
+    </nav>
+  </div>
+</footer>

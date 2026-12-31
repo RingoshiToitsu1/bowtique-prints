@@ -1,0 +1,80 @@
+{
+  "launched": false,
+  "domain": null,
+  "currency": "USD",
+  "checkout": "message",
+  "contact": {
+    "facebookPageUrl": null,
+    "facebookChatUrl": null,
+    "email": null
+  },
+  "replyTime": "[FILL IN: usual reply time]",
+  "home": {
+    "aboutText": "I run Bowtique Prints. I make small things that are fun to use and pretty to look at. [FILL IN: one or two true sentences about how the shop started]"
+  },
+  "about": {
+    "photoAlt": "Shyla, who runs Bowtique Prints",
+    "paragraphs": [
+      "Thanks for stopping by my little shop. [FILL IN: how it started]",
+      "[FILL IN: where the prints are made]",
+      "[FILL IN: what you love making most]"
+    ]
+  },
+  "faq": [
+    {
+      "question": "How do I order?",
+      "answer": "Add what you like to your bag, then tap Message me to order. Send me the message and I'll take it from there."
+    },
+    {
+      "question": "Do I pay on this site?",
+      "answer": "Not right now. We'll sort out payment when we chat. [FILL IN: ways to pay]"
+    },
+    {
+      "question": "Can I choose the color?",
+      "answer": "If a print comes in more than one color, you'll see the choices on its page. [FILL IN: other color requests]"
+    },
+    {
+      "question": "Will my can fit?",
+      "answer": "My holders are for 12 oz cans. Those come in standard and slim shapes, so check the size on the product page first. [FILL IN: which shapes fit]"
+    },
+    {
+      "question": "Are these okay for kids?",
+      "answer": "Some prints are small or have small parts. Please read the notice on each product page. [FILL IN: age guidance]"
+    },
+    {
+      "question": "How long will it take?",
+      "answer": "[FILL IN: making time and shipping time]"
+    },
+    {
+      "question": "Can I return something?",
+      "answer": "[FILL IN: returns answer]"
+    },
+    {
+      "question": "How do I care for my print?",
+      "answer": "[FILL IN: care advice, including heat and dishwasher]"
+    }
+  ],
+  "shippingReturns": [
+    { "heading": "Where I ship", "text": "[FILL IN: where you ship]" },
+    { "heading": "Making time", "text": "[FILL IN: how long a print takes to make]" },
+    { "heading": "Shipping cost", "text": "[FILL IN: shipping cost]" },
+    { "heading": "Delivery time", "text": "[FILL IN: delivery time after it ships]" },
+    { "heading": "Local pickup", "text": "[FILL IN: whether you offer local pickup, and how]" },
+    { "heading": "Returns and exchanges", "text": "[FILL IN: returns and exchanges policy]" },
+    { "heading": "Damaged or wrong items", "text": "[FILL IN: what happens if an item is damaged or wrong]" },
+    { "heading": "Cancelling an order", "text": "[FILL IN: how and when an order can be cancelled]" }
+  ],
+  "privacy": {
+    "facts": [
+      "Your bag is saved in your own browser. I can't see it until you send it to me.",
+      "This site doesn't use analytics or ad tracking.",
+      "If you message me on Facebook or by email, that service's own privacy policy applies too."
+    ],
+    "details": [
+      { "heading": "How to reach me about privacy", "text": "[FILL IN: business contact]" },
+      { "heading": "How long I keep things", "text": "[FILL IN: how long messages and order details are kept]" },
+      { "heading": "Who hosts this site", "text": "[FILL IN: host name and what it logs]" },
+      { "heading": "Last updated", "text": "[FILL IN: last updated date]" }
+    ]
+  }
+}

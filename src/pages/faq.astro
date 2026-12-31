@@ -1,0 +1,13 @@
+---
+import { to } from "../lib/links.js";
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import site from "../data/site.json";
+---
+<Base title="Questions and answers | Bowtique Prints by Shyla" description="How ordering works, colors, can sizes, care and more at Bowtique Prints by Shyla.">
+  <div class="page inside">
+    <h1>Good to know</h1>
+    <Faq items={site.faq} />
+    <div class="after"><a class="button" href={to("/contact/")}>Message me</a></div>
+  </div>
+</Base>

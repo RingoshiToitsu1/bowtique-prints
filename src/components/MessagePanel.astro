@@ -1,0 +1,19 @@
+---
+import ContactLinks from "./ContactLinks.astro";
+import Icon from "./Icon.astro";
+---
+<dialog id="message-panel" class="panel-dialog" aria-labelledby="message-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="message-title" tabindex="-1" autofocus>Your message is ready</h2>
+      <button type="button" class="icon-button" aria-label="Close" data-close><Icon name="close" /></button>
+    </div>
+    <label for="message-text">Your message</label>
+    <textarea id="message-text" rows="7" data-message-text></textarea>
+    <p>Copy it, open the chat, paste it and send. Nothing is final until we've both agreed the details.</p>
+    <button type="button" class="button" data-copy>Copy message</button>
+    <div class="status" role="status" data-message-status></div>
+    <ContactLinks forPanel />
+    <button type="button" class="link" data-sent hidden>I've sent it, empty my bag</button>
+  </div>
+</dialog>

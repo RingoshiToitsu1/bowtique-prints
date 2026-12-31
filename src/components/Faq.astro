@@ -1,0 +1,13 @@
+---
+import FillIn from "./FillIn.astro";
+import Icon from "./Icon.astro";
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((item) => (
+    <details>
+      <summary><span>{item.question}</span><Icon name="down" /></summary>
+      <p><FillIn text={item.answer} /></p>
+    </details>
+  ))}
+</div>

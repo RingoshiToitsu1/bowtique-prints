@@ -1,0 +1,35 @@
+---
+import { to } from "../lib/links.js";
+import Base from "../layouts/Base.astro";
+import MessagePanel from "../components/MessagePanel.astro";
+import site from "../data/site.json";
+import { bagCatalogue, publicSite } from "../lib/products.js";
+import { getAdapter } from "../lib/checkout/index.js";
+const data = JSON.stringify({ catalogue: await bagCatalogue(), site: publicSite }).replace(/</g, "\\u003c");
+---
+<Base title="Your bag | Bowtique Prints by Shyla" description="The prints you've picked. Message me to order." noindex>
+  <div class="page inside">
+    <h1 tabindex="-1">Your bag</h1>
+    <noscript><p class="note">The bag needs JavaScript, and it's switched off in your browser. <a href={to("/contact/")}>Message me</a> instead and tell me what you'd like.</p></noscript>
+    <div class="needs-js bag-body">
+      <div class="stack" data-notes></div>
+      <div class="status" role="status" tabindex="-1" data-status></div>
+      <div data-full hidden>
+        <ul class="bag-lines" data-lines></ul>
+        <div class="bag-total">
+          <p class="subtotal" data-subtotal></p>
+          <p data-nothing hidden>Everything in your bag is sold out right now.</p>
+          <p class="muted">Shipping and any tax aren't included here.</p>
+          <button type="button" class="button" data-order>{getAdapter(site).label}</button>
+        </div>
+      </div>
+    </div>
+    <div class="empty needs-js" data-empty hidden>
+      <p class="lead">Your bag is empty. Let's fix that.</p>
+      <a class="button" href={to("/shop/")}>Shop the prints</a>
+    </div>
+  </div>
+  <MessagePanel slot="after" />
+  <script is:inline slot="after" type="application/json" id="bag-data" set:html={data} />
+  <script>import "../scripts/bag-page.js";</script>
+</Base>

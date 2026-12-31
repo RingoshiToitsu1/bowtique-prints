@@ -1,0 +1,6 @@
+---
+// Shows text, with every [FILL IN: …] gap marked so nobody can miss it.
+import { splitFillIns } from "../lib/format.js";
+const { text } = Astro.props;
+---
+{splitFillIns(text).map((part) => (part.missing ? <span class="fill-in">{part.text}</span> : part.text))}

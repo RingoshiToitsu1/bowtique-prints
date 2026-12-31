@@ -1,0 +1,18 @@
+---
+import { to } from "../lib/links.js";
+import Photo from "./Photo.astro";
+import FillIn from "./FillIn.astro";
+import { formatPrice } from "../lib/format.js";
+import site from "../data/site.json";
+const { product, eager = false, level = "h3" } = Astro.props;
+const Heading = level;
+---
+<li class="card" data-category={product.category}>
+  <a href={to(`/shop/${product.slug}/`)}>
+    <Photo photo={product.photos[0]} eager={eager} decorative sizes="(min-width: 1000px) 260px, (min-width: 640px) 31vw, 46vw" />
+    <Heading class="card-name">{product.name}</Heading>
+    <span class="card-price"><FillIn text={formatPrice(product.priceCents, site.currency)} /></span>
+    {product.status === "placeholder" && <span class="tag">Placeholder</span>}
+    {product.status === "sold-out" && <span class="tag">Sold out</span>}
+  </a>
+</li>

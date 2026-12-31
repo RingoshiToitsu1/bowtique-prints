@@ -1,0 +1,132 @@
+---
+import { to } from "../lib/links.js";
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Faq from "../components/Faq.astro";
+import FillIn from "../components/FillIn.astro";
+import Ribbon from "../components/Ribbon.astro";
+import Bow from "../components/Bow.astro";
+import site from "../data/site.json";
+import { products, featured } from "../lib/products.js";
+import { categories } from "../lib/categories.js";
+import { getAdapter } from "../lib/checkout/index.js";
+
+const byMessage = getAdapter(site).id === "message";
+const heroPhoto = featured.find((p) => p.photos.length)?.photos[0];
+const photoFor = (id: string) => products.find((p) => p.category === id && p.photos.length)?.photos[0];
+const steps = [
+  ["Fill your bag.", "Add the prints you like."],
+  ["Send me a message.", "Your bag becomes a message. You send it."],
+  ["We sort the details.", "I'll reply with the total and what happens next."],
+];
+---
+<Base
+  title="Bowtique Prints by Shyla | 3D printed fidgets, can holders and keychains"
+  description="Pretty little fidgets, 12 oz can holders and keychains, 3D printed by Shyla. Pick your favorites, then message me to order."
+>
+  <div class="landing">
+    <section class="page">
+      <Ribbon part="hero" />
+      <Ribbon part="side" from="right" first />
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Pretty little things, 3D printed by Shyla.</h1>
+          <p class="lead">Fidgets, 12 oz can holders and keychains. Pick your favorites, then message me to order.</p>
+          <a class="button" href={to("/shop/")} data-hero-button>Shop the prints</a>
+          {byMessage && <p class="small">No payment on this site. You message me first.</p>}
+        </div>
+        <div class="hero-photo"><Photo photo={heroPhoto} eager sizes="(min-width: 1000px) 500px, 92vw" /></div>
+      </div>
+    </section>
+
+    <div class="page cross"><Ribbon part="cross" from="right" to="left" /></div>
+
+    <section class="page" aria-labelledby="kinds-title">
+      <Ribbon part="side" from="left" />
+      <h2 id="kinds-title">What are you looking for?</h2>
+      <ul class="kinds">
+        {categories.map((c) => (
+          <li><a href={to(`/shop/?category=${c.id}`)}>
+            <Photo photo={photoFor(c.id)} decorative sizes="(min-width: 640px) 31vw, 42vw" />
+            <div><h3>{c.label}</h3><p>{c.blurb}</p></div>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="page cross"><Ribbon part="cross" from="left" to="right" /></div>
+
+    {featured.length > 0 && (
+      <section class="page" aria-labelledby="featured-title">
+        <Ribbon part="side" from="right" />
+        <h2 id="featured-title">A few to start with</h2>
+        <ul class="grid">{featured.map((p) => <ProductCard product={p} />)}</ul>
+        <a class="link" href={to("/shop/")}>See everything</a>
+      </section>
+    )}
+
+    <div class="page cross"><Ribbon part="cross" from="right" to="left" /></div>
+
+    <section class="page" aria-labelledby="how-title">
+      <Ribbon part="side" from="left" />
+      <h2 id="how-title">Ordering is easy</h2>
+      <ol class="steps">
+        {steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+      </ol>
+    </section>
+
+    <div class="page cross"><Ribbon part="cross" from="left" to="center" /></div>
+
+    <section class="page" aria-labelledby="custom-title">
+      <div class="giftbox">
+        <Bow />
+        <div>
+        <h2 id="custom-title">Have something else in mind?</h2>
+        <p>Tell me what you're picturing. I'll let you know if I can print it.</p>
+        <a class="link" href={to("/custom/")}>Ask about a custom print</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page cross"><Ribbon part="cross" from="center" to="right" /></div>
+
+    <section class="page meet" aria-labelledby="meet-title">
+      <Ribbon part="side" from="right" />
+      <div class="split">
+        <h2 id="meet-title">Hi, I'm Shyla.</h2>
+        <div>
+          <p class="lead"><FillIn text={site.home.aboutText} /></p>
+          <p class="signature">Shyla</p>
+          <a class="link" href={to("/about/")}>More about me</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page cross"><Ribbon part="cross" from="right" to="left" /></div>
+
+    <section class="page" aria-labelledby="faq-title">
+      <Ribbon part="side" from="left" />
+      <div class="split">
+        <h2 id="faq-title">Good to know</h2>
+        <div>
+          <Faq items={site.faq.slice(0, 4)} />
+          <a class="link" href={to("/faq/")}>See all questions</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page cross"><Ribbon part="straight" from="left" /></div>
+
+    <section class="page" aria-labelledby="final-title">
+      <Ribbon part="end" />
+      <div class="final">
+        <h2 id="final-title">Ready to pick one?</h2>
+        <a class="button" href={to("/shop/")} data-final-button>Shop the prints</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="sticky-bar" slot="after" data-sticky><a class="button" href={to("/shop/")}>Shop the prints</a></div>
+  <script>import "../scripts/sticky-bar.js";</script>
+</Base>

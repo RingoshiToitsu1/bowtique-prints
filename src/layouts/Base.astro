@@ -1,0 +1,62 @@
+---
+import { to } from "../lib/links.js";
+import "../styles/fonts.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import scriptFont from "@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2?url";
+import serifFont from "@fontsource-variable/lora/files/lora-latin-wght-normal.woff2?url";
+import sansFont from "@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2?url";
+import { getImage } from "astro:assets";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Icons from "../components/Icons.astro";
+import site from "../data/site.json";
+import { statusMap } from "../lib/products.js";
+
+const { title, description, noindex = false, schema = [] } = Astro.props;
+const canonical = site.domain && !noindex ? new URL(Astro.url.pathname, site.domain).href : null;
+
+// Sharing image: the supplied logo, once there is a logo and a domain.
+const logo = Object.values(
+  import.meta.glob("../assets/brand/logo.{png,jpg,jpeg,webp}", { eager: true, import: "default" }),
+)[0] as any;
+const share = logo && site.domain ? new URL((await getImage({ src: logo, format: "png" })).src, site.domain).href : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(noindex || !site.launched) && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={to("/favicon.svg")} type="image/svg+xml" />
+    <meta name="theme-color" content="#FFF5F8" />
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={scriptFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bowtique Prints by Shyla" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {share && <meta property="og:image" content={share} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {share && <meta name="twitter:image" content={share} />}
+    {schema.map((item) => <script is:inline type="application/ld+json" set:html={JSON.stringify(item).replace(/</g, "\\u003c")} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the main part</a>
+    <Icons />
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <slot name="after" />
+    <script is:inline type="application/json" id="product-status" set:html={JSON.stringify(statusMap)} />
+    <script>import "../scripts/site.js";</script>
+  </body>
+</html>

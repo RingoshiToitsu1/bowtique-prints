@@ -1,0 +1,17 @@
+---
+// A group of radio buttons that look like labels. Used for product options and the custom form.
+import Icon from "./Icon.astro";
+const { legend, name, values, required = false } = Astro.props;
+---
+<fieldset class="choices">
+  <legend>{legend}{required && <span class="need"> (required)</span>}</legend>
+  <div class="choice-row">
+    {values.map((value) => (
+      <label class="choice">
+        <input type="radio" name={name} value={value} aria-describedby={`${name}-error`} />
+        <Icon name="check" /><span>{value}</span>
+      </label>
+    ))}
+  </div>
+  <p class="error" id={`${name}-error`} data-error hidden></p>
+</fieldset>

@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+---
+<div class="stepper" role="group" aria-labelledby="quantity-label" data-stepper>
+  <button type="button" aria-label="One less"><Icon name="minus" /></button>
+  <input type="number" min="1" max="20" step="1" value="1" inputmode="numeric" aria-labelledby="quantity-label" />
+  <button type="button" aria-label="One more"><Icon name="plus" /></button>
+</div>

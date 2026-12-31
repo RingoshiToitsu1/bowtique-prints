@@ -1,0 +1,21 @@
+---
+import { to } from "../lib/links.js";
+import Base from "../layouts/Base.astro";
+import FillIn from "../components/FillIn.astro";
+import Photo from "../components/Photo.astro";
+import site from "../data/site.json";
+// Add src/assets/brand/shyla.jpg (or .png) and it shows here.
+const image = Object.values(import.meta.glob("../assets/brand/shyla.{jpg,jpeg,png}", { eager: true, import: "default" }))[0];
+const photo = image ? { image, alt: site.about.photoAlt } : undefined;
+---
+<Base title="About | Bowtique Prints by Shyla" description="Hi, I'm Shyla. I run Bowtique Prints, a small 3D printing shop.">
+  <div class="page inside about-grid">
+    <div class="portrait"><Photo photo={photo} eager sizes="(min-width: 1000px) 416px, 92vw" /></div>
+    <div class="stack">
+      <h1 class="title">Hi, I'm Shyla.</h1>
+      {site.about.paragraphs.map((text) => <p class="lead"><FillIn text={text} /></p>)}
+      <p class="signature">Shyla</p>
+      <a class="button" href={to("/shop/")}>Shop the prints</a>
+    </div>
+  </div>
+</Base>

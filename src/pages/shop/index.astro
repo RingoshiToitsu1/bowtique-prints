@@ -1,0 +1,52 @@
+---
+import { to } from "../../lib/links.js";
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { products } from "../../lib/products.js";
+import { categories } from "../../lib/categories.js";
+---
+<Base title="Shop | Bowtique Prints by Shyla" description="See all the 3D printed fidgets, 12 oz can holders and keychains from Bowtique Prints by Shyla.">
+  <div class="page inside">
+    <h1>Shop the prints</h1>
+    <nav class="filters" aria-label="Type of print" data-filters>
+      <a href={to("/shop/")} data-filter="all" aria-current="true">All</a>
+      {categories.map((c) => <a href={to(`/shop/?category=${c.id}`)} data-filter={c.id}>{c.label}</a>)}
+    </nav>
+    <p class="sr" role="status" data-shop-status></p>
+    <ul class="grid shop-list" data-shop-list>
+      {products.map((p, i) => <ProductCard product={p} eager={i === 0} level="h2" />)}
+    </ul>
+    <div class="empty" data-shop-empty hidden={products.length > 0}>
+      <p>Nothing here yet. Try another category, or <a href={to("/contact/")}>message me</a>.</p>
+    </div>
+  </div>
+  {/* Runs before the page is painted, so the right products show straight away. */}
+  <script is:inline>
+    (() => {
+      const links = [...document.querySelectorAll("[data-filter]")];
+      const cards = [...document.querySelectorAll("[data-shop-list] > li")];
+      const status = document.querySelector("[data-shop-status]");
+      const empty = document.querySelector("[data-shop-empty]");
+      const show = (speak) => {
+        const wanted = new URLSearchParams(location.search).get("category");
+        const active = links.find((a) => a.dataset.filter === wanted) || links[0];
+        let shown = 0;
+        cards.forEach((c) => {
+          c.hidden = active !== links[0] && c.dataset.category !== wanted;
+          if (!c.hidden) shown++;
+        });
+        links.forEach((a) => (a === active ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+        empty.hidden = shown > 0;
+        if (speak) status.textContent = `${active.textContent}: ${shown} ${shown === 1 ? "print" : "prints"} showing`;
+      };
+      links.forEach((a) => a.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        history.pushState(null, "", a.href);
+        show(true);
+      }));
+      addEventListener("popstate", () => show(true));
+      show(false);
+    })();
+  </script>
+</Base>

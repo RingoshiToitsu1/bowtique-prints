@@ -1,0 +1,121 @@
+---
+import { to } from "../../lib/links.js";
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import FillIn from "../../components/FillIn.astro";
+import Notice from "../../components/Notice.astro";
+import Choices from "../../components/Choices.astro";
+import Stepper from "../../components/Stepper.astro";
+import site from "../../data/site.json";
+import { products } from "../../lib/products.js";
+import { categoryLabel } from "../../lib/categories.js";
+import { formatPrice } from "../../lib/format.js";
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+const placeholder = product.status === "placeholder";
+const soldOut = product.status === "sold-out";
+const thumbs = product.photos.length > 1
+  ? await Promise.all(product.photos.map((p) => getImage({ src: p.image, width: 160, height: 160, format: "webp" })))
+  : [];
+
+const url = (path: string) => (site.domain ? new URL(path, site.domain).href : path);
+const schema: object[] = [];
+if (!placeholder && product.priceCents !== null && product.photos.length) {
+  const images = await Promise.all(product.photos.map((p) => getImage({ src: p.image, width: Math.min(1200, p.image.width), format: "jpg" })));
+  schema.push({
+    "@context": "https://schema.org", "@type": "Product",
+    name: product.name, description: product.shortDescription, sku: product.slug,
+    image: images.map((i) => url(i.src)),
+    offers: {
+      "@type": "Offer", price: (product.priceCents / 100).toFixed(2), priceCurrency: site.currency,
+      availability: `https://schema.org/${soldOut ? "SoldOut" : "InStock"}`, url: url(`/shop/${product.slug}/`),
+    },
+  });
+}
+if (site.domain) {
+  schema.push({
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [["Shop", "/shop/"], [product.name, `/shop/${product.slug}/`]].map(([name, path], i) => ({
+      "@type": "ListItem", position: i + 1, name, item: url(path),
+    })),
+  });
+}
+---
+<Base title={`${product.name} | Bowtique Prints by Shyla`} description={product.shortDescription} noindex={placeholder} schema={schema}>
+  <div class="page inside">
+    <a class="link back" href={to("/shop/")}>All prints</a>
+    <article class="product">
+      <div class="gallery">
+        {product.photos.length === 0 && <Photo />}
+        {product.photos.map((photo, i) => (
+          <div class:list={["slide", { "is-current": i === 0 }]} data-slide>
+            <Photo photo={photo} eager={i === 0} sizes="(min-width: 1000px) 560px, 92vw" />
+          </div>
+        ))}
+        {thumbs.length > 0 && (
+          <div class="thumbs needs-js" role="group" aria-label="Choose a photo">
+            {thumbs.map((t, i) => (
+              <button type="button" data-thumb aria-pressed={String(i === 0)} aria-label={`Photo ${i + 1}: ${product.photos[i].alt}`}>
+                <img src={t.src} width="160" height="160" alt="" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div>
+        <div class="product-head">
+          <p class="muted">{categoryLabel(product.category)}{placeholder && <span class="tag">Placeholder</span>}</p>
+          <h1 class="title">{product.name}</h1>
+          <p class="price"><FillIn text={formatPrice(product.priceCents, site.currency)} /></p>
+          <p><FillIn text={product.shortDescription} /></p>
+        </div>
+
+        {soldOut ? (
+          <div class="add-form">
+            <button type="button" class="button" disabled>Sold out</button>
+            <a class="link" href={to("/contact/")}>Ask me about this one</a>
+          </div>
+        ) : (
+          <>
+            <form class="add-form needs-js" data-add-form data-slug={product.slug} novalidate>
+              {product.options.map((o, i) => (
+                <div data-option={o.name}><Choices legend={o.name} name={`option-${i}`} values={o.values} /></div>
+              ))}
+              <div>
+                <span class="group-label" id="quantity-label">Quantity</span>
+                <Stepper />
+              </div>
+              <button type="submit" class="button">Add to bag</button>
+              <div class="status" role="status" data-status></div>
+            </form>
+            <noscript><p class="note">The bag needs JavaScript, and it's switched off in your browser. <a href={to("/contact/")}>Message me</a> instead and tell me what you'd like.</p></noscript>
+          </>
+        )}
+
+        <Notice text={product.notice} />
+
+        <div class="product-more">
+          <section><h2>About this print</h2><p><FillIn text={product.description} /></p></section>
+          <section>
+            <h2>Details</h2>
+            <dl class="details">
+              <dt>Size</dt><dd><FillIn text={product.details.size} /></dd>
+              <dt>Material</dt><dd><FillIn text={product.details.material} /></dd>
+              <dt>Care</dt><dd><FillIn text={product.details.care} /></dd>
+            </dl>
+          </section>
+          <div class="actions">
+            <a class="link" href={to("/shipping-returns/")}>Shipping and returns</a>
+            <a class="link" href={to("/custom/")}>Ask about a custom print</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <script>import "../../scripts/product.js";</script>
+</Base>

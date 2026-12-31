@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import ContactLinks from "../components/ContactLinks.astro";
+import FillIn from "../components/FillIn.astro";
+import site from "../data/site.json";
+---
+<Base title="Contact | Bowtique Prints by Shyla" description="Questions, custom ideas, or just can't decide? Message Shyla at Bowtique Prints.">
+  <div class="page inside stack">
+    <h1>Say hi</h1>
+    <p class="lead">Questions, custom ideas, or just can't decide? Message me.</p>
+    <ContactLinks />
+    <p>Reply time: <FillIn text={site.replyTime} /></p>
+  </div>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import FillIn from "../components/FillIn.astro";
+import site from "../data/site.json";
+---
+<Base title="Privacy | Bowtique Prints by Shyla" description="What this site saves and what it doesn't.">
+  <div class="page inside">
+    <h1>Privacy</h1>
+    <div class="stack">{site.privacy.facts.map((text) => <p>{text}</p>)}</div>
+    <div class="policy after">
+      {site.privacy.details.map((s) => <section><h2>{s.heading}</h2><p><FillIn text={s.text} /></p></section>)}
+    </div>
+  </div>
+</Base>

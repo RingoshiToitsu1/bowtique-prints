@@ -1,0 +1,48 @@
+---
+import { to } from "../lib/links.js";
+import Base from "../layouts/Base.astro";
+import Choices from "../components/Choices.astro";
+import MessagePanel from "../components/MessagePanel.astro";
+import { publicSite } from "../lib/products.js";
+const data = JSON.stringify({ site: publicSite }).replace(/</g, "\\u003c");
+---
+<Base title="Custom orders | Bowtique Prints by Shyla" description="Have an idea for a fidget, 12 oz can holder or keychain? Tell me what you'd like and I'll reply if I can make it.">
+  <div class="page inside">
+    <h1>Ask for a custom print</h1>
+    <p class="lead">Tell me what you'd like. I'll reply if it's something I can make.</p>
+    <noscript><p class="note">This form needs JavaScript, and it's switched off in your browser. <a href={to("/contact/")}>Message me</a> instead and tell me your idea.</p></noscript>
+    <form class="form after needs-js" data-custom-form novalidate>
+      <div class="field" data-field="My name" data-need="Add your name so I know who to reply to.">
+        <label for="c-name">Your name <span class="need">(required)</span></label>
+        <input class="input" id="c-name" type="text" autocomplete="name" required aria-describedby="c-name-error" />
+        <p class="error" id="c-name-error" data-error hidden></p>
+      </div>
+      <div class="field" data-field="Type" data-need="Pick what kind of print you'd like.">
+        <Choices legend="What is it?" name="c-type" required values={["Fidget", "12 oz can holder", "Keychain", "Something else"]} />
+      </div>
+      <div class="field" data-field="My idea" data-need="Tell me a little about your idea.">
+        <label for="c-idea">Your idea <span class="need">(required)</span></label>
+        <textarea class="input" id="c-idea" rows="5" required aria-describedby="c-idea-error"></textarea>
+        <p class="error" id="c-idea-error" data-error hidden></p>
+      </div>
+      <div class="field" data-field="Colors">
+        <label for="c-colors">Colors</label>
+        <input class="input" id="c-colors" type="text" />
+      </div>
+      <div class="field" data-field="Quantity">
+        <label for="c-quantity">How many</label>
+        <input class="input" id="c-quantity" type="text" inputmode="numeric" />
+      </div>
+      <div class="field" data-field="Date needed">
+        <label for="c-date">Date needed</label>
+        <input class="input" id="c-date" type="text" aria-describedby="c-date-help" />
+        <p class="help" id="c-date-help">This helps me plan. It isn't a guarantee.</p>
+      </div>
+      <p>Have a photo? Add it in the chat after you send this. Please only ask for designs you have the right to use.</p>
+      <button type="submit" class="button">Get my message ready</button>
+    </form>
+  </div>
+  <MessagePanel slot="after" />
+  <script is:inline slot="after" type="application/json" id="custom-data" set:html={data} />
+  <script>import "../scripts/custom.js";</script>
+</Base>
