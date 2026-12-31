@@ -109,13 +109,13 @@ A color with `"photos": true` in `colors.json` needs a picture for every view, o
 
 ## Held-back products
 
-Three products carry another company's name, so each has a `launchNote`. `npm run build` leaves them out completely. To see them in a private preview:
+Nothing is held back right now. To hold a product back, add a `launchNote` to it in `products.json`. `npm run build` then leaves it out completely. To see it in a private preview:
 
 ```
 npm run build:preview
 ```
 
-Never upload that version. The photos are still in this project, so take them out before making the GitHub repository public.
+Never upload that version while something is held back.
 
 ## Add photos
 
