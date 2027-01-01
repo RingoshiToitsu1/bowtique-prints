@@ -1,0 +1,20 @@
+---
+// Decides, before anything is painted, if the can holder's show may run (src/scripts/buddy.js). Homepage only.
+// It runs on a real arrival or a refresh. Not when coming from another page of the site, not with reduced motion,
+// a data saver or a hidden tab: then the logo and the banner are simply there, finished.
+import { to } from "../lib/links.js";
+const files = import.meta.glob(["../assets/buddy/buddy.json", "../assets/buddy/push.webp"], { query: "?url&no-inline", import: "default", eager: true }) as Record<string, string>;
+---
+<script is:inline define:vars={{ files: Object.values(files), base: to("/") }}>
+  try {
+    const nav = performance.getEntriesByType("navigation")[0]?.type;
+    const from = document.referrer && new URL(document.referrer);
+    const inside = from && from.origin === location.origin && from.pathname.startsWith(base);
+    const calm = matchMedia("(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)").matches || navigator.connection?.saveData;
+    const able = CSS.supports("overflow-x", "clip") && "createImageBitmap" in window && "animate" in Element.prototype;
+    if (files.length === 2 && able && !calm && !document.hidden && !location.hash && (nav === "reload" || (nav === "navigate" && !inside))) {
+      document.documentElement.classList.add("buddy-wait");
+      for (const href of files) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "fetch", crossOrigin: "anonymous", href }));
+    }
+  } catch {}
+</script>

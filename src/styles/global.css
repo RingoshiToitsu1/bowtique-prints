@@ -101,6 +101,7 @@ a { color: var(--button); text-underline-offset: 0.25em; }
   .bag-count { position: absolute; top: -0.1rem; left: 1.6rem; }
   html:not(.js) .menu-button { display: none; }
   html:not(.js) .header-row { flex-wrap: wrap; }
+  html:not(.js) .site-header .logo-link { margin-bottom: 0; }
   html:not(.js) .menu { order: 5; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); width: 100%; }
   html.js .menu { display: none; position: absolute; inset: 100% 0 auto; padding: var(--space-2) var(--gutter) var(--space-5); background: var(--surface); box-shadow: var(--shadow-raised); }
   html.js .menu { padding-top: var(--space-7); }
@@ -412,16 +413,37 @@ html.js .sign-prints:not(.is-ready) .print { animation: print-away 1ms 3s forwar
   .site-header .logo-image { height: 8.5rem; }
   .site-footer .logo-image { height: 10.5rem; }
 }
-/* Homepage only: the header logo slides in from the left, rocks once and stops. */
-@media (prefers-reduced-motion: no-preference) {
-  body:has([data-landing]) .site-header .logo-image { animation: slide-in 1300ms both; }
-}
+/* Homepage only, on a real arrival: a small can holder pushes the logo in, then jumps to his spot on the banner
+   (src/scripts/buddy.js). The classes come from BuddyHead.astro. Without them the logo is simply there.
+   buddy-wait: the logo waits out of sight. If the script never comes, it slides in by itself after 2.4 seconds.
+   buddy-slide: the show can't run, so the logo slides in now. buddy-show: the script moves everything. */
+.buddy-wait .site-header .logo-image { animation: slide-in-late 1300ms 2.4s both; }
+.buddy-slide .site-header .logo-image { animation: slide-in 1300ms both; }
+:is(.buddy-wait, .buddy-slide, .buddy-show) .site-header { overflow-x: clip; }
+.buddy-show .site-header .logo-image { pointer-events: none; transform-origin: 50% 100%; will-change: transform; }
+.buddy-show .sign { transform: none; }
 @keyframes slide-in {
-  0% { transform: translateX(-140%) rotate(-5deg); animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1); }
+  0% { transform: translateX(var(--logo-away)) rotate(-5deg); animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1); }
   72% { transform: translateX(4%) rotate(2.5deg); animation-timing-function: ease-in-out; }
   88% { transform: translateX(-1.5%) rotate(-1deg); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
+@keyframes slide-in-late {
+  0% { transform: translateX(var(--logo-away)) rotate(-5deg); animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1); }
+  72% { transform: translateX(4%) rotate(2.5deg); animation-timing-function: ease-in-out; }
+  88% { transform: translateX(-1.5%) rotate(-1deg); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+/* Just past the left edge of the screen, however wide it is. */
+.site-header .logo-image { --logo-away: calc(-112% - max(var(--gutter), (100vw - var(--page-max)) / 2)); }
+/* The layer he moves on. It covers the top of the page, never catches a click and never makes the page wider. */
+.buddy { position: absolute; z-index: 11; top: 0; left: 0; width: 100%; overflow: hidden; pointer-events: none; }
+.buddy canvas { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; }
+.buddy i { position: absolute; left: 0; top: 0; width: 200px; height: 36px; background: radial-gradient(closest-side, rgb(150 20 70), rgb(150 20 70 / 0.72) 45%, rgb(150 20 70 / 0.22) 75%, transparent); transform-origin: 0 0; will-change: transform; }
+/* His empty spot on the banner, and his blinking, sit exactly over the banner's own picture. */
+.seat-layers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.seat-layer { visibility: hidden; }
+.print .seat-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* A short label on a product's photos, from "photoLabel" */
 .photo-label { position: absolute; z-index: 2; top: calc(var(--b) * -0.36); left: 50%; white-space: nowrap; padding: 0.15rem 0.7rem; border-radius: 1rem; background: rgb(255 255 255 / 0.94); color: var(--text); font-size: 0.875rem; font-weight: 600; line-height: 1.35; text-align: center; transform: translateX(-50%); }

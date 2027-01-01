@@ -16,6 +16,12 @@ import hangShadow from "../assets/brand/3d/hang-shadow.png";
 import hangShadowBlank from "../assets/brand/3d/hang-shadow-nowords.png";
 import collar from "../assets/brand/3d/collar.png";
 import matcap from "../assets/brand/3d/matcap.png";
+// The can holder's spot without him, and with just his shadow. Hidden unless he's on his way there (src/scripts/buddy.js).
+// These, the banner and the blank layer all come from scripts/pack-buddy.py.
+import seat from "../assets/buddy/seat.json";
+import emptySaucer from "../assets/buddy/empty.png";
+import shadowOnly from "../assets/buddy/shadow.png";
+import blankEmpty from "../assets/buddy/print-blank-empty.png";
 const { banner, alt, animate = true } = Astro.props;
 const webp = async (src: any, width = src.width) => (await getImage({ src, width, format: "webp", quality: 88 })).src;
 const layers = await Promise.all([blank, white1, white2, pink1, pink2].map((i) => webp(i)));
@@ -30,16 +36,24 @@ const strand = await Promise.all(
 );
 // While the sign is still blank, the strand's shadow has no letters to fall on.
 const blankShadowSrc = await webp(hangShadowBlank, 240);
+const [sx, sy, sw, sh] = seat.patch;
+// Twice the size they show at on a large screen. One size is enough, they're small files.
+const patches = await Promise.all([["shadow", shadowOnly], ["empty", emptySaucer]].map(async ([name, src]: any) => [name, (await getImage({ src, width: 556, format: "webp", quality: 86 })).src]));
+const blankEmptySrc = await webp(blankEmpty);
 const matcapSrc = await webp(matcap, 256);
 ---
 <div class:list={["sign", { "sign-prints": animate }]} data-sign data-matcap={matcapSrc}>
   <Picture src={banner} alt={alt} widths={[480, 720, 960, 1280, 1920].filter((w) => w <= banner.width)}
     sizes="(min-width: 1000px) 690px, 96vw" formats={["avif", "webp"]} quality={80} class="banner" loading="eager" fetchpriority="high" />
+  <svg class="seat-layers" viewBox={`0 0 ${seat.banner.join(" ")}`} aria-hidden="true" data-seat-layers>
+    {patches.map(([name, src]) => <image class="seat-layer" x={sx} y={sy} width={sw} height={sh} preserveAspectRatio="none" data-src={src} data-seat={name} />)}
+  </svg>
   {animate && (
     <div class="print" data-print aria-hidden="true">
       {layers.map((src, i) => (
         <>
           <img src={src} alt="" width="1210" height="394" data-layer />
+          {i === 0 && <img class="seat-layer" alt="" data-src={blankEmptySrc} data-seat="blank" />}
           {i === 0 && <img class="blank-shadow" src={blankShadowSrc} alt="" width="240" height="220" />}
         </>
       ))}

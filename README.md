@@ -198,3 +198,11 @@ A product's address is `bowtique.shop/` plus its slug, like `bowtique.shop/heart
 ## Packs where people pick the colors
 
 Give a product a `pack`, like the heart fidgets have: `size` is how many are in it, and each color has a `name`, a `swatch` for the dot, and `mix`, how many of it "Pick a mix for me" gives. The mix numbers add up to `size`. To stop offering a color, delete it and fix the mix numbers.
+
+## The can holder's show
+
+On a real arrival at the homepage (or a refresh), a small can holder pushes the logo into the header, jumps, swings from the "Shop the prints" button and lands on his stand in the banner. Then he stays there and blinks a few times. A tap, a click or Escape skips it. People who ask for less motion, save data, or come from another page of the site just see the finished page.
+
+- `src/scripts/buddy.js` runs it. `src/scripts/stunt.js` is the live jump and swing. `src/components/BuddyHead.astro` decides if it may run.
+- The pictures in `src/assets/buddy/` are rendered in Blender and packed by `scripts/pack-buddy.py`.
+- To turn it off, take `<BuddyHead />` out of `src/pages/index.astro`. He stays on the banner.

@@ -1,5 +1,6 @@
 // 3D prints the words on the banner when the page opens. About two and a half seconds, once.
 import { $, $$ } from "./dom.js";
+import { decided } from "./buddy.js";
 
 const sign = $("[data-sign]");
 const print = sign && $("[data-print]", sign);
@@ -33,6 +34,7 @@ async function run() {
   try {
     const strand = $$(".strand image", sign).map((part) => Object.assign(new Image(), { src: part.getAttribute("href") }));
     await Promise.all([...layers, nozzle, $(".blank-shadow", print), $(".banner", sign), ...strand].map((img) => img.decode()));
+    await decided; // whether the can holder starts on the banner or still has to get there. About a second at most.
   } catch { finish(); return; }
 
   layers.slice(1).forEach((l) => { l.style.clipPath = "inset(0 100% 0 0)"; });

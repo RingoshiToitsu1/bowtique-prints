@@ -24,6 +24,7 @@ const share = card.image || null;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.classList.add("js")</script>
+    <slot name="head" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {(noindex || !site.launched) && <meta name="robots" content="noindex" />}
