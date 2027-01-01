@@ -18,19 +18,32 @@ for (const p of products) {
   }
 }
 
-// The wide picture Facebook and text messages show for a shared product: its photo beside the logo.
+// The wide picture (1200 x 630) Facebook and text messages show for a shared product.
+// The product sits in the middle, so previews that crop to a square still show all of it. The logo goes to the side.
+const W = 1200, H = 630, SIDE = (W - H) / 2, FADE = 36;
 const shareDir = new URL("products/share/", root);
 rmSync(shareDir, { recursive: true, force: true });
 mkdirSync(shareDir, { recursive: true });
 const brand = (name) => new URL(`../src/assets/brand/${name}`, import.meta.url).pathname;
-const logo = await sharp(brand("logo-clear.png")).resize(480, 480, { fit: "inside" }).toBuffer();
+const logo = await sharp(brand("logo-clear.png")).trim().resize(236, 236, { fit: "inside" }).toBuffer();
+// Softens the photo's left and right edges, so its concrete runs on to the sides.
+const soften = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${H}" height="${H}"><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="${FADE / H}" stop-color="#fff"/><stop offset="${1 - FADE / H}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><rect width="${H}" height="${H}" fill="url(#g)"/></svg>`);
 for (const p of products) {
   const from = p.views?.length && new URL(`products/${p.views[0].photo}-original.webp`, root);
   if (!from || isLeftOut(p) || !existsSync(from)) continue;
-  const layers = [
-    { input: await sharp(from.pathname).resize(630, 630).toBuffer(), left: 0, top: 0 },
-    { input: logo, left: 675, top: 75 },
-  ];
-  if (p.photoLabel === "Inspired design") layers.push({ input: brand("inspired-label.png"), left: 205, top: 18 });
-  await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#FFE3EE" } }).composite(layers).jpeg({ quality: 88 }).toFile(new URL(`${p.slug}.jpg`, shareDir).pathname);
+  const photo = await sharp(from.pathname).resize(H, H).removeAlpha().toBuffer();
+  // The concrete beside the product: the photo's own thin edge, stretched and blurred, with a little grain on top.
+  const side = async (left) => {
+    const edge = await sharp(photo).extract({ left, top: 0, width: 16, height: H }).toBuffer();
+    const stretched = await sharp(edge).resize(SIDE + FADE, H, { fit: "fill", kernel: "cubic" }).toBuffer();
+    return sharp(stretched).blur(16).toBuffer();
+  };
+  const grain = await sharp({ create: { width: W, height: H, channels: 3, background: "#808080", noise: { type: "gaussian", mean: 128, sigma: 9 } } }).blur(0.7).png().toBuffer();
+  const sides = await sharp({ create: { width: W, height: H, channels: 3, background: "#b9b6b1" } })
+    .composite([{ input: await side(0), left: 0, top: 0 }, { input: await side(H - 16), left: W - SIDE - FADE, top: 0 }, { input: grain, blend: "soft-light" }]).png().toBuffer();
+  const center = await sharp(photo).ensureAlpha().composite([{ input: soften, blend: "dest-in" }]).png().toBuffer();
+  const wide = await sharp(sides).composite([{ input: center, left: SIDE, top: 0 }]).png().toBuffer();
+  const layers = [{ input: logo, left: W - 236 - 26, top: H - 236 - 22 }];
+  if (p.photoLabel === "Inspired design") layers.push({ input: brand("inspired-label.png"), left: (W - 220) / 2, top: 18 });
+  await sharp(wide).composite(layers).jpeg({ quality: 86, mozjpeg: true }).toFile(new URL(`${p.slug}.jpg`, shareDir).pathname);
 }
