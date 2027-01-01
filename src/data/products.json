@@ -67,19 +67,12 @@
           "mix": 1
         },
         {
-          "name": "Purple",
-          "swatch": [
-            "#9a86e0"
-          ],
-          "mix": 1
-        },
-        {
           "name": "Purple and pink",
           "swatch": [
             "#e3b3dc",
             "#9a86e0"
           ],
-          "mix": 1
+          "mix": 2
         }
       ]
     }
