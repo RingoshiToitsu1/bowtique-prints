@@ -3,4 +3,4 @@ dist/
 .astro/
 .DS_Store
 # Made again on every build
-public/products/share/
+public/share/

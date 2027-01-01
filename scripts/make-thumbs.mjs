@@ -21,11 +21,11 @@ for (const p of products) {
 // The wide picture (1200 x 630) Facebook and text messages show for a shared product.
 // The product sits in the middle, so previews that crop to a square still show all of it. The logo goes to the side.
 const W = 1200, H = 630, SIDE = (W - H) / 2, FADE = 36;
-const shareDir = new URL("products/share/", root);
+const shareDir = new URL("share/", root);
 rmSync(shareDir, { recursive: true, force: true });
 mkdirSync(shareDir, { recursive: true });
 const brand = (name) => new URL(`../src/assets/brand/${name}`, import.meta.url).pathname;
-const logo = await sharp(brand("logo-round.png")).trim().resize(236, 236, { fit: "inside" }).toBuffer();
+const logo = await sharp(brand("logo-clear.png")).trim().resize({ width: 262 }).toBuffer({ resolveWithObject: true });
 // Softens the photo's left and right edges, so its concrete runs on to the sides.
 const soften = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${H}" height="${H}"><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="${FADE / H}" stop-color="#fff"/><stop offset="${1 - FADE / H}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><rect width="${H}" height="${H}" fill="url(#g)"/></svg>`);
 for (const p of products) {
@@ -43,7 +43,7 @@ for (const p of products) {
     .composite([{ input: await side(0), left: 0, top: 0 }, { input: await side(H - 16), left: W - SIDE - FADE, top: 0 }, { input: grain, blend: "soft-light" }]).png().toBuffer();
   const center = await sharp(photo).ensureAlpha().composite([{ input: soften, blend: "dest-in" }]).png().toBuffer();
   const wide = await sharp(sides).composite([{ input: center, left: SIDE, top: 0 }]).png().toBuffer();
-  const layers = [{ input: logo, left: W - 236 - 26, top: H - 236 - 22 }];
+  const layers = [{ input: logo.data, left: W - logo.info.width - 16, top: H - logo.info.height - 20 }];
   if (p.photoLabel === "Inspired design") layers.push({ input: brand("inspired-label.png"), left: (W - 220) / 2, top: 18 });
   await sharp(wide).composite(layers).jpeg({ quality: 86, progressive: false }).toFile(new URL(`${p.slug}.jpg`, shareDir).pathname);
 }

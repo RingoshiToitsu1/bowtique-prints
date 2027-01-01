@@ -2,7 +2,7 @@ import { AS_SHOWN, photoFile } from "./photos.js";
 // Checks products.json. Every problem is written so a non-developer can fix it.
 const STATUSES = ["placeholder", "active", "sold-out", "hidden"];
 // Short links can't use an address the site already has.
-const TAKEN = ["404", "about", "bag", "contact", "custom", "faq", "index", "privacy", "products", "shipping-returns", "shop", "videos"];
+const TAKEN = ["404", "about", "bag", "contact", "custom", "faq", "index", "privacy", "products", "share", "shipping-returns", "shop", "videos"];
 const isText = (v) => typeof v === "string" && v.trim() !== "";
 
 export function validateProducts(products, categoryIds, photoFiles, colorPhotoFiles, photoColors, videoFiles) {

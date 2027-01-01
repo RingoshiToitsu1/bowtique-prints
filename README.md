@@ -38,7 +38,8 @@ The logo files:
 
 - **`src/assets/brand/logo-clear.png`** (the wide plaque, see-through background) is the one in the header and footer.
 - **`public/share-1200x630.jpg`** shows when people share any page that isn't a product.
-- **`src/assets/brand/logo-round.png`** (the round logo) is in the corner of the product share pictures.
+- It's also in the corner of every product share picture (`public/share/`, made on every build).
+- **`src/assets/brand/logo-round.png`** (the old round logo) isn't shown on the site. It's kept as the source of the small icons.
 - **Browser tab and phone icons:** `public/favicon.png` and `public/apple-touch-icon.png`, both made from the round logo.
 
 For Shyla's photo on the About page, save `shyla.jpg` or `shyla.png` in `src/assets/brand/`.
