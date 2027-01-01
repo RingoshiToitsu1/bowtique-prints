@@ -5,8 +5,8 @@
     "category": "fidgets",
     "name": "Heart fidgets, pack of 6",
     "priceCents": 500,
-    "shortDescription": "Six little hearts with rings that slide. Made to go with your Valentine's Day cards.",
-    "description": "Each heart is made of rings, one inside the other. Tilt it and they slide, so the little heart in the middle moves around. Tuck one in with each Valentine's Day card you hand out. $5 is for all six, and shipping is extra. Packs come in a mix of pinks, reds and purples. If you want certain colors, tell me when you message me.",
+    "shortDescription": "Six little hearts with rings that slide. Pick your colors for your Valentine's Day cards.",
+    "description": "Each heart is made of rings, one inside the other. Tilt it and they slide, so the little heart in the middle moves around. Tuck one in with each Valentine's Day card you hand out. You pick the six colors in your pack. $5 is for all six, and shipping is extra.",
     "options": [],
     "photos": [],
     "views": [
@@ -41,7 +41,48 @@
     "shortLinks": [
       "heart-fidget",
       "valentines"
-    ]
+    ],
+    "pack": {
+      "size": 6,
+      "colors": [
+        {
+          "name": "Light pink",
+          "swatch": [
+            "#f59a9a"
+          ],
+          "mix": 2
+        },
+        {
+          "name": "Hot pink",
+          "swatch": [
+            "#d6127f"
+          ],
+          "mix": 1
+        },
+        {
+          "name": "Red",
+          "swatch": [
+            "#e0242c"
+          ],
+          "mix": 1
+        },
+        {
+          "name": "Purple",
+          "swatch": [
+            "#9a86e0"
+          ],
+          "mix": 1
+        },
+        {
+          "name": "Purple and pink",
+          "swatch": [
+            "#e3b3dc",
+            "#9a86e0"
+          ],
+          "mix": 1
+        }
+      ]
+    }
   },
   {
     "slug": "dragon-egg",

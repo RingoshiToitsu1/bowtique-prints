@@ -1,6 +1,8 @@
 import { to } from "../lib/links.js";
 import { add, isSaved, MAX } from "../lib/bag.js";
 import { $, $$, el, icon, say, setError } from "./dom.js";
+import { PACK } from "../lib/pack.js";
+import { setUpPack } from "./pack.js";
 import { setUpStepper } from "./stepper.js";
 
 // Photos
@@ -18,6 +20,8 @@ const form = $("[data-add-form]");
 if (form) {
   const stepper = setUpStepper($("[data-stepper]", form));
   const status = $("[data-status]", form);
+  const packBox = $("[data-pack]", form);
+  const pack = packBox && setUpPack(packBox);
   const groups = $$("[data-option]", form).map((group) => ({
     name: group.dataset.option,
     radios: $$("input", group),
@@ -36,6 +40,11 @@ if (form) {
       else first ??= g.radios[0];
     }
     if (first) { status.replaceChildren(); first.focus(); return; }
+    if (pack) {
+      const picked = pack.value();
+      if (!picked) { status.replaceChildren(); return; }
+      options[PACK] = picked;
+    }
 
     const capped = add(form.dataset.slug, options, stepper.value());
     stepper.reset();

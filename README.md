@@ -192,3 +192,7 @@ The homepage section and its words are under `drop` in `src/data/site.json`. `pr
 ## Links to one product
 
 Every product has a short link for posts: `bowtique.shop/` plus its slug, like `bowtique.shop/heart-fidgets`. To add more, give the product `"shortLinks": ["heart-fidget", "valentines"]`. Facebook and text messages show the product's photo, which is made by itself on every build. The "Share this print" button on each product page copies the short link, or opens the share menu on a phone.
+
+## Packs where people pick the colors
+
+Give a product a `pack`, like the heart fidgets have: `size` is how many are in it, and each color has a `name`, a `swatch` for the dot, and `mix`, how many of it "Pick a mix for me" gives. The mix numbers add up to `size`. To stop offering a color, delete it and fix the mix numbers.

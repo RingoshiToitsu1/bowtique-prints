@@ -48,7 +48,7 @@ export async function bagCatalogue() {
     products.map(async (p) => {
       const main = p.photos[0];
       const thumb = main?.src ? main.src : main ? (await getImage({ src: main.image, width: 240, height: 240, format: "webp" })).src : null;
-      return [p.slug, { name: p.name, status: p.status, priceCents: p.priceCents, options: p.options, thumb, alt: main?.alt ?? "", view: p.views?.[0].photo }];
+      return [p.slug, { name: p.name, status: p.status, priceCents: p.priceCents, options: p.options, pack: p.pack, thumb, alt: main?.alt ?? "", view: p.views?.[0].photo }];
     }),
   );
   return Object.fromEntries(entries);

@@ -1,4 +1,6 @@
 // The bag. Saves only { slug, options, quantity } in this browser. Prices are never stored.
+import { PACK, isFullPack } from "./pack.js";
+
 const KEY = "bowtique-bag-v1";
 export const MAX = 20;
 
@@ -100,6 +102,7 @@ export function dropMissing(catalogue) {
   lines = lines.filter((l) => {
     const product = catalogue[l.slug];
     if (!product) return false;
+    if (product.pack) return Object.keys(l.options).length === 1 && isFullPack(l.options[PACK], product.pack);
     return product.options.length === Object.keys(l.options).length &&
       product.options.every((o) => o.values.includes(l.options[o.name]));
   });

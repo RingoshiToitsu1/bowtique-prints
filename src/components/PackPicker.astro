@@ -1,0 +1,28 @@
+---
+// Pick the colors in a pack: a − n + for each color, until the pack is full.
+import Icon from "./Icon.astro";
+import { swatchStyle } from "../lib/colors.js";
+const { pack } = Astro.props;
+---
+<fieldset class="choices pack" data-pack={pack.size}>
+  <legend>Pick your {pack.size} hearts</legend>
+  <p class="help" id="pack-help">Mix them any way you like. The dots are close, not exact.</p>
+  <ul class="pack-list">
+    {pack.colors.map((c) => (
+      <li data-pack-color={c.name} data-mix={c.mix}>
+        <span class="swatch" style={swatchStyle(c)}></span>
+        <span class="pack-name">{c.name}</span>
+        <span class="stepper" role="group" aria-label={c.name}>
+          <button type="button" aria-label={`One less ${c.name}`}><Icon name="minus" /></button>
+          <output class="pack-count">0</output>
+          <button type="button" aria-label={`One more ${c.name}`}><Icon name="plus" /></button>
+        </span>
+      </li>
+    ))}
+  </ul>
+  <div class="pack-foot">
+    <p role="status" data-pack-status>0 of {pack.size} picked</p>
+    <button type="button" class="link" data-pack-mix>Pick a mix for me</button>
+  </div>
+  <p class="error" data-error hidden tabindex="-1"></p>
+</fieldset>

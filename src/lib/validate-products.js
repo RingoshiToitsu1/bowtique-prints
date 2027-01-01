@@ -52,6 +52,15 @@ export function validateProducts(products, categoryIds, photoFiles, colorPhotoFi
       });
     }
 
+    if (p?.pack !== undefined) {
+      const { size, colors } = p.pack ?? {};
+      const good = Number.isInteger(size) && size > 0 && Array.isArray(colors) && colors.length &&
+        colors.every((c) => isText(c?.name) && !c.name.includes(",") && Array.isArray(c.swatch) && c.swatch.length && c.swatch.every((s) => /^#[0-9a-f]{6}$/i.test(s)) && Number.isInteger(c.mix) && c.mix >= 0);
+      if (!good) bad("pack", "needs a size, and colors that each have a name (no commas), a swatch like [\"#f4a3c0\"] and a mix number.");
+      else if (colors.reduce((t, c) => t + c.mix, 0) !== size) bad("pack", `the mix numbers must add up to ${size}.`);
+      if (p.options?.length) bad("options", "a pack picks its own colors, so use [].");
+    }
+
     if (!Array.isArray(p?.photos)) bad("photos", "must be a list. Use [] if there are no photos yet.");
     else p.photos.forEach((photo) => {
       if (!isText(photo?.file)) return bad("photos", "a photo has no file name.");

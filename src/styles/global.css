@@ -445,3 +445,11 @@ html.js .sign-prints:not(.is-done) .hang-shadow { visibility: hidden; }
 /* The straight run above the drop overlaps its neighbors a hair, so no seam shows. */
 .ribbon-down { top: -1px; right: 0; width: var(--gutter); height: calc(100% + 2px); }
 .share-status:empty { display: none; }
+
+/* Picking the colors in a pack */
+.pack-list { display: grid; gap: var(--space-2); max-width: 26rem; }
+.pack-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); }
+.pack-name { font-weight: 600; }
+.pack-count { display: grid; place-items: center; width: 2rem; font-weight: 700; }
+.pack-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4); max-width: 26rem; margin-top: var(--space-3); }
+.pack-foot p { font-weight: 700; }

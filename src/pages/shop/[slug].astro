@@ -6,6 +6,7 @@ import Photo from "../../components/Photo.astro";
 import FillIn from "../../components/FillIn.astro";
 import Notice from "../../components/Notice.astro";
 import Choices from "../../components/Choices.astro";
+import PackPicker from "../../components/PackPicker.astro";
 import Stepper from "../../components/Stepper.astro";
 import site from "../../data/site.json";
 import { products } from "../../lib/products.js";
@@ -132,8 +133,9 @@ if (site.domain) {
               {product.options.map((o, i) => (
                 <div data-option={o.name} data-colors={picker && o.values.some((v) => findColor(v)) ? "" : undefined}><Choices shownPhoto={product.photos[0]?.src} legend={o.name} name={`option-${i}`} values={o.values} hint={o.values.some((v) => findColor(v)) ? "The dots are close, not exact. Not sure? Ask me." : undefined} /></div>
               ))}
+              {product.pack && <PackPicker pack={product.pack} />}
               <div>
-                <span class="group-label" id="quantity-label">Quantity</span>
+                <span class="group-label" id="quantity-label">{product.pack ? "How many packs" : "Quantity"}</span>
                 <Stepper />
               </div>
               <button type="submit" class="button">Add to bag</button>
