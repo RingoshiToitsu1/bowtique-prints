@@ -442,3 +442,5 @@ html.js .sign-prints:not(.is-done) .hang-shadow { visibility: hidden; }
 .photo-label.drop-label, .tag.drop-label { border-color: var(--button); background: var(--button); color: var(--button-label); }
 @media (min-width: 800px) { .drop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); } }
 @media (prefers-reduced-motion: reduce) { .drop-photo:hover .frame { transform: none; } }
+/* The straight run above the drop overlaps its neighbors a hair, so no seam shows. */
+.ribbon-down { top: -1px; right: 0; width: var(--gutter); height: calc(100% + 2px); }
