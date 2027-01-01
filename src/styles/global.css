@@ -117,7 +117,18 @@ a { color: var(--button); text-underline-offset: 0.25em; }
 .footer-row { display: grid; gap: var(--space-5); padding-block: var(--space-6); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 .site-footer nav a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 600; }
-@media (min-width: 1000px) { .footer-row { grid-template-columns: auto 1fr auto; gap: var(--space-6); align-items: center; } .footer-row nav { flex-wrap: nowrap; } }
+@media (min-width: 800px) {
+  .footer-row { grid-template-columns: auto 1fr; gap: 0 var(--space-6); align-items: center; }
+  .footer-row .logo-link { grid-row: 1 / 3; }
+  .footer-row .tagline { align-self: end; }
+  .footer-row nav { align-self: start; }
+}
+@media (min-width: 1200px) {
+  .footer-row { grid-template-columns: auto 1fr auto; }
+  .footer-row .logo-link { grid-row: auto; }
+  .footer-row .tagline, .footer-row nav { align-self: center; }
+  .footer-row nav { flex-wrap: nowrap; }
+}
 
 /* Photos */
 /* A frame cut from the banner's own edge. It stretches to fit whatever goes in it. */
