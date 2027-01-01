@@ -3,10 +3,9 @@ import { to } from "../../lib/links.js";
 import Base from "../../layouts/Base.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import { products } from "../../lib/products.js";
-import site from "../../data/site.json";
 import { categories } from "../../lib/categories.js";
 ---
-<Base sharePhoto={site.domain ? { image: new URL(to("/products/share/site-shop.jpg"), site.domain).href, alt: "3D printed fidgets, can handles and earrings from Bowtique Prints by Shyla" } : null} title="Shop | Bowtique Prints by Shyla" description="See all the 3D printed fidgets, 12 oz can holders and keychains from Bowtique Prints by Shyla.">
+<Base title="Shop | Bowtique Prints by Shyla" description="See all the 3D printed fidgets, 12 oz can holders and keychains from Bowtique Prints by Shyla.">
   <div class="page inside">
     <h1>Shop the prints</h1>
     <nav class="filters" aria-label="Type of print" data-filters>

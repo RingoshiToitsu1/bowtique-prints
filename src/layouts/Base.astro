@@ -14,8 +14,8 @@ import { statusMap } from "../lib/products.js";
 const { title, description, noindex = false, schema = [], sharePhoto = null, shareText = description } = Astro.props;
 const canonical = site.domain && !noindex ? new URL(Astro.url.pathname, site.domain).href : null;
 
-// The picture Facebook and text messages show. Made by scripts/make-thumbs.mjs, always 1200 x 630.
-const card = sharePhoto ?? { image: site.domain && new URL(to("/products/share/site-home.jpg"), site.domain).href, alt: site.home.bannerAlt };
+// The picture Facebook and text messages show. Always 1200 x 630. Products have their own, made by scripts/make-thumbs.mjs.
+const card = sharePhoto ?? { image: site.domain && new URL(to("/share-1200x630.jpg"), site.domain).href, alt: "Bowtique Prints by Shyla logo" };
 const share = card.image || null;
 ---
 <!doctype html>

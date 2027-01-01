@@ -1,13 +1,12 @@
 ---
-// The 3D logo on its own. The name is already in it, so there's no text beside it.
-// Sharp copies are made for ordinary, double and triple density screens, so it's never stretched.
+// The 3D plaque logo on its own. The name is already in it, so there's no text beside it.
+// `height` is its height on a large screen. The width follows the picture's own shape, so it's never stretched or cropped.
 import { getImage } from "astro:assets";
-const pick = (files: Record<string, any>) => Object.values(files)[0];
-const source =
-  pick(import.meta.glob("../assets/brand/logo-clear.{png,webp}", { eager: true, import: "default" })) ??
-  pick(import.meta.glob("../assets/brand/logo.{png,jpg,jpeg,webp}", { eager: true, import: "default" }));
-const { size = 144 } = Astro.props;
-const at = (n: number) => getImage({ src: source, width: size * n, height: size * n, format: "webp", quality: 95 });
+import source from "../assets/brand/logo-clear.png";
+const { height = 136 } = Astro.props;
+const width = Math.round((height * source.width) / source.height);
+// Sharp copies for ordinary, double and triple density screens.
+const at = (n: number) => getImage({ src: source, width: width * n, format: "webp", quality: 95 });
 const [one, two, three] = await Promise.all([at(1), at(2), at(3)]);
 ---
-<img class="logo-image" src={two.src} srcset={`${one.src} 1x, ${two.src} 2x, ${three.src} 3x`} width={size} height={size} alt="Bowtique Prints by Shyla logo" />
+<img class="logo-image" src={two.src} srcset={`${one.src} 1x, ${two.src} 2x, ${three.src} 3x`} width={width} height={height} alt="Bowtique Prints by Shyla logo" />

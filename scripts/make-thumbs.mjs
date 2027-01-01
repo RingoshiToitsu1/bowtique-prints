@@ -25,7 +25,7 @@ const shareDir = new URL("products/share/", root);
 rmSync(shareDir, { recursive: true, force: true });
 mkdirSync(shareDir, { recursive: true });
 const brand = (name) => new URL(`../src/assets/brand/${name}`, import.meta.url).pathname;
-const logo = await sharp(brand("logo-clear.png")).trim().resize(236, 236, { fit: "inside" }).toBuffer();
+const logo = await sharp(brand("logo-round.png")).trim().resize(236, 236, { fit: "inside" }).toBuffer();
 // Softens the photo's left and right edges, so its concrete runs on to the sides.
 const soften = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${H}" height="${H}"><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="${FADE / H}" stop-color="#fff"/><stop offset="${1 - FADE / H}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><rect width="${H}" height="${H}" fill="url(#g)"/></svg>`);
 for (const p of products) {
@@ -47,18 +47,3 @@ for (const p of products) {
   if (p.photoLabel === "Inspired design") layers.push({ input: brand("inspired-label.png"), left: (W - 220) / 2, top: 18 });
   await sharp(wide).composite(layers).jpeg({ quality: 86, progressive: false }).toFile(new URL(`${p.slug}.jpg`, shareDir).pathname);
 }
-
-// Every other page shows the banner. The shop page shows a grid of products (the inspired ones are left out).
-const banner = await sharp(brand("banner.png")).resize({ width: 1150 }).toBuffer({ resolveWithObject: true });
-await sharp({ create: { width: W, height: H, channels: 3, background: "#FFEAF2" } })
-  .composite([{ input: banner.data, left: Math.round((W - banner.info.width) / 2), top: Math.round((H - banner.info.height) / 2) }])
-  .jpeg({ quality: 88, progressive: false }).toFile(new URL("site-home.jpg", shareDir).pathname);
-
-const TILE = 285, GAP_X = 12, GAP_Y = 20;
-const shown = products.filter((p) => p.views?.length && !p.photoLabel && !isLeftOut(p) && existsSync(new URL(`products/${p.views[0].photo}-original.webp`, root))).slice(0, 8);
-const corners = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}"><rect width="${TILE}" height="${TILE}" rx="26"/></svg>`);
-const tiles = await Promise.all(shown.map(async (p, i) => ({
-  input: await sharp(new URL(`products/${p.views[0].photo}-original.webp`, root).pathname).resize(TILE, TILE).ensureAlpha().composite([{ input: corners, blend: "dest-in" }]).png().toBuffer(),
-  left: GAP_X + (i % 4) * (TILE + GAP_X), top: GAP_Y + Math.floor(i / 4) * (TILE + GAP_Y),
-})));
-await sharp({ create: { width: W, height: H, channels: 3, background: "#FFC9DD" } }).composite(tiles).jpeg({ quality: 86, progressive: false }).toFile(new URL("site-shop.jpg", shareDir).pathname);

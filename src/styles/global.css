@@ -85,9 +85,8 @@ a { color: var(--button); text-underline-offset: 0.25em; }
 .site-header::after { top: calc(100% - 1px); filter: drop-shadow(0 5px 5px rgb(181 18 79 / 0.22)); }
 .site-footer::before { bottom: calc(100% - 1px); transform: scaleY(-1); }
 .header-row { display: flex; align-items: center; gap: 0; min-height: 4.25rem; }
-.logo-link { position: relative; z-index: 1; display: block; margin-right: auto; border-radius: 50%; }
-.logo-link:focus-visible { border-radius: 50%; }
-.logo-image { width: 6rem; height: 6rem; filter: drop-shadow(0 4px 5px rgb(181 18 79 / 0.3)); }
+.logo-link { position: relative; z-index: 1; display: block; margin-right: auto; border-radius: 2.5rem; }
+.logo-image { width: auto; height: 6rem; filter: drop-shadow(0 4px 5px rgb(181 18 79 / 0.3)); }
 .site-header .logo-link { margin-block: 0.4rem -1.9rem; }
 .tagline { font-weight: 600; }
 .menu a, .bag-link { display: flex; align-items: center; min-height: 2.75rem; color: var(--button); font-weight: 600; text-decoration: none; }
@@ -111,8 +110,7 @@ a { color: var(--button); text-underline-offset: 0.25em; }
 @media (min-width: 640px) {
   .menu-button { display: none; }
   .menu { display: flex; gap: var(--space-6); margin-right: var(--space-5); }
-  .logo-image { width: 8.5rem; height: 8.5rem; }
-  .site-footer .logo-image { width: 10.5rem; height: 10.5rem; }
+  .site-footer .logo-image { height: 8.5rem; }
   .header-row { min-height: 5.75rem; }
 }
 .site-footer { position: relative; margin-top: calc(var(--section-gap) + 1.75rem); background: var(--light); }
@@ -398,14 +396,19 @@ html.js .sign-prints:not(.is-ready) .print { animation: print-away 1ms 3s forwar
 .pay .link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .bag-total .pay { margin-top: var(--space-4); }
 
-/* Homepage only: the header logo rolls in from the left, rocks once and stops. One full turn covers about three logo widths. */
-@media (prefers-reduced-motion: no-preference) {
-  body:has([data-landing]) .site-header .logo-image { animation: roll-in 1700ms both; }
+@media (min-width: 700px) { .site-header .logo-image { height: 7rem; } }
+@media (min-width: 800px) {
+  .site-header .logo-image { height: 8.5rem; }
+  .site-footer .logo-image { height: 10.5rem; }
 }
-@keyframes roll-in {
-  0% { transform: translateX(-314%) rotate(-360deg); animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1); }
-  72% { transform: translateX(8.7%) rotate(10deg); animation-timing-function: ease-in-out; }
-  88% { transform: translateX(-3.5%) rotate(-4deg); animation-timing-function: ease-in-out; }
+/* Homepage only: the header logo slides in from the left, rocks once and stops. */
+@media (prefers-reduced-motion: no-preference) {
+  body:has([data-landing]) .site-header .logo-image { animation: slide-in 1300ms both; }
+}
+@keyframes slide-in {
+  0% { transform: translateX(-140%) rotate(-5deg); animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1); }
+  72% { transform: translateX(4%) rotate(2.5deg); animation-timing-function: ease-in-out; }
+  88% { transform: translateX(-1.5%) rotate(-1deg); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
 

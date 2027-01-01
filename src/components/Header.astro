@@ -10,7 +10,7 @@ const current = (href: string) => (path === href ? "page" : path.startsWith(href
 ---
 <header class="site-header" data-header>
   <div class="page header-row">
-    <a class="logo-link" href={to("/")} aria-label="Bowtique Prints by Shyla, home"><Logo size={136} /></a>
+    <a class="logo-link" href={to("/")} aria-label="Bowtique Prints by Shyla, home"><Logo height={136} /></a>
     <nav id="menu" class="menu" aria-label="Main">
       {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
     </nav>
