@@ -31,6 +31,9 @@ const { title, description, image, url } = shareInfo(product);
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={product.name} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
     <script is:inline define:vars={{ path }}>location.replace(path + location.search + location.hash);</script>
     <meta http-equiv="refresh" content={`0;url=${path}`} />
   </head>
