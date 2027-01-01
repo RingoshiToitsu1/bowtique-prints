@@ -418,6 +418,10 @@ html.js .sign-prints:not(.is-ready) .print { animation: print-away 1ms 3s forwar
    buddy-wait: the logo waits out of sight. If the script never comes, it slides in by itself after 2.4 seconds.
    buddy-slide: the show can't run, so the logo slides in now. buddy-show: the script moves everything. */
 .buddy-wait .site-header .logo-image { animation: slide-in-late 1300ms 2.4s both; }
+/* buddy-later: the page is still in the background. Nobody sees this, and it turns into buddy-wait on screen. */
+.buddy-later .site-header .logo-image { visibility: hidden; }
+/* The banner waits too, so its "show it anyway" clock above only starts once the page is on screen. */
+html.js.buddy-later .sign-prints:not(.is-ready), html.js.buddy-later .sign-prints:not(.is-ready) .print { animation: none; }
 .buddy-slide .site-header .logo-image { animation: slide-in 1300ms both; }
 :is(.buddy-wait, .buddy-slide, .buddy-show) .site-header { overflow-x: clip; }
 .buddy-show .site-header .logo-image { pointer-events: none; transform-origin: 50% 100%; will-change: transform; }

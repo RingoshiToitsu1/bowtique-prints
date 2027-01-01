@@ -71,7 +71,9 @@ async function run() {
 }
 
 if (print) {
-  if (calm || document.hidden) finish();
+  // Opened in the background with the can holder's show still to come: the printing waits for it (BuddyHead.astro).
+  if (!calm && document.documentElement.classList.contains("buddy-later")) document.addEventListener("buddy-go", run, { once: true });
+  else if (calm || document.hidden) finish();
   else run();
 }
 

@@ -431,7 +431,9 @@ async function blink() {
   } catch { /* he just doesn't blink */ }
 }
 
-if (root.classList.contains("buddy-wait") && logo) begin().then(() => { if (!root.classList.contains("buddy-show")) later(); });
+const go = () => begin().then(() => { if (!root.classList.contains("buddy-show")) later(); });
+if (root.classList.contains("buddy-wait") && logo) go();
+else if (root.classList.contains("buddy-later") && logo) document.addEventListener("buddy-go", go, { once: true });
 else { settled(); later(); }
 function later() {
   const go = () => (window.requestIdleCallback ?? setTimeout)(() => blink());
