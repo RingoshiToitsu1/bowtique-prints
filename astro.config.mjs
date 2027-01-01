@@ -8,7 +8,7 @@ const site = read("./src/data/site.json");
 const products = read("./src/data/products.json");
 
 // Placeholder products and the bag never go in the sitemap.
-const leaveOut = ["/bag/", ...products.filter((p) => p.status === "placeholder").map((p) => `/shop/${p.slug}/`)];
+const leaveOut = ["/bag/", ...products.flatMap((p) => [p.slug, ...(p.shortLinks ?? [])].map((s) => `/${s}/`)), ...products.filter((p) => p.status === "placeholder").map((p) => `/shop/${p.slug}/`)];
 
 // Photos and videos of held-back products are taken out of the finished site too.
 const dropHeldMedia = {

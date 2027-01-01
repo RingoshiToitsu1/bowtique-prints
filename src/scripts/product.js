@@ -46,3 +46,14 @@ if (form) {
         : "Your browser is blocking storage, so your bag won't be saved between pages."));
   });
 }
+
+// Share this print: the phone's own share sheet, or a copied link on a computer.
+const share = $("[data-share]");
+if (share) share.addEventListener("click", async () => {
+  const url = share.dataset.share;
+  const box = $("[data-share-status]");
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: share.dataset.shareTitle, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(url); say(box, `Link copied: ${url}`); } catch { say(box, `Here's the link: ${url}`); }
+});

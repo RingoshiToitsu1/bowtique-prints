@@ -37,6 +37,10 @@
         "photo": "heart-fidgets-close",
         "alt": "Red, hot pink and light pink heart fidgets up close"
       }
+    ],
+    "shortLinks": [
+      "heart-fidget",
+      "valentines"
     ]
   },
   {
@@ -254,6 +258,9 @@
         "photo": "mints-loose",
         "alt": "Four pink mini dumplings"
       }
+    ],
+    "shortLinks": [
+      "dumplings"
     ]
   },
   {
@@ -284,7 +291,10 @@
       "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
     },
     "notice": "I don't recommend this for kids 5 and under.",
-    "featured": false
+    "featured": false,
+    "shortLinks": [
+      "can-holder"
+    ]
   },
   {
     "slug": "energy-drink-can-opener",

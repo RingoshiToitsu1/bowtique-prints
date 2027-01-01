@@ -1,6 +1,8 @@
 import { AS_SHOWN, photoFile } from "./photos.js";
 // Checks products.json. Every problem is written so a non-developer can fix it.
 const STATUSES = ["placeholder", "active", "sold-out", "hidden"];
+// Short links can't use an address the site already has.
+const TAKEN = ["404", "about", "bag", "contact", "custom", "faq", "index", "privacy", "products", "shipping-returns", "shop", "videos"];
 const isText = (v) => typeof v === "string" && v.trim() !== "";
 
 export function validateProducts(products, categoryIds, photoFiles, colorPhotoFiles, photoColors, videoFiles) {
@@ -8,6 +10,7 @@ export function validateProducts(products, categoryIds, photoFiles, colorPhotoFi
   if (!Array.isArray(products)) throw new Error("products.json must be a list: it starts with [ and ends with ].");
   const seen = new Set();
 
+  const links = new Set();
   products.forEach((p, i) => {
     const who = isText(p?.slug) ? `"${p.slug}"` : isText(p?.name) ? `"${p.name}"` : `Product number ${i + 1}`;
     const bad = (field, message) => problems.push(`${who}, field "${field}": ${message}`);
@@ -17,6 +20,14 @@ export function validateProducts(products, categoryIds, photoFiles, colorPhotoFi
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) bad("slug", "use only lowercase letters, numbers and single hyphens.");
       if (seen.has(p.slug)) bad("slug", "is used by more than one product. Each one needs its own.");
       seen.add(p.slug);
+    }
+    if (p?.shortLinks !== undefined && !Array.isArray(p.shortLinks)) bad("shortLinks", "must be a list, or leave it out.");
+    else for (const link of [p?.slug, ...(p?.shortLinks ?? [])]) {
+      if (!isText(link)) continue;
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(link)) bad("shortLinks", `"${link}": use only lowercase letters, numbers and single hyphens.`);
+      if (TAKEN.includes(link)) bad("shortLinks", `"${link}" is already a page on the site.`);
+      if (links.has(link)) bad("shortLinks", `"${link}" is used twice.`);
+      links.add(link);
     }
     if (!STATUSES.includes(p?.status)) bad("status", `is "${p?.status}". Use one of: ${STATUSES.join(", ")}.`);
     if (!categoryIds.includes(p?.category)) bad("category", `is "${p?.category}". Use one of: ${categoryIds.join(", ")}.`);

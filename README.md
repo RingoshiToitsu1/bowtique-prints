@@ -188,3 +188,7 @@ Great Vibes and Nunito Sans, both under the SIL Open Font License, stored with t
 ## The Valentine's Day drop
 
 The homepage section and its words are under `drop` in `src/data/site.json`. `product` is the slug it shows. After `lastDay`, the section and the "Valentine's Day drop" labels take themselves off the page. The product stays in the shop until you change its `status` to `hidden` in `products.json`. For another season, change the words, the date and the product, and give that product `"drop": true`.
+
+## Links to one product
+
+Every product has a short link for posts: `bowtique.shop/` plus its slug, like `bowtique.shop/heart-fidgets`. To add more, give the product `"shortLinks": ["heart-fidget", "valentines"]`. Facebook and text messages show the product's photo, which is made by itself on every build. The "Share this print" button on each product page copies the short link, or opens the share menu on a phone.

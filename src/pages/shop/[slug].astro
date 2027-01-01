@@ -12,6 +12,7 @@ import { products } from "../../lib/products.js";
 import { categoryLabel } from "../../lib/categories.js";
 import { findColor } from "../../lib/colors.js";
 import { photoColors } from "../../lib/colors.js";
+import { shareInfo } from "../../lib/share.js";
 import { formatPrice } from "../../lib/format.js";
 
 export function getStaticPaths() {
@@ -30,6 +31,7 @@ const hasColors = product.options.some((o) => o.values.some((v) => findColor(v))
 const picker = views && hasColors && { base: to("/products/"), name: product.name, colors: photoColors, views };
 const about = product.shortDescription.startsWith("[FILL IN") ? `${product.name}, 3D printed by Shyla${hasColors ? " in your choice of color" : ""}.` : product.shortDescription;
 
+const sharing = product.photos.length ? shareInfo(product) : null;
 const url = (path: string) => (site.domain ? new URL(path, site.domain).href : path);
 const schema: object[] = [];
 if (!placeholder && product.priceCents !== null && product.photos.length) {
@@ -53,7 +55,7 @@ if (site.domain) {
   });
 }
 ---
-<Base title={`${product.name} | Bowtique Prints by Shyla`} description={about} noindex={placeholder} schema={schema}>
+<Base title={`${product.name} | Bowtique Prints by Shyla`} description={about} noindex={placeholder} schema={schema} sharePhoto={sharing && { image: sharing.image, alt: product.name }} shareText={sharing?.description}>
   <div class="page inside">
     <a class="link back" href={to("/shop/")}>All prints</a>
     <article class="product">
@@ -155,9 +157,11 @@ if (site.domain) {
             </dl>
           </section>
           <div class="actions">
+            {sharing && <button type="button" class="link needs-js" data-share={sharing.short} data-share-title={product.name}>Share this print</button>}
             <a class="link" href={to("/shipping-returns/")}>Shipping and returns</a>
             <a class="link" href={to("/custom/")}>Ask about a custom print</a>
           </div>
+          <p class="share-status" role="status" data-share-status></p>
         </div>
       </div>
     </article>
