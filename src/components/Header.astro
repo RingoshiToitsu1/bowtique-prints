@@ -2,9 +2,11 @@
 import { to } from "../lib/links.js";
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
+import { products } from "../lib/products.js";
 const path = Astro.url.pathname;
+const onProduct = products.some((p) => path === to(`/${p.slug}/`));
 const links = [[to("/shop/"), "Shop"], [to("/custom/"), "Custom orders"], [to("/about/"), "About"]];
-const current = (href: string) => (path === href ? "page" : path.startsWith(href) ? "true" : undefined);
+const current = (href: string) => (path === href ? "page" : path.startsWith(href) || (onProduct && href === to("/shop/")) ? "true" : undefined);
 ---
 <header class="site-header" data-header>
   <div class="page header-row">

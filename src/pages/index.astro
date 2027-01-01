@@ -59,14 +59,14 @@ const steps = [
         <section class="page" aria-labelledby="drop-title">
           <Ribbon part="side" from="right" />
           <div class="drop">
-            <a class="drop-photo" href={to(`/shop/${drop.slug}/`)} tabindex="-1" aria-hidden="true">
+            <a class="drop-photo" href={to(`/${drop.slug}/`)} tabindex="-1" aria-hidden="true">
               <span class="frame frame-big"><Photo photo={drop.photos[0]} decorative sizes="(min-width: 1000px) 520px, 92vw" /></span>
             </a>
             <div class="drop-text">
               <p class="tag drop-label">{site.drop.name}</p>
               <h2 id="drop-title">{site.drop.heading}</h2>
               <p class="lead">{site.drop.text}</p>
-              <a class="button" href={to(`/shop/${drop.slug}/`)}>See the hearts</a>
+              <a class="button" href={to(`/${drop.slug}/`)}>See the hearts</a>
               <p class="small">{site.drop.shippingNote}</p>
             </div>
           </div>

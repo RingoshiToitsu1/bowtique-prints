@@ -1,16 +1,16 @@
 ---
-// Short links for sharing: bowtique.shop/heart-fidgets goes straight to that product.
-// Every product gets one from its slug. Extra ones come from "shortLinks" in products.json.
+// Addresses that forward to a product: its extra links, "shortLinks" in products.json.
+// The product's real page is src/pages/[slug].astro, at bowtique.shop/heart-fidgets.
 // The title and photo are repeated here so Facebook and text messages can show them.
 import { products } from "../lib/products.js";
 import { to } from "../lib/links.js";
 import { shareInfo } from "../lib/share.js";
 
 export function getStaticPaths() {
-  return products.flatMap((product) => [product.slug, ...(product.shortLinks ?? [])].map((link) => ({ params: { link }, props: { product } })));
+  return products.flatMap((product) => (product.shortLinks ?? []).map((link) => ({ params: { link }, props: { product } })));
 }
 const { product } = Astro.props;
-const path = to(`/shop/${product.slug}/`);
+const path = to(`/${product.slug}/`);
 const { title, description, image, url } = shareInfo(product);
 ---
 <!doctype html>

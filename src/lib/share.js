@@ -7,6 +7,6 @@ export const shareInfo = (p) => ({
   title: `${p.name} | Bowtique Prints by Shyla`,
   description: p.photoLabel ? `${p.shortDescription} Inspired design. I'm not connected to the brand.` : p.shortDescription,
   image: full(`/products/share/${p.slug}.jpg`),
-  url: full(`/shop/${p.slug}/`),
+  url: full(`/${p.slug}/`),
   short: full(`/${p.slug}`),
 });

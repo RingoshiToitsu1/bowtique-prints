@@ -8,7 +8,7 @@ const { product, eager = false, level = "h3" } = Astro.props;
 const Heading = level;
 ---
 <li class="card" data-category={product.category}>
-  <a href={to(`/shop/${product.slug}/`)}>
+  <a href={to(`/${product.slug}/`)}>
     <span class="frame"><Photo photo={product.photos[0]} eager={eager} decorative sizes="(min-width: 1000px) 260px, (min-width: 640px) 31vw, 46vw" />{product.photoLabel && <span class="photo-label">{product.photoLabel}</span>}{product.drop && <span class="photo-label drop-label" data-until={site.drop.lastDay}>{site.drop.name}</span>}</span>
     <Heading class="card-name">{product.name}</Heading>
     <span class="card-price"><FillIn text={formatPrice(product.priceCents, site.currency)} /></span>

@@ -54,7 +54,7 @@ function lineView(line) {
   return el("li", { class: "bag-line" },
     photo,
     el("div", { class: "bag-info" },
-      el("h2", { class: "bag-name" }, el("a", { href: to(`/shop/${line.slug}/`) }, product.name)),
+      el("h2", { class: "bag-name" }, el("a", { href: to(`/${line.slug}/`) }, product.name)),
       chosen && el("p", { class: "muted" }, chosen),
       soldOut && el("p", { class: "flag" }, icon("alert"), el("span", {}, "Sold out, so it won't be in your message.")),
       el("p", { class: "bag-price" }, ...total,

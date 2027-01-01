@@ -169,7 +169,7 @@ Custom requests keep using messages. Before switching, a developer needs to know
 
 ## Reviews
 
-There's no reviews section, on purpose. Once you have real reviews and permission to use them, add a section to `src/pages/index.astro` between "Hi, I'm Shyla" and "Good to know". Use people's real words. Don't add star ratings to the hidden search data in `src/pages/shop/[slug].astro`.
+There's no reviews section, on purpose. Once you have real reviews and permission to use them, add a section to `src/pages/index.astro` between "Hi, I'm Shyla" and "Good to know". Use people's real words. Don't add star ratings to the hidden search data in `src/pages/[slug].astro`.
 
 ## The 3D look
 
@@ -191,7 +191,7 @@ The homepage section and its words are under `drop` in `src/data/site.json`. `pr
 
 ## Links to one product
 
-Every product has a short link for posts: `bowtique.shop/` plus its slug, like `bowtique.shop/heart-fidgets`. To add more, give the product `"shortLinks": ["heart-fidget", "valentines"]`. Facebook and text messages show the product's photo, which is made by itself on every build. The "Share this print" button on each product page copies the short link, or opens the share menu on a phone.
+A product's address is `bowtique.shop/` plus its slug, like `bowtique.shop/heart-fidgets`. To add more links that forward there, give the product `"shortLinks": ["heart-fidget", "valentines"]`. Facebook and text messages show the product's photo, which is made by itself on every build. The "Share this print" button on each product page copies the short link, or opens the share menu on a phone.
 
 ## Packs where people pick the colors
 

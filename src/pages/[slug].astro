@@ -1,20 +1,20 @@
 ---
-import { to } from "../../lib/links.js";
+import { to } from "../lib/links.js";
 import { getImage } from "astro:assets";
-import Base from "../../layouts/Base.astro";
-import Photo from "../../components/Photo.astro";
-import FillIn from "../../components/FillIn.astro";
-import Notice from "../../components/Notice.astro";
-import Choices from "../../components/Choices.astro";
-import PackPicker from "../../components/PackPicker.astro";
-import Stepper from "../../components/Stepper.astro";
-import site from "../../data/site.json";
-import { products } from "../../lib/products.js";
-import { categoryLabel } from "../../lib/categories.js";
-import { findColor } from "../../lib/colors.js";
-import { photoColors } from "../../lib/colors.js";
-import { shareInfo } from "../../lib/share.js";
-import { formatPrice } from "../../lib/format.js";
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import FillIn from "../components/FillIn.astro";
+import Notice from "../components/Notice.astro";
+import Choices from "../components/Choices.astro";
+import PackPicker from "../components/PackPicker.astro";
+import Stepper from "../components/Stepper.astro";
+import site from "../data/site.json";
+import { products } from "../lib/products.js";
+import { categoryLabel } from "../lib/categories.js";
+import { findColor } from "../lib/colors.js";
+import { photoColors } from "../lib/colors.js";
+import { shareInfo } from "../lib/share.js";
+import { formatPrice } from "../lib/format.js";
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -43,14 +43,14 @@ if (!placeholder && product.priceCents !== null && product.photos.length) {
     image: images.map((i) => url(i.src)),
     offers: {
       "@type": "Offer", price: (product.priceCents / 100).toFixed(2), priceCurrency: site.currency,
-      availability: `https://schema.org/${soldOut ? "SoldOut" : "InStock"}`, url: url(`/shop/${product.slug}/`),
+      availability: `https://schema.org/${soldOut ? "SoldOut" : "InStock"}`, url: url(`/${product.slug}/`),
     },
   });
 }
 if (site.domain) {
   schema.push({
     "@context": "https://schema.org", "@type": "BreadcrumbList",
-    itemListElement: [["Shop", "/shop/"], [product.name, `/shop/${product.slug}/`]].map(([name, path], i) => ({
+    itemListElement: [["Shop", "/shop/"], [product.name, `/${product.slug}/`]].map(([name, path], i) => ({
       "@type": "ListItem", position: i + 1, name, item: url(path),
     })),
   });
@@ -175,6 +175,6 @@ if (site.domain) {
     </div>
   )}
   {picker && <script is:inline type="application/json" id="picker-data" slot="after" set:html={JSON.stringify(picker).replace(/</g, "\\u003c")} />}
-  <script>import "../../scripts/product.js";</script>
-  <script>import "../../scripts/color-photos.js";</script>
+  <script>import "../scripts/product.js";</script>
+  <script>import "../scripts/color-photos.js";</script>
 </Base>
