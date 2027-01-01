@@ -113,7 +113,7 @@ if (site.domain) {
 
       <div>
         <div class="product-head">
-          <p class="muted">{categoryLabel(product.category)}{placeholder && <span class="tag">Placeholder</span>}{product.launchNote && <span class="tag">Not on the live site yet</span>}</p>
+          <p class="muted">{categoryLabel(product.category)}{product.drop && <span class="tag drop-label" data-until={site.drop.lastDay}>{site.drop.name}</span>}{placeholder && <span class="tag">Placeholder</span>}{product.launchNote && <span class="tag">Not on the live site yet</span>}</p>
           <h1 class="title">{product.name}</h1>
           <p class="price"><FillIn text={formatPrice(product.priceCents, site.currency)} /></p>
           <p><FillIn text={product.shortDescription} /></p>

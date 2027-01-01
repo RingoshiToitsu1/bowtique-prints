@@ -184,3 +184,7 @@ On the homepage, with a mouse, that same strand comes alive as a 3D tube, and th
 ## Fonts
 
 Great Vibes and Nunito Sans, both under the SIL Open Font License, stored with the site.
+
+## The Valentine's Day drop
+
+The homepage section and its words are under `drop` in `src/data/site.json`. `product` is the slug it shows. After `lastDay`, the section and the "Valentine's Day drop" labels take themselves off the page. The product stays in the shop until you change its `status` to `hidden` in `products.json`. For another season, change the words, the date and the product, and give that product `"drop": true`.

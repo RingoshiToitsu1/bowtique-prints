@@ -98,4 +98,11 @@ if (data && picker) {
   // The browser can bring back an earlier pick after a refresh or the back button.
   const kept = $("input:checked", picker);
   if (kept && kept.value !== AS_SHOWN) { color = kept.value; show(); }
+} else {
+  // No colors to pick: the small pictures under the photo still need to open.
+  const slides = $$("[data-view-slide]");
+  const buttons = $$("[data-view]");
+  const press = (n) => buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
+  buttons.forEach((b, i) => b.addEventListener("click", () => { showSlide(slides[i]); press(i); }));
+  onExtra(() => press(-1));
 }

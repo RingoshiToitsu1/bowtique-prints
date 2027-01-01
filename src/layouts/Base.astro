@@ -55,6 +55,8 @@ const share = logo && site.domain ? new URL((await getImage({ src: logo, width: 
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
+    {/* Takes seasonal things off the page after their last day, on the visitor's own clock. */}
+    <script is:inline>document.querySelectorAll("[data-until]").forEach((el) => { const [y, m, d] = el.dataset.until.split("-"); if (new Date() >= new Date(y, m - 1, +d + 1)) el.remove(); });</script>
     <slot name="after" />
     <script is:inline type="application/json" id="product-status" set:html={JSON.stringify(statusMap)} />
     <script>import "../scripts/site.js";</script>

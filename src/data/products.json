@@ -1,5 +1,45 @@
 [
   {
+    "slug": "heart-fidgets",
+    "status": "active",
+    "category": "fidgets",
+    "name": "Heart fidgets, pack of 6",
+    "priceCents": 500,
+    "shortDescription": "Six little hearts with rings that slide. Made to go with your Valentine's Day cards.",
+    "description": "Each heart is made of rings, one inside the other. Tilt it and they slide, so the little heart in the middle moves around. Tuck one in with each Valentine's Day card you hand out. $5 is for all six, and shipping is extra. Packs come in a mix of pinks, reds and purples. If you want certain colors, tell me when you message me.",
+    "options": [],
+    "photos": [],
+    "views": [
+      {
+        "photo": "heart-fidgets-pack",
+        "label": "",
+        "sameInEveryColor": true
+      }
+    ],
+    "details": {
+      "size": "6 small hearts in each pack",
+      "material": "PLA filament",
+      "care": "Keep it out of hot cars and the dishwasher. Wipe it clean with a damp cloth."
+    },
+    "notice": "These are small. I don't recommend them for kids 5 and under.",
+    "featured": false,
+    "drop": true,
+    "gallery": [
+      {
+        "video": "heart-fidgets-video",
+        "alt": "Tilting a pink heart fidget so its rings slide"
+      },
+      {
+        "photo": "heart-fidgets-all",
+        "alt": "Lots of heart fidgets in pink, hot pink, red and purple"
+      },
+      {
+        "photo": "heart-fidgets-close",
+        "alt": "Red, hot pink and light pink heart fidgets up close"
+      }
+    ]
+  },
+  {
     "slug": "dragon-egg",
     "status": "active",
     "category": "fidgets",

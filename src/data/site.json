@@ -14,6 +14,14 @@
     "bannerAlt": "Pink 3D sign tied with a bow, with a flower fidget, a can holder and a heart keychain. It says: Fidgets, can holders, keychains, and more.",
     "aboutText": "I run Bowtique Prints. I make small things that are fun to use and pretty to look at. It started when I got my husband a 3D printer as a gift, and it turned into something we could do together."
   },
+  "drop": {
+    "name": "Valentine's Day drop",
+    "lastDay": "2027-02-14",
+    "product": "heart-fidgets",
+    "heading": "Little hearts for your valentines",
+    "text": "I made these just for Valentine's Day. The rings slide when you tilt them, and they're small enough to go with a card. You get six for $5, plus shipping.",
+    "shippingNote": "Orders usually ship within 3 to 5 days, then take about a week to get to you."
+  },
   "about": {
     "photoAlt": "Shyla, who runs Bowtique Prints",
     "paragraphs": [

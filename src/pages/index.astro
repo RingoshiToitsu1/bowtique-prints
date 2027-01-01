@@ -22,6 +22,8 @@ const banner = Object.values(import.meta.glob("../assets/brand/banner.{png,jpg,j
 const heroPhoto = featured.find((p) => p.photos.length && !p.launchNote)?.photos[0];
 const notShown = leftOutMedia(raw);
 const photoFor = ({ id, photo }: any) => photo && !notShown.includes(photo) ? { src: to(`/products/${photoFile(photo, AS_SHOWN)}`), alt: "" } : products.find((p) => p.category === id && p.photos.length && !p.launchNote)?.photos[0];
+// The seasonal section. It takes itself off the page the day after "lastDay" in site.json.
+const drop = site.drop && products.find((p) => p.slug === site.drop.product && p.status === "active");
 const steps = [
   ["Fill your bag.", "Add the prints you like."],
   ["Send me a message.", "Your bag becomes a message. You send it."],
@@ -50,6 +52,27 @@ const steps = [
         </div>
       </div>
     </section>
+
+    {drop && (
+      <div data-until={site.drop.lastDay}>
+        <div class="page cross"><Ribbon part="cross" from="right" to="right" /></div>
+        <section class="page" aria-labelledby="drop-title">
+          <Ribbon part="side" from="right" />
+          <div class="drop">
+            <a class="drop-photo" href={to(`/shop/${drop.slug}/`)} tabindex="-1" aria-hidden="true">
+              <span class="frame frame-big"><Photo photo={drop.photos[0]} decorative sizes="(min-width: 1000px) 520px, 92vw" /></span>
+            </a>
+            <div class="drop-text">
+              <p class="tag drop-label">{site.drop.name}</p>
+              <h2 id="drop-title">{site.drop.heading}</h2>
+              <p class="lead">{site.drop.text}</p>
+              <a class="button" href={to(`/shop/${drop.slug}/`)}>See the hearts</a>
+              <p class="small">{site.drop.shippingNote}</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    )}
 
     <div class="page cross"><Ribbon part="cross" from="right" to="left" /></div>
 

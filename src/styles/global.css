@@ -430,3 +430,15 @@ html.js .sign-prints:not(.is-done) .hang-shadow { visibility: hidden; }
 /* A button the strand touches swings a little, as if it's hanging from it. */
 .has-filament .button:hover { transform-origin: 50% 0; animation: hang 1100ms ease-out; }
 @keyframes hang { 0% { rotate: 0deg; } 18% { rotate: 2.4deg; } 40% { rotate: -1.7deg; } 62% { rotate: 1deg; } 82% { rotate: -0.4deg; } 100% { rotate: 0deg; } }
+/* The seasonal drop (Valentine's Day): the homepage section and the small labels. */
+.drop { display: grid; gap: var(--space-5); align-items: center; }
+.drop-photo { display: block; border-radius: var(--radius-photo); }
+.drop-photo .frame { transition: transform var(--slow) var(--ease); }
+.drop-photo:hover .frame { transform: perspective(60rem) rotateX(4deg) rotateY(-4deg) translateY(-4px); transition-duration: 250ms; }
+.drop-text { display: grid; justify-items: start; gap: var(--space-4); }
+.drop-text h2 { margin: 0; }
+.drop-text .small { font-size: var(--size-small); color: var(--text-muted); }
+.drop-text .tag { margin: 0; }
+.photo-label.drop-label, .tag.drop-label { border-color: var(--button); background: var(--button); color: var(--button-label); }
+@media (min-width: 800px) { .drop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); } }
+@media (prefers-reduced-motion: reduce) { .drop-photo:hover .frame { transform: none; } }
